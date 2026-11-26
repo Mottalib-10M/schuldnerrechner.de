@@ -5,7 +5,7 @@ import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SI
 import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
-<PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Provider identification under German law: publisher, person responsible, host, purpose of the site, official data used, no tax advice, limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+<PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Provider identification under German law: publisher, person responsible, host, purpose of the site, official data used, no legal advice, limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Legal notice</h1>
     <p>Information under section 5 of the German Digital Services Act (DDG).</p>
@@ -14,10 +14,10 @@ const lang = 'en';
     <p>Responsible for content under section 18(2) MStV: {AUTHOR_NAME}, address as above, for the content on {SITE_URL}.</p>
     <h2>Host</h2>
     <LegalIdentity mode="hosting" lang={lang} />
-    <h2>Purpose of the site and no tax advice</h2>
-    <p>The site calculates free of charge, from the visitor’s inputs, the income tax, solidarity surcharge, trade tax, VAT and social contributions of self-employed people and freelancers in Germany. Results are calculations based on the statutes and officially published figures; they are not tax advice within the meaning of the German Tax Advisers Act (StBerG) and replace neither a tax adviser nor the assessment of the tax office or the health insurer. The site takes no commission, carries no affiliate links and refers neither tax advisers nor insurers.</p>
-    <h2>Reused data</h2>
-    <p>Statutes on gesetze-im-internet.de; circulars and depreciation tables of the Federal Ministry of Finance; social insurance reference figures (labour ministry), the average additional health contribution (health ministry), values of the Deutsche Rentenversicherung and the Künstlersozialkasse. Each value is cited with its link and the date read.</p>
+    <h2>Purpose of the site and no legal advice</h2>
+    <p>The site calculates free of charge, from the visitor’s inputs, deadlines and statutory maximum amounts around unpaid debts in Germany: objection and appeal deadlines, collection, court and bailiff costs, default interest, limitation, deletion periods, and the cost and length of personal insolvency. Results are calculations based on the statutes and officially published figures. They are not a legal service within the meaning of the German Legal Services Act (RDG), assess no individual case and replace neither debt advice nor a lawyer nor the court’s decision. The site takes no commission, carries no affiliate links and refers no law firms, lenders or debt-advice services.</p>
+    <h2>Data used</h2>
+    <p>Statutes on gesetze-im-internet.de (ZPO, BGB, InsO, RDG, RVG, GKG, GvKostG, InsVV, UStG), the garnishment-limits notice in the Federal Law Gazette, the Deutsche Bundesbank base rate, the credit bureaus’ code of conduct of 25 May 2024, and the states’ public-holiday laws. Every value is cited with link and date read.</p>
     <h2>Limits of liability</h2>
     <p>Data is read automatically and checked, with no guarantee of being error-free or always available. The publisher cannot be held liable for a decision taken solely on the basis of an amount or date shown here. Errors can be reported through the <a href={route('contact', lang)}>contact</a> page.</p>
     <h2>Intellectual property</h2>

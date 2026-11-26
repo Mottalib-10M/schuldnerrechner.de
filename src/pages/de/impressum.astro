@@ -5,7 +5,7 @@ import { AUTHOR_NAME, CLARITY_ID, CONTACT_EMAIL, GA4_ID, LAST_UPDATED, LEGAL, SI
 import { route } from '../../i18n/routes';
 const lang = 'de';
 ---
-<PageLayout title={`Impressum – ${SITE_NAMES[lang]}`} description="Anbieterkennzeichnung nach § 5 DDG: Herausgeber, Verantwortlicher, Hoster, Zweck der Website, verwendete amtliche Daten, keine Steuerberatung, Haftung." lang={lang} noindex={true} breadcrumbs={[{ label: 'Impressum' }]} showAuthor={false}>
+<PageLayout title={`Impressum – ${SITE_NAMES[lang]}`} description="Anbieterkennzeichnung nach § 5 DDG: Herausgeber, Verantwortlicher, Hoster, Zweck der Website, verwendete amtliche Daten, keine Rechtsberatung, Haftung." lang={lang} noindex={true} breadcrumbs={[{ label: 'Impressum' }]} showAuthor={false}>
   <div class="prose prose-slate max-w-none">
     <h1>Impressum</h1>
     <p>Angaben nach § 5 Digitale-Dienste-Gesetz (DDG).</p>
@@ -15,10 +15,10 @@ const lang = 'de';
     <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: {AUTHOR_NAME}, Anschrift wie oben, für die Inhalte auf {SITE_URL}.</p>
     <h2>Hoster</h2>
     <LegalIdentity mode="hosting" lang={lang} />
-    <h2>Zweck der Website, keine Steuerberatung</h2>
-    <p>Die Website berechnet kostenlos, nach den Angaben der Besucher, Einkommensteuer, Solidaritätszuschlag, Gewerbesteuer, Umsatzsteuer und Sozialbeiträge von Selbstständigen und Freiberuflern in Deutschland. Die Ergebnisse sind Berechnungen auf Grundlage der Gesetzestexte und amtlich veröffentlichter Werte; sie sind keine Hilfeleistung in Steuersachen im Sinne des Steuerberatungsgesetzes und ersetzen weder einen Steuerberater noch den Bescheid des Finanzamts oder der Krankenkasse. Die Website erhält keine Provisionen, enthält keine Affiliate-Links und vermittelt weder Steuerberater noch Versicherungen.</p>
+    <h2>Zweck der Website, keine Rechtsberatung</h2>
+    <p>Die Website berechnet kostenlos, nach den Angaben der Besucher, Fristen und gesetzliche Höchstbeträge rund um offene Forderungen in Deutschland: Widerspruchs- und Einspruchsfristen, Inkasso-, Gerichts- und Gerichtsvollzieherkosten, Verzugszinsen, Verjährung, Löschfristen und Kosten und Dauer der Privatinsolvenz. Die Ergebnisse sind Berechnungen auf Grundlage der Gesetzestexte und amtlich veröffentlichter Werte. Sie sind keine Rechtsdienstleistung im Sinne des Rechtsdienstleistungsgesetzes, prüfen keinen Einzelfall und ersetzen weder eine Schuldnerberatung noch einen Rechtsanwalt noch die Entscheidung des Gerichts. Die Website erhält keine Provisionen, enthält keine Affiliate-Links und vermittelt weder Kanzleien noch Kredite noch Schuldnerberatungen.</p>
     <h2>Verwendete Daten</h2>
-    <p>Gesetzestexte auf gesetze-im-internet.de; Schreiben und AfA-Tabellen des Bundesfinanzministeriums; Rechengrößen der Sozialversicherung (BMAS), durchschnittlicher Zusatzbeitrag (BMG), Werte der Deutschen Rentenversicherung und der Künstlersozialkasse. Jeder Wert wird mit Link und Lesedatum zitiert.</p>
+    <p>Gesetzestexte auf gesetze-im-internet.de (ZPO, BGB, InsO, RDG, RVG, GKG, GvKostG, InsVV, UStG), Pfändungsfreigrenzenbekanntmachung im Bundesgesetzblatt, Basiszinssatz der Deutschen Bundesbank, Verhaltensregeln der Wirtschaftsauskunfteien vom 25. Mai 2024, Feiertagsgesetze der Länder. Jeder Wert wird mit Link und Lesedatum zitiert.</p>
     <h2>Haftung</h2>
     <p>Die Daten werden sorgfältig geprüft, ohne Gewähr für Fehlerfreiheit oder ständige Verfügbarkeit. Für Entscheidungen, die allein auf einem hier angezeigten Betrag beruhen, wird keine Haftung übernommen. Für Inhalte verlinkter Seiten sind deren Betreiber verantwortlich. Fehler melden Sie über die <a href={route('contact', lang)}>Kontaktseite</a>.</p>
     <h2>Urheberrecht</h2>
