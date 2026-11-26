@@ -1,0 +1,4 @@
+(1) Die Einspruchsfrist beträgt zwei Wochen; sie ist eine Notfrist und beginnt mit der Zustellung des Versäumnisurteils.
+(2) Muss die Zustellung im Ausland erfolgen, so beträgt die Einspruchsfrist einen Monat. Das Gericht kann im Versäumnisurteil auch eine längere Frist bestimmen.
+(3) Muss die Zustellung durch öffentliche Bekanntmachung erfolgen, so hat das Gericht die Einspruchsfrist im Versäumnisurteil oder nachträglich durch besonderen Beschluss zu bestimmen.
+ <div id="fusszeile"

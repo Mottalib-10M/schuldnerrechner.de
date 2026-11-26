@@ -1,0 +1,4 @@
+(1) Für die Berechnung der Fristen gelten die Vorschriften des Bürgerlichen Gesetzbuchs.
+(2) Fällt das Ende einer Frist auf einen Sonntag, einen allgemeinen Feiertag oder einen Sonnabend, so endet die Frist mit Ablauf des nächsten Werktages.
+(3) Bei der Berechnung einer Frist, die nach Stunden bestimmt ist, werden Sonntage, allgemeine Feiertage und Sonnabende nicht mitgerechnet.
+ <div id="fusszeile"

@@ -19,7 +19,7 @@ export default defineGuide({
   miniHref: 'schuldnerverzeichnis',
   tool: 'mini',
   related: ['schuldnerverzeichnis', 'privatinsolvenz-dauer', 'inkasso', 'schuldnerberatung'],
-  sources: ['cocdw', 'zpo882e'],
+  sources: ['cocdw', 'bdsg37a', 'zpo882e'],
   de: {
     slug: 'schufa-eintrag-loeschen',
     nav: 'Schufa-Eintrag löschen',
@@ -44,7 +44,7 @@ ${fristen(H)}
 <p>Nach einer Privatinsolvenz läuft die Frist ab der Restschuldbefreiung, siehe ${H.a('privatinsolvenz-dauer', 'Dauer der Privatinsolvenz')}.</p>`,
     faqs: (H) => [
       { q: 'Kann ich einen richtigen Schufa-Eintrag vorzeitig löschen lassen?', a: `Nur in Ausnahmefällen. Ist die Meldung richtig und war sie zulässig, bleibt sie bis zum Ende der Speicherfrist. Bezahlen hilft trotzdem: Der Eintrag wird als erledigt markiert, und unter den Bedingungen der kurzen Frist verschwindet er nach achtzehn Monaten. Firmen, die gegen Geld eine Löschung versprechen, können nicht mehr als Sie selbst.` },
-      { q: 'Wann darf ein Gläubiger mich überhaupt bei der Schufa melden?', a: `In der Praxis, nach der früheren Regel des Bundesdatenschutzgesetzes: bei einer fälligen, unbestrittenen Forderung, wenn Sie nach Fälligkeit mindestens zweimal schriftlich gemahnt wurden, zwischen erster Mahnung und Meldung einige Wochen lagen und Sie vorher über die mögliche Meldung unterrichtet wurden, oder wenn die Forderung tituliert ist. Haben Sie vorher bestritten, ist die Meldung unzulässig.` },
+      { q: 'Wann darf ein Gläubiger mich überhaupt bei der Schufa melden?', a: `Das Bundesdatenschutzgesetz (§ 37a Abs. 3) lässt Auskunfteien für die Bewertung Ihrer Zahlungsfähigkeit nur bestimmte offene Forderungen berücksichtigen: titulierte, ausdrücklich anerkannte, oder solche, bei denen Sie nach Fälligkeit mindestens zweimal schriftlich gemahnt wurden, die erste Mahnung mindestens vier Wochen zurückliegt, Sie vorher auf die mögliche Meldung hingewiesen wurden und Sie nicht bestritten haben. Haben Sie bestritten, verlangen Sie die Löschung.` },
       { q: 'Wie bekomme ich meine kostenlose Schufa-Auskunft?', a: `Über die Datenkopie nach Art. 15 DSGVO, online oder schriftlich bei der Schufa. Die Kopie ist kostenlos; nur für weitere Kopien darf ein angemessenes Entgelt verlangt werden. Kostenpflichtige Bonitätsauskünfte für Vermieter sind ein anderes Produkt und für die Prüfung der eigenen Einträge nicht nötig.` },
       { q: 'Werden alte Schulden nach der Privatinsolvenz gelöscht?', a: `Ja. Die Information über die erteilte Restschuldbefreiung bleibt ${H.num(s(H).rsb_monate)} Monate gespeichert, so lange wie die öffentliche Bekanntmachung. Mit ihrem Ablauf endet nach den Verhaltensregeln auch die Speicherung aller Forderungen, die erkennbar vom Verfahren umfasst waren. Prüfen Sie danach Ihre Datenkopie und lassen Sie übrig gebliebene Einträge löschen.` },
     ],
@@ -73,7 +73,7 @@ ${fristen(H)}
 <p>After personal insolvency the period runs from the discharge: see ${H.a('privatinsolvenz-dauer', 'insolvency duration')}.</p>`,
     faqs: (H) => [
       { q: 'Can I have a correct Schufa entry deleted early?', a: `Only in exceptional cases. If the report is correct and was lawful, it stays until the storage period ends. Paying still helps: the entry is marked as settled, and under the short-period conditions it disappears after eighteen months. Firms promising deletion for a fee can do no more than you can yourself.` },
-      { q: 'When may a creditor report me to Schufa at all?', a: `In practice, following the former Federal Data Protection Act rule: for a debt that is due and undisputed, if you received at least two written reminders after it fell due, some weeks passed between the first reminder and the report, and you were told beforehand that it might be reported, or if the debt is backed by a court title. If you disputed it first, the report is not allowed.` },
+      { q: 'When may a creditor report me to Schufa at all?', a: `The Federal Data Protection Act (s. 37a(3) BDSG) lets credit bureaus use only certain unpaid debts when rating your ability to pay: debts backed by a court title, debts you expressly acknowledged, or debts where you received at least two written reminders after the due date, the first reminder is at least four weeks old, you were told beforehand that it might be reported and you did not dispute it. If you disputed it, ask for deletion.` },
       { q: 'How do I get my free Schufa report?', a: `Through the data copy under Art. 15 GDPR, online or in writing from Schufa. The copy is free; only further copies may carry a reasonable fee. Paid credit reports for landlords are a different product and not needed to check your own entries.` },
       { q: 'Are old debts deleted after personal insolvency?', a: `Yes. The information about the granted discharge is stored for ${H.num(s(H).rsb_monate)} months, as long as the public notice. When that ends, under the code of conduct the storage of the debts that clearly belonged to the procedure ends too. Check your data copy afterwards.` },
     ],

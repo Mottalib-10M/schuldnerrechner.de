@@ -43,11 +43,11 @@ ${ablauf(H)}
 <li>Nur die Kosten sind zu hoch: Einspruch auf diese Posten beschränken.</li>
 <li>Die Forderung stimmt: zahlen oder Raten anbieten. Ein Prozess erhöht nur die ${H.a('mahnbescheid-kosten', 'Kosten')}.</li></ul>
 <h2>Was ohne Einspruch geschieht</h2>
-<p>Der Bescheid wird rechtskräftig. Aus ihm darf nach ${H.src('bgb197', '§ 197 Abs. 1 Nr. 4 BGB')} dreißig Jahre vollstreckt werden, siehe ${H.a('zwangsvollstreckung', 'Vollstreckung aus dem Titel')}. Den nächsten Schritt des Gläubigers kennen Sie unter ${H.a('gerichtsvollzieher', 'Kosten des Gerichtsvollziehers')}.</p>`,
+<p>Der Bescheid wird rechtskräftig. Aus ihm darf nach ${H.src('bgb197', '§ 197 Abs. 1 Nr. 3 BGB')} dreißig Jahre vollstreckt werden, siehe ${H.a('zwangsvollstreckung', 'Vollstreckung aus dem Titel')}. Den nächsten Schritt des Gläubigers kennen Sie unter ${H.a('gerichtsvollzieher', 'Kosten des Gerichtsvollziehers')}.</p>`,
     faqs: (H) => [
       { q: 'Kann der Gläubiger schon während der Einspruchsfrist pfänden?', a: `Ja. Der Vollstreckungsbescheid ist sofort vollstreckbar. Der Gläubiger kann den Gerichtsvollzieher beauftragen oder einen Pfändungsbeschluss für Lohn und Konto beantragen, auch wenn Sie noch Einspruch einlegen können. Wer die Pfändung aufhalten will, braucht zusätzlich einen Antrag auf einstweilige Einstellung beim Gericht.` },
       { q: 'Was passiert nach meinem Einspruch?', a: `Das Mahngericht gibt den Fall an das Gericht ab, das für einen normalen Prozess zuständig ist. Der Gläubiger muss dort seinen Anspruch begründen, Sie Ihre Einwände. Verlieren Sie, bleibt der Vollstreckungsbescheid bestehen, und Sie tragen auch die zusätzlichen Kosten des Verfahrens.` },
-      { q: 'Ich war im Urlaub und habe die Frist verpasst. Was nun?', a: `Bei unverschuldeter Versäumnis gibt es die Wiedereinsetzung in den vorigen Stand. Sie beantragen sie innerhalb von zwei Wochen, nachdem das Hindernis weggefallen ist, und legen zugleich den Einspruch ein. Ein gewöhnlicher Urlaub von wenigen Wochen gilt meist als Entschuldigung, längere Abwesenheit ohne Vorsorge nicht.` },
+      { q: 'Ich war im Urlaub und habe die Frist verpasst. Was nun?', a: `Bei unverschuldeter Versäumnis gibt es die Wiedereinsetzung in den vorigen Stand. Sie beantragen sie innerhalb von zwei Wochen, nachdem das Hindernis weggefallen ist, und legen zugleich den Einspruch ein. Ob Ihre Abwesenheit als Entschuldigung gilt, entscheidet das Gericht im Einzelfall. Später als ein Jahr nach dem Ende der versäumten Frist ist der Antrag nicht mehr möglich.` },
       { q: 'Wie lange bleibt der Vollstreckungsbescheid gültig?', a: `Wird er rechtskräftig, kann der Gläubiger dreißig Jahre lang daraus vollstrecken, und jede Vollstreckungshandlung lässt diese Frist neu beginnen. Laufende Zinsen aus dem Titel verjähren aber nach drei Jahren. Prüfen Sie deshalb bei alten Titeln, welche Zinsjahre noch verlangt werden dürfen.` },
     ],
   },
@@ -70,11 +70,11 @@ ${ablauf(H)}
 <li>Only the costs are too high: limit the appeal to those items.</li>
 <li>The claim is right: pay or offer instalments. A trial only raises the ${H.a('mahnbescheid-kosten', 'costs')}.</li></ul>
 <h2>What happens without an appeal</h2>
-<p>The order becomes final. Under ${H.src('bgb197', 's. 197(1) no. 4 BGB')} it can be enforced for thirty years: see ${H.a('zwangsvollstreckung', 'enforcing a judgment')}. The creditor’s next step is covered under ${H.a('gerichtsvollzieher', 'bailiff costs')}.</p>`,
+<p>The order becomes final. Under ${H.src('bgb197', 's. 197(1) no. 3 BGB')} it can be enforced for thirty years: see ${H.a('zwangsvollstreckung', 'enforcing a judgment')}. The creditor’s next step is covered under ${H.a('gerichtsvollzieher', 'bailiff costs')}.</p>`,
     faqs: (H) => [
       { q: 'Can the creditor seize my property during the appeal period?', a: `Yes. The enforcement order is enforceable at once. The creditor can instruct the bailiff or apply for a garnishment order against wages and bank account, even while you can still appeal. To halt enforcement you also need an application to the court for provisional suspension.` },
       { q: 'What happens after my appeal?', a: `The court that issued the order passes the case to the court competent for an ordinary trial. There the creditor must justify its claim and you your objections. If you lose, the enforcement order stands and you also bear the extra costs of the proceedings.` },
-      { q: 'I was on holiday and missed the deadline. What now?', a: `If the delay was not your fault you can apply for reinstatement. You apply within two weeks of the obstacle ending and file the appeal at the same time. An ordinary holiday of a few weeks is usually accepted as an excuse; a long absence with no arrangements for your post usually is not.` },
+      { q: 'I was on holiday and missed the deadline. What now?', a: `If the delay was not your fault you can apply for reinstatement. You apply within two weeks of the obstacle ending and file the appeal at the same time. Whether your absence counts as an excuse is for the court to decide in each case. More than one year after the missed deadline, the application is no longer possible.` },
       { q: 'How long does the enforcement order remain valid?', a: `Once final, the creditor can enforce it for thirty years, and every enforcement step restarts that period. Ongoing interest under the order becomes time-barred after three years, though. So with old orders, check which years of interest may still be claimed.` },
     ],
   },

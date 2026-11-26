@@ -6,7 +6,7 @@ const beispiele = (H: Helpers) => {
   const de = H.lang === 'de';
   const z = ex(H).mahnbescheid_zugestellt;
   const faelle: Array<[string, string]> = [[z, 'HH'], [H.M.addDays(z, 2), 'HH'], ['2027-05-13', 'NW'], ['2027-05-13', 'HH']];
-  return H.table(de ? ['Zugestellt am', 'Land', 'Widerspruch bis'] : ['Served on', 'State', 'Object by'], faelle.map(([d, l]) => { const f = H.M.widerspruchsfrist(d, l as 'HH'); return [H.date(d), l, `${H.date(f.ende)}${f.verschoben ? (de ? ' (verschoben)' : ' (moved)') : ''}`]; }), de ? 'Fristende zwei Wochen nach Zustellung; Wochenende und landesweite Feiertage verschieben es' : 'Deadline two weeks after service; weekends and state-wide holidays move it', ['l', 'l', 'r']);
+  return H.table(de ? ['Zugestellt am', 'Land des Gerichts', 'Widerspruch bis'] : ['Served on', 'State of the court', 'Object by'], faelle.map(([d, l]) => { const f = H.M.widerspruchsfrist(d, l as 'HH'); return [H.date(d), l === 'HH' ? 'Hamburg' : de ? 'Nordrhein-Westfalen' : 'North Rhine-Westphalia', `${H.date(f.ende)}${f.verschoben ? (de ? ' (verschoben)' : ' (moved)') : ''}`]; }), de ? 'Fristende zwei Wochen nach Zustellung; Wochenende und landesweite Feiertage verschieben es' : 'Deadline two weeks after service; weekends and state-wide holidays move it', ['l', 'l', 'r']);
 };
 
 export default defineGuide({

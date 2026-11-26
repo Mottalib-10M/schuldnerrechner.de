@@ -1,0 +1,128 @@
+
+> schuldnerrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> schuldnerrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+21:13:12 [types] Generated 155ms
+21:13:12 [build] output: "static"
+21:13:12 [build] mode: "static"
+21:13:12 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/dist/
+21:13:12 [build] Collecting build info...
+21:13:12 [build] ✓ Completed in 298ms.
+21:13:12 [build] Building static entrypoints...
+21:13:16 [vite] ✓ built in 3.37s
+21:13:17 [vite] ✓ built in 1.27s
+21:13:17 [build] Rearranging server assets...
+
+ generating static routes 
+21:13:17   ├─ /404.html (+20ms) 
+21:13:17   ├─ /de/cookies/index.html (+5ms) 
+21:13:17   ├─ /de/datenschutz/index.html (+5ms) 
+21:13:17   ├─ /de/impressum/index.html (+3ms) 
+21:13:17   ├─ /de/kontakt/index.html (+5ms) 
+21:13:17   ├─ /de/methode/index.html (+9ms) 
+21:13:17   ├─ /de/redaktionsgrundsaetze/index.html (+4ms) 
+21:13:17   ├─ /de/ueber-uns/index.html (+7ms) 
+21:13:17   ├─ /de/widget/index.html (+6ms) 
+21:13:17   ├─ /de/inkasso/index.html (+128ms) 
+21:13:17   ├─ /de/verjaehrung-rechnung/index.html (+19ms) 
+21:13:17   ├─ /de/verzugszinsen/index.html (+55ms) 
+21:13:17   ├─ /de/mahnbescheid/index.html (+35ms) 
+21:13:17   ├─ /de/mahnbescheid-kosten/index.html (+20ms) 
+21:13:17   ├─ /de/vollstreckungsbescheid/index.html (+6ms) 
+21:13:17   ├─ /de/gerichtsvollzieher/index.html (+7ms) 
+21:13:17   ├─ /de/zwangsvollstreckung/index.html (+7ms) 
+21:13:17   ├─ /de/vermoegensauskunft/index.html (+9ms) 
+21:13:17   ├─ /de/schuldnerverzeichnis/index.html (+7ms) 
+21:13:18   ├─ /de/schuldnerberatung/index.html (+9ms) 
+21:13:18   ├─ /de/schuldenerlass/index.html (+25ms) 
+21:13:18   ├─ /de/schufa-eintrag-loeschen/index.html (+16ms) 
+21:13:18   ├─ /de/privatinsolvenz/index.html (+8ms) 
+21:13:18   ├─ /de/privatinsolvenz-beantragen/index.html (+12ms) 
+21:13:18   ├─ /de/privatinsolvenz-dauer/index.html (+11ms) 
+21:13:18   ├─ /de/restschuldbefreiung/index.html (+11ms) 
+21:13:18   ├─ /de/index.html (+38ms) 
+21:13:18   ├─ /embed/debt-collection-fees/index.html (+38ms) 
+21:13:18   ├─ /embed/inkassokosten/index.html (+6ms) 
+21:13:18   ├─ /en/about/index.html (+6ms) 
+21:13:18   ├─ /en/contact/index.html (+8ms) 
+21:13:18   ├─ /en/cookies/index.html (+3ms) 
+21:13:18   ├─ /en/editorial-policy/index.html (+6ms) 
+21:13:18   ├─ /en/legal-notice/index.html (+3ms) 
+21:13:18   ├─ /en/method/index.html (+5ms) 
+21:13:18   ├─ /en/privacy/index.html (+4ms) 
+21:13:18   ├─ /en/widget/index.html (+4ms) 
+21:13:18   ├─ /en/debt-collection-fees/index.html (+26ms) 
+21:13:18   ├─ /en/invoice-limitation-period/index.html (+9ms) 
+21:13:18   ├─ /en/late-payment-interest/index.html (+85ms) 
+21:13:18   ├─ /en/court-payment-order/index.html (+12ms) 
+21:13:18   ├─ /en/payment-order-costs/index.html (+5ms) 
+21:13:18   ├─ /en/enforcement-order/index.html (+8ms) 
+21:13:18   ├─ /en/bailiff-costs/index.html (+6ms) 
+21:13:18   ├─ /en/enforcement-time-limit/index.html (+6ms) 
+21:13:18   ├─ /en/statement-of-assets/index.html (+7ms) 
+21:13:18   ├─ /en/debtor-register/index.html (+8ms) 
+21:13:18   ├─ /en/debt-advice/index.html (+11ms) 
+21:13:18   ├─ /en/debt-settlement-offer/index.html (+26ms) 
+21:13:18   ├─ /en/schufa-entry-deletion/index.html (+11ms) 
+21:13:18   ├─ /en/personal-insolvency/index.html (+9ms) 
+21:13:18   ├─ /en/filing-for-insolvency/index.html (+18ms) 
+21:13:18   ├─ /en/insolvency-duration/index.html (+22ms) 
+21:13:18   ├─ /en/debt-discharge/index.html (+6ms) 
+21:13:18   ├─ /en/index.html (+9ms) 
+21:13:18   ├─ /index.html (+7ms) 
+21:13:18 ✓ Completed in 930ms.
+
+21:13:18 [build] ✓ Completed in 5.76s.
+21:13:18 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+21:13:18 [build] 56 page(s) built in 6.17s
+21:13:18 [build] Complete!
+typo-nbsp: 2 espace(s) rendue(s) insécable(s) dans 2 page(s)
+check-snippets : 40 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de
+
+
+ Test Files  7 passed (7)
+      Tests  202 passed (202)
+   Start at  21:13:20
+   Duration  1.36s (transform 2.92s, setup 0ms, import 4.11s, tests 757ms, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 40 pages indexables, 0 à corriger
+
+. : 40 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 55 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 59 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 77 source(s), 0 morte(s), 1 injoignable(s), 0 bloquée(s) aux robots
+  ~ 503 https://www.mi.niedersachsen.de/themen/allgemeine_angelegenheiten_inneren/feiertagsrecht/feiertagsgesetz-61491.html  (serveur en panne ? à revérifier)
+. : 36 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 40 pages, 40 avec hreflang, 0 à corriger
+. : 20 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (57 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 55 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : tramitecalc.com (build local) (56 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 330 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/36 page(s) où le terme-clé du titre manque {}
+EXIT 0

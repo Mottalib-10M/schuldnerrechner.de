@@ -1,0 +1,3 @@
+(1) Der Antragsgegner kann gegen den Anspruch oder einen Teil des Anspruchs bei dem Gericht, das den Mahnbescheid erlassen hat, schriftlich Widerspruch erheben, solange der Vollstreckungsbescheid nicht verfügt ist.
+(2) Ein verspäteter Widerspruch wird als Einspruch behandelt. Dies ist dem Antragsgegner, der den Widerspruch erhoben hat, mitzuteilen.
+ <div id="fusszeile"

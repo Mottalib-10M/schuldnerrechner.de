@@ -24,7 +24,7 @@
    "raten": 520,
    "eroeffnung": "2027-06-01",
    "va_abgabe": "2027-03-10",
-   "rechtskraft": "2027-01-08",
+   "rechtskraft": "2027-01-01",
    "sv_anordnung": "2027-04-10",
    "einmeldung": "2025-09-01",
    "vergleich_betrag": 4500
@@ -274,6 +274,8 @@
   "gericht_durchfuehrung": 2.5,
   "verwalter_quote": 0.4,
   "verwalter_quote_bis": 35000,
+  "verwalter_staffel": [[35000, 0.4], [70000, 0.26], [350000, 0.075], [700000, 0.033], [35000000, 0.022], [70000000, 0.011], [350000000, 0.005], [700000000, 0.004], [1e15, 0.002]],
+  "abtretung_zweite_antrag_nach": "2020-09-30",
   "verwalter_min": 1400,
   "verwalter_min_stelle": 1120,
   "verwalter_min_glaeubiger": 10,
@@ -670,6 +672,48 @@
     "en": "German credit bureaus’ association – code of conduct on storage periods of 25 May 2024 (approved by the Hesse data protection authority)"
    },
    "published": "2024-05-25"
+  },
+  "rdg13h": {
+   "url": "https://www.gesetze-im-internet.de/rdg/__13h.html",
+   "label": {
+    "de": "§ 13h RDG – Aufsicht durch das Bundesamt für Justiz",
+    "en": "s. 13h RDG – supervision by the Federal Office of Justice"
+   }
+  },
+  "bdsg37a": {
+   "url": "https://www.gesetze-im-internet.de/bdsg_2018/__37a.html",
+   "label": {
+    "de": "§ 37a BDSG – Scoring (welche offenen Forderungen Auskunfteien berücksichtigen dürfen)",
+    "en": "s. 37a BDSG (Federal Data Protection Act) – scoring: which unpaid debts credit bureaus may use"
+   }
+  },
+  "insbekv3": {
+   "url": "https://www.gesetze-im-internet.de/insobekv/__3.html",
+   "label": {
+    "de": "§ 3 InsBekV – Löschung der Insolvenzbekanntmachungen im Internet",
+    "en": "s. 3 InsBekV – deletion of insolvency notices published online"
+   }
+  },
+  "eginso103k": {
+   "url": "https://www.gesetze-im-internet.de/eginso/art_103k.html",
+   "label": {
+    "de": "Art. 103k EGInsO – Übergangsregeln zur Verkürzung des Restschuldbefreiungsverfahrens",
+    "en": "Art. 103k EGInsO – transitional rules for the shorter discharge procedure"
+   }
+  },
+  "zpo882d": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__882d.html",
+   "label": {
+    "de": "§ 882d ZPO – Widerspruch gegen die Eintragungsanordnung",
+    "en": "s. 882d ZPO – objection to the entry order"
+   }
+  },
+  "pfbek2026gii": {
+   "url": "https://www.gesetze-im-internet.de/pf_ndfreigrbek_2026/BJNR0500A0026.html",
+   "label": {
+    "de": "Pfändungsfreigrenzenbekanntmachung 2026 mit Tabelle (gesetze-im-internet.de)",
+    "en": "Garnishment Limits Notice 2026 with table (gesetze-im-internet.de)"
+   }
   },
   "ftg-bw": {
    "url": "https://www.landesrecht-bw.de/bsbw/document/jlr-FeiertGBWrahmen",

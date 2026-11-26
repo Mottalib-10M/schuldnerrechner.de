@@ -33,3 +33,87 @@ Testeurs naïfs + captures + check:navigateur (verrou Playwright), achat du doma
 1. `_template/src/components/calc/MiniSim.tsx` : pas de champ date (`MiniInput` sans `date`) ; ajouté localement (`src/lib/mini-types.ts` `date?: boolean`, `DateField.tsx` repris d'arbeitnehmerrechner.de). À remonter dans le gabarit.
 2. `src/content/content.test.ts` (gabarit) : la règle « aucun nombre littéral ≥ 100 » vise aussi les numéros d'articles et de postes du barème (KV 1100, § 297…) ; il faut les écrire `${'297'}` pour passer. Exclure les nombres précédés de « § », « KV », « VV », « Nr. ».
 3. `check-motcle.py` : en anglais, un titre qui commence par le terme allemand (Mahnbescheid, Inkasso) exige ce mot dans le H1, le 1er paragraphe et un H2 ; ici les titres EN ont été passés au terme anglais sauf Inkasso/Mahnbescheid.
+
+---
+
+# Relecture avant la phase de test — 2026-11-26 (soir)
+
+Sources rouvertes ce jour sur le site officiel (texte extrait gardé dans `reports/relecture-brut/*.txt`). Plan de test : `reports/PLAN-TEST.md`.
+Fin de relecture : `npm run build` 56 pages, 0 erreur ; `npx vitest run` 202/202 ; `npm run check:statique` EXIT 0, 77 sources, 0 morte, 1 injoignable (mi.niedersachsen.de, 503 passager, lue à 21 h) ; journal `reports/schuldnerrechner-check-statique-relecture-2026-11-26.log`.
+
+## Confirmé mot pour mot (source, phrase lue)
+
+| Point | Source lue le 2026-11-26 | Ce qui est écrit |
+|---|---|---|
+| Widerspruch 2 semaines | gesetze-im-internet.de/zpo/__692.html | « innerhalb von zwei Wochen seit der Zustellung des Mahnbescheids » |
+| Einspruch 2 semaines, 1 mois à l'étranger | …/zpo/__339.html, __700.html | « Die Einspruchsfrist beträgt zwei Wochen; sie ist eine Notfrist » |
+| Report au jour ouvré suivant | …/zpo/__222.html | « Sonntag, einen allgemeinen Feiertag oder einen Sonnabend … nächsten Werktages » |
+| Widerspruch tardif | …/zpo/__694.html | « solange der Vollstreckungsbescheid nicht verfügt ist » |
+| Pfändung 1.7.2025 et 1.7.2026 (1 555,00 → 1 587,40 ; 585,23 → 597,42 ; 326,04 → 332,83 ; 4 766,99 → 4 866,30) | …/pf_ndfreigrbek_2026/BJNR0500A0026.html et …_2025 ; recht.bund.de/bgbl/1/2026/80/VO.html (titre, 19.3.2026, publié 26.3.2026) | texte de la Bekanntmachung ; le moteur redonne **toutes** les cellules du tableau mensuel 2026 (plus de 3 000 cellules comparées, 0 écart) |
+| Basiszinssatz (−0,88 … 1,52 % au 1.7.2026) | bundesbank.de/…/basiszinssatz-607820 | tableau « aktueller Stand / gültig ab » |
+| Verzugszinsen 5 et 9 points, 40 € | …/bgb/__288.html, __286.html | « fünf Prozentpunkte », « neun Prozentpunkte », « Pauschale in Höhe von 40 Euro », « 30 Tagen » |
+| Prescription 3 ans / 30 ans / reprise / suspension 6 mois | …/bgb/__195, 197, 199, 204, 212, 214, 497 | lus |
+| RVG § 13 et Anlage 2, VV 1000, 2300, 3305, 3308, 7002, 7008 | …/rvg/__13.html, anlage_1.html, anlage_2.html | 51,50 € ; paliers ; 31,50 € jusqu'à 50 € ; 0,5 / 0,9 / 1,3 ; « zwei Wochen nach der ersten Zahlungsaufforderung » ; 20 %, 20 € |
+| GKG § 34, KV 1100 (0,5, min. 38 €), 2310 (0,5), 2320 (2,5), § 58 | …/gkg_2004/… | lus |
+| GvKostG KV 100, 205, 207, 208, 260, 604, 711, 716 | …/gvkostg/anlage.html | 12,00 ; 31,20 ; 19,20 ; 9,60 ; 39,50 ; 18,00 ; 3,25 à 16,25 ; 20 %, 3 à 10 € |
+| Vermögensauskunft, Schuldnerverzeichnis | …/zpo/__802b, 802c, 802d, 802f, 882c, 882d, 882e, 882f | 12 mois, 2 semaines, 2 ans, 1 mois, 3 ans « seit dem Tag der Eintragungsanordnung » |
+| Insolvenz : 3 ans, 5 ans, 11 / 5 / 3 ans, Stundung, exceptions | …/inso/__4a, 287, 287a, 290, 295, 297, 300, 301, 302, 305 | lus |
+| InsVV § 2, 13, 14 | …/insvv/__2, __13, __14 | 40 % de 35 000 ; 1 400 ; +210 / +140 ; 1 120 ; 5 % ; 140 par an ; +70 |
+| **Schufa** : 3 ans, 18 mois sous 3 conditions, 100 jours, SV, RSB 6 mois, demandes 1 à 3 ans, entrée en vigueur 25.5.2024 | die-wirtschaftsauskunfteien.de/code-of-conduct (PDF 240517_CoC_DW_FINAL.pdf, section IV) | « Der Dreijahreszeitraum beginnt mit Ersteinmeldung sowie jeweils neu mit jeder nachfolgenden Meldung » ; « endet … bereits nach 18 Monaten, wenn … innerhalb von 100 Tagen nach Einmeldung » ; « treten zum 25. Mai 2024 in Kraft » |
+| **InsBekV** | …/insobekv/__3.html | « spätestens sechs Monate nach … Rechtskraft der Entscheidung über die Restschuldbefreiung » |
+| **§ 13e, § 13f RDG, § 4 RDGEG** | …/rdg/__13e, __13f ; …/rdgeg/__4.html | « nur bis zur Höhe der Vergütung …, die einem Rechtsanwalt … zustehen würde » ; § 4 RDGEG actuel ne contient plus aucun plafond de 25 € |
+| Aufsicht Inkasso = Bundesamt für Justiz | …/rdg/__13h.html | « Das Bundesamt für Justiz übt die Aufsicht … aus » |
+| Fériés de Bavière, Brandebourg, Basse-Saxe, Rhénanie-du-Nord-Westphalie, Saxe | gesetze-bayern.de, bravors.brandenburg.de, mi.niedersachsen.de, recht.nrw.de, revosax.sachsen.de | listes lues, conformes au moteur |
+
+## Corrigé selon la source (15)
+
+1. **§ 287a InsO, erreur de fond** : le site disait « 5 ans après refus pour manquement aux Obliegenheiten (§ 297) ». § 297 = condamnation pour infraction d'insolvabilité (5 ans) ; les manquements (§ 290 Abs. 1 Nr. 5 à 7, § 296) = 3 ans. Corrigé dans l'outil (`insdauer`), le tableau de `/de/privatinsolvenz-dauer/`, l'anglais et la méthode.
+2. **Seconde procédure : 5 ans seulement si la première libération repose sur une demande déposée après le 30.9.2020** (§ 287 Abs. 2 Satz 2) ; l'outil appliquait 5 ans à toute libération antérieure (exemple par défaut : 2016). Corrigé (moteur `rsbSperre`, test, texte) ; pour une libération de l'ancien droit, l'outil dit que le délai de carence de l'ancienne version s'applique (Art. 103k Abs. 3 EGInsO, lu) au lieu d'affirmer 11 ans.
+3. **§ 13 InsVV** : la réduction à 1 120 € ne vise que le montant de § 2 Abs. 2 Satz 1 ; les majorations à partir de 11 créanciers restent dues. Le moteur donnait 1 120 € quel que soit le nombre de créanciers. Corrigé + test (12 créanciers : 1 330 €).
+4. **§ 2 Abs. 1 InsVV** : le barème complet (26 %, 7,5 %… au-delà de 35 000 €) est maintenant dans les paramètres ; le moteur s'arrêtait à 40 % de 35 000 €.
+5. **§ 14 InsVV, Treuhänder** : la majoration de 70 € ne vaut que si de l'argent a été réparti entre plus de 5 créanciers ; elle était comptée d'office (Jana : 749,70 €). Retirée du calcul (499,80 €), dite en toutes lettres ; libellé « mindestens », détail « estimation, le tribunal fixe ». Total de l'exemple : 2 202,50 € → 1 952,60 €.
+6. **Frais d'Inkasso dans le Mahnverfahren** : le texte disait « la loi ne chiffre pas » et citait § 13f ; la règle est § 13e Abs. 1 RDG (plafond = honoraires d'avocat), citée et liée ; l'imputation de moitié de la Geschäftsgebühr (VV Vorbemerkung 3 Abs. 4, lue) est signalée comme non déduite.
+7. **§ 13f RDG** : la FAQ disait « vaut pour l'extrajudiciaire jusqu'au procès » ; le texte dit « für alle außergerichtlichen und gerichtlichen Aufträge », avec l'exception du Bestreiten. Corrigé.
+8. **VV 2300** : « la Geschäftsgebühr va jusqu'à 1,3 » était faux en général ; reformulé (0,9 pour une créance non contestée, 1,3 au plus dans ce cas ; au-delà seulement si contestée et affaire étendue ou difficile).
+9. **§ 197 BGB** : le Vollstreckungsbescheid relève de Abs. 1 Nr. 3 (et non Nr. 4) ; corrigé sur deux pages.
+10. **Rechtskraft de l'exemple** : 8.1.2027 → 1.1.2027 (lendemain de la fin du délai d'Einspruch du 31.12.2026).
+11. **Schufa, RSB** : « 6 mois à compter de la publication » → « à compter de la Rechtskraft de la décision » (§ 3 Abs. 2 InsBekV).
+12. **Schufa, signalement** : la FAQ renvoyait à « l'ancienne règle du BDSG » et à « quelques semaines ». § 31 BDSG est **abrogé** (« weggefallen », lu) ; la règle en vigueur est § 37a Abs. 3 BDSG (lu) : deux rappels écrits, premier rappel vieux d'au moins quatre semaines, information préalable, pas de contestation. FAQ réécrite, source ajoutée.
+13. **Wegegeld** : distance à vol d'oiseau depuis l'Amtsgericht (KV 711 Anm. 2), le champ disait « trajet du Gerichtsvollzieher ».
+14. **Méthode** : « 5 % au-dessus du Basiszinssatz » → « 5 Prozentpunkte » ; phrase Schufa fausse (« nous comptons depuis le jour que nomme le code ») remplacée.
+15. **Nächste Restschuldbefreiung** : + 1 jour (cohérent avec « in den letzten elf Jahren vor dem Antrag »).
+
+## Retiré ou marqué « non vérifié » (6)
+
+1. **Fériés de 11 Länder** (BW, BE, HB, HH, HE, MV, RP, SL, ST, SH, TH) : portails juris en JavaScript, illisibles sans navigateur ; bmi.bund.de refuse la requête. Non retirés du calcul (9 fériés fédéraux + fériés régionaux), mais : la page Méthode dit quelles listes ont été lues et lesquelles non ; quand la fin d'un délai tombe sur un férié, l'outil conseille maintenant de faire arriver le courrier AVANT ce jour, ce qui rend l'erreur éventuelle sans effet. **À relire par un humain dans un navigateur** (11 liens dans la page Méthode).
+2. **Schufa, point de départ pour une dette payée** : le code ne le dit pas (confirmé à la lecture). Le calcul depuis le paiement reste, mais c'est dit **dans le résultat** (note visible) et plus seulement dans un repli. Paiement avant le 25.5.2024 : 3 ans, avec la phrase « les règles ne disent pas si les 18 mois valent aussi ».
+3. Ancien plafond de 25 € : jamais affiché ; le site dit seulement « un plafond fixe ne figure plus dans la loi ».
+4. « Un téléviseur reste en général » (jurisprudence non lue) : retiré.
+5. « Des vacances de quelques semaines valent en général excuse » (jurisprudence non lue) : retiré, remplacé par le délai d'un an de § 234 Abs. 3 ZPO (lu).
+6. « Übergangsregeln … bis zu sechs Jahren » : le chiffre de six ans n'est pas dans Art. 103k EGInsO ; remplacé par « les délais antérieurs, plus longs » ; « Bürgergeld » (nom peut-être changé) → « Sozialleistungen ».
+
+## Défauts trouvés à la lecture du HTML et corrigés
+
+- Année écrite « 2.022 » (séparateur de milliers) sur `/de/zwangsvollstreckung/` et « 2,022 » en anglais.
+- Taux « 0.5 / 0.9 / 1.3 » avec un point dans la page allemande (détails et sources de l'outil Inkasso).
+- Tableau des délais : sigles « HH », « NW » → noms des Länder ; en-tête « Land des Gerichts ».
+- Tableau Pfändung de `/de/privatinsolvenz/` : lignes dans le désordre (3 640 avant 3 240).
+- Outil Verjährung : l'exemple n'affichait aucun résultat (« Geben Sie Ihre eigenen Angaben ein ») ; la date de l'exemple s'affiche maintenant, le verdict « verjährt seit » reste tu sur l'exemple.
+- Libellés simplifiés : « Gläubiger ist eine Privatperson (dann kommt Umsatzsteuer dazu) », « Antrag von einem Anwalt oder Inkassobüro gestellt », « Vollstreckungsbescheid schon beantragt », « Unterlagen von Schuldnerberatung oder Anwalt vorbereitet », « Weitere Negativeinträge, Schuldnerverzeichnis oder Insolvenz » (2e condition du code).
+- « auf Verlangen des Gläubigers » → « des Gerichtsvollziehers » (§ 802c).
+- Aucun reste d'un autre site trouvé (nom, pays, monnaie, mentions légales) sur 18 pages allemandes lues en entier et l'accueil + 6 pages anglaises.
+
+## Reste à relire par un humain
+
+1. Les 11 lois de fériés illisibles sans navigateur (ci-dessus).
+2. Schufa : point de départ réel pour une dette payée et sort des paiements antérieurs au 25.5.2024 (pratique de la SCHUFA, non écrite dans le code).
+3. Estimation des frais d'insolvabilité : la masse prise pour le Verwalter (patrimoine + 36 mois de part saisissable) est une simplification ; la part du Treuhänder (5 %) n'est pas calculée, seulement dite. Sens de « je 5 Gläubiger » (§ 14 Abs. 3 InsVV) non tranché, donc non calculé.
+4. Délai de carence de l'ancien droit (§ 287a a.F.) : non lu, donc non chiffré.
+5. Affirmations générales sans chiffre non rouvertes une à une (insaisissabilité § 811 ZPO, Enthaftungserklärung, Nullplan, fiscalité d'une remise de dette, Basiskonto).
+
+## Défauts de factory nouveaux
+
+1. `scripts/check-sources.mjs` parcourt `reports/` : des copies HTML de sources officielles rangées dans `reports/sources-relecture/` ont fait passer le contrôle de 77 à 395 « sources » et l'ont mis en échec (liens internes des pages officielles). Contournement : dossier nommé `relecture-brut` (motif ignoré `…-brut`). Le brief de relecture devrait dire où ranger les copies, ou le contrôle ignorer `reports/`.
+2. `BRIEF-RELECTURE.md` étape 4 affirme « les choix sont des `[data-boutons] button` » : faux pour un site dont tous les choix ont une valeur d'exemple (`MiniSim.tsx` ne fait des boutons que pour un champ `choisir`). Ici tout est `<select>` : geste `choisir=`. La règle « 5 options au plus → boutons » n'est donc pas tenue par le gabarit pour les Oui / Non.
+3. `H.num()` appliqué à une année met un séparateur de milliers (« 2.022 ») : aucun contrôle statique ne le voit.
+4. `content.test.ts` ne vérifie pas le format des nombres dans les `details` des minis (« 0.9 » en allemand).

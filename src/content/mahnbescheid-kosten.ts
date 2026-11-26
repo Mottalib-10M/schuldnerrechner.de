@@ -21,7 +21,7 @@ export default defineGuide({
   miniHref: 'mahnbescheid',
   tool: 'mini',
   related: ['mahnbescheid', 'vollstreckungsbescheid', 'inkasso', 'verzugszinsen'],
-  sources: ['gkgkv', 'gkg34', 'rvgvv', 'rvg13', 'rvgtab', 'rdg13f'],
+  sources: ['gkgkv', 'gkg34', 'rvgvv', 'rvg13', 'rvgtab', 'rdg13e', 'rdg13f'],
   de: {
     slug: 'mahnbescheid-kosten',
     nav: 'Kosten Mahnbescheid',
@@ -37,7 +37,7 @@ ${tabelle(H)}
 <h2>Was zusätzlich im Mahnbescheid steht</h2>
 <p>Neben den Kosten des Verfahrens führt der Mahnbescheid die Hauptforderung, die Zinsen bis zum Antrag und die vorgerichtlichen Kosten auf, etwa ${H.a('inkasso', 'Inkassokosten')}. Diese Posten prüfen Sie getrennt: Zu hohe Inkassokosten oder ${H.a('verzugszinsen', 'Zinsen')} können Sie mit einem Teilwiderspruch angreifen.</p>
 <h2>Inkasso statt Anwalt</h2>
-<p>Inkassodienstleister dürfen Gläubiger im Mahnverfahren vertreten. Das Gesetz nennt für ihre erstattungsfähige Vergütung in diesem Abschnitt keinen eigenen Betrag; der Rechner setzt deshalb die Anwaltsgebühren als Obergrenze an. Hat ein Inkasso den Mahnbescheid beantragt und verlangt mehr, widersprechen Sie diesem Teil. Hat der Gläubiger erst ein Inkasso und dann einen Anwalt beauftragt, sind die Kosten nach ${H.src('rdg13f', '§ 13f RDG')} zusammen nur so hoch erstattungsfähig, als hätte er nur einen Anwalt beauftragt.</p>
+<p>Inkassodienstleister dürfen Gläubiger im Mahnverfahren vertreten. Nach ${H.src('rdg13e', '§ 13e Abs. 1 RDG')} kann der Gläubiger ihre Kosten nur bis zur Höhe der Vergütung ersetzt verlangen, die einem Rechtsanwalt für diese Tätigkeit zustünde; einen festen Höchstbetrag nennt das Gesetz nicht mehr. Der Rechner setzt deshalb die Anwaltsgebühren als Obergrenze an. Hat ein Inkasso den Mahnbescheid beantragt und verlangt mehr, widersprechen Sie diesem Teil. Hat der Gläubiger erst ein Inkasso und dann einen Anwalt beauftragt, sind die Kosten nach ${H.src('rdg13f', '§ 13f RDG')} zusammen nur so hoch erstattungsfähig, als hätte er nur einen Anwalt beauftragt.</p>
 <h2>Wenn Sie widersprechen</h2>
 <p>Dann entscheidet ein Gericht im normalen Verfahren, und wer verliert, trägt alle Kosten beider Seiten. Die Gebühren steigen dort deutlich. Widersprechen Sie deshalb nur, wenn Sie gute Gründe haben. Die Frist berechnet der ${H.a('mahnbescheid', 'Widerspruchsrechner')}.</p>`,
     faqs: (H) => [
@@ -62,7 +62,7 @@ ${tabelle(H)}
 <h2>What else the order lists</h2>
 <p>Besides the procedure costs, the order lists the principal, interest up to the application and pre-court costs such as ${H.a('inkasso', 'collection fees')}. Check those separately: excessive collection fees or ${H.a('verzugszinsen', 'interest')} can be challenged with a partial objection.</p>
 <h2>Collector instead of lawyer</h2>
-<p>Debt collectors may represent creditors in payment-order proceedings. The statute gives no separate figure for their recoverable fee at this stage, so the calculator uses lawyer fees as the ceiling. If a collector filed the order and asks for more, object to that part. If the creditor first used a collector and then a lawyer, under ${H.src('rdg13f', 's. 13f RDG')} the combined costs are recoverable only as if it had used a lawyer alone.</p>
+<p>Debt collectors may represent creditors in payment-order proceedings. Under ${H.src('rdg13e', 's. 13e(1) RDG')} the creditor can recover their costs only up to what a lawyer would be paid for the same work; the statute no longer names a fixed cap. The calculator therefore uses lawyer fees as the ceiling. If a collector filed the order and asks for more, object to that part. If the creditor first used a collector and then a lawyer, under ${H.src('rdg13f', 's. 13f RDG')} the combined costs are recoverable only as if it had used a lawyer alone.</p>
 <h2>If you object</h2>
 <p>A court then decides in ordinary proceedings, and the loser bears both sides’ costs. Fees there rise considerably. So object only with good reasons. The ${H.a('mahnbescheid', 'objection calculator')} gives the deadline.</p>`,
     faqs: (H) => [

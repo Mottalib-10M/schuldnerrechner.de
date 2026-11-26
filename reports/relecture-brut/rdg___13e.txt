@@ -1,0 +1,3 @@
+(1) Ein Gläubiger kann die Kosten, die ihm ein Inkassodienstleister für seine Tätigkeit berechnet hat, von seinem Schuldner nur bis zur Höhe der Vergütung als Schaden ersetzt verlangen, die einem Rechtsanwalt für diese Tätigkeit nach den Vorschriften des Rechtsanwaltsvergütungsgesetzes zustehen würde.
+(2) Die Erstattung der Vergütung von Inkassodienstleistern für die Vertretung im Zwangsvollstreckungsverfahren richtet sich nach § 788 der Zivilprozessordnung.
+ <div id="fusszeile"

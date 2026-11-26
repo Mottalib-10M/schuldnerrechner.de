@@ -26,7 +26,7 @@ export default defineGuide({
 <h2>Wo Sie kostenlose Hilfe finden</h2>
 <ul><li>Schuldnerberatungsstellen der Wohlfahrtsverbände (Caritas, Diakonie, Arbeiterwohlfahrt, Deutsches Rotes Kreuz).</li>
 <li>Verbraucherzentralen, je nach Land kostenlos oder gegen eine kleine Gebühr.</li>
-<li>Die Schuldnerberatung Ihrer Stadt oder Ihres Landkreises, vorrangig für Menschen mit Bürgergeld oder geringem Einkommen.</li></ul>
+<li>Die Schuldnerberatung Ihrer Stadt oder Ihres Landkreises, vorrangig für Menschen mit Sozialleistungen oder geringem Einkommen.</li></ul>
 <p>Wartezeiten von einigen Wochen sind üblich. Bei einer drohenden Frist, etwa einem ${H.a('mahnbescheid', 'Mahnbescheid')}, sagen Sie das beim ersten Anruf: Viele Stellen haben eine Notfallsprechstunde.</p>
 <h2>Vorsicht vor bezahlten Schuldenregulierern</h2>
 <p>Firmen, die gegen Vorkasse oder Monatsraten eine „Schuldenregulierung“ anbieten, sind keine anerkannten Stellen. Oft fließt Ihr Geld erst in deren Gebühren. Eine Bescheinigung für die Insolvenz dürfen nur anerkannte Stellen, Rechtsanwälte, Notare und Steuerberater ausstellen. Wer Ihnen einen Kredit trotz Schufa verspricht, verlangt meist Gebühren im Voraus.</p>

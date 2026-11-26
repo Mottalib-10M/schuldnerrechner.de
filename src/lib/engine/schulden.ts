@@ -152,8 +152,8 @@ export function pfaendbar(netto: number, personen: number, stand: PfStand = '202
 /* ---------------------------------------------------------------- Privatinsolvenz (InsO, GKG KV 2310/2320, InsVV) */
 export function verwalterMin(glaeubiger: number, stelle: boolean) {
   const i = P.insolvenz;
-  if (stelle) return i.verwalter_min_stelle;
-  let v = i.verwalter_min;
+  // § 13 InsVV ne réduit que le montant de § 2 Abs. 2 Satz 1 ; les majorations par créanciers (Satz 2, 3) restent dues.
+  let v = stelle ? i.verwalter_min_stelle : i.verwalter_min;
   if (glaeubiger > i.verwalter_min_glaeubiger) {
     const bis30 = Math.min(glaeubiger, 30) - i.verwalter_min_glaeubiger;
     v += Math.ceil(bis30 / 5) * i.verwalter_plus_11_30;
@@ -164,10 +164,13 @@ export function verwalterMin(glaeubiger: number, stelle: boolean) {
 export function insolvenzKosten(masse: number, glaeubiger: number, stelle: boolean, treuhaenderJahre: number) {
   const i = P.insolvenz;
   const gericht = r2(Math.max(gkg(masse) * i.gericht_antrag, P.gkg.min) + Math.max(gkg(masse) * i.gericht_durchfuehrung, P.gkg.min));
-  const regel = Math.min(masse, i.verwalter_quote_bis) * i.verwalter_quote;
+  // § 2 Abs. 1 InsVV : barème dégressif par tranches de la masse.
+  let regel = 0, prev = 0;
+  for (const [bis, satz] of i.verwalter_staffel) { if (masse <= prev) break; regel += (Math.min(masse, bis) - prev) * satz; prev = bis; }
   const verwalter = r2(Math.max(regel, verwalterMin(glaeubiger, stelle)) * (1 + P.ust));
-  const thJahr = i.treuhaender_min_jahr + (glaeubiger > 5 ? Math.ceil((glaeubiger - 5) / 5) * i.treuhaender_plus_5 : 0);
-  const treuhaender = r2(Math.max(thJahr * treuhaenderJahre, 0) * (1 + P.ust));
+  // § 14 Abs. 3 InsVV : minimum par année. La majoration de 70 € « je 5 Gläubiger » ne vaut que si le Treuhänder a
+  // réparti de l'argent entre plus de 5 créanciers : elle n'est pas comptée ici (dite en toutes lettres à l'écran).
+  const treuhaender = r2(Math.max(i.treuhaender_min_jahr * treuhaenderJahre, 0) * (1 + P.ust));
   return { gericht, verwalter, treuhaender, gesamt: r2(gericht + verwalter + treuhaender) };
 }
 export function insolvenzZahlung(netto: number, personen: number, glaeubiger: number, schulden: number, stelle = true) {
@@ -181,7 +184,7 @@ export function insolvenzZahlung(netto: number, personen: number, glaeubiger: nu
 export function insolvenzEnde(eroeffnung: ISO, zweite: boolean) {
   const jahre = zweite ? P.insolvenz.abtretung_jahre_zweite : P.insolvenz.abtretung_jahre;
   const ende = addYears(eroeffnung, jahre);
-  return { jahre, ende, schufaBis: addMonths(ende, P.insolvenz.rsb_schufa_monate), neuerAntragAb: addYears(ende, P.insolvenz.sperre_rsb_jahre) };
+  return { jahre, ende, schufaBis: addMonths(ende, P.insolvenz.rsb_schufa_monate), neuerAntragAb: addDays(addYears(ende, P.insolvenz.sperre_rsb_jahre), 1) };
 }
 
 /* ---------------------------------------------------------------- Schufa (Verhaltensregeln DW 25.5.2024) */
@@ -220,6 +223,9 @@ export function vergleich(verfuegbar: number, forderungen: number[]) {
 export type Vorher = 'keine' | 'erteilt' | 'versagt297' | 'versagt290';
 export function rsbSperre(vorher: Vorher, datum: ISO) {
   const i = P.insolvenz;
+  // § 287 Abs. 2 Satz 2 InsO : 5 ans seulement si la 1re libération repose sur une demande déposée après le 30.9.2020 ;
+  // une décision rendue avant cette date relève donc à coup sûr de l'ancien droit (Art. 103k Abs. 3 EGInsO).
+  const altesRecht = vorher === 'erteilt' && datum <= i.abtretung_zweite_antrag_nach;
   const jahre = vorher === 'erteilt' ? i.sperre_rsb_jahre : vorher === 'versagt297' ? i.sperre_297_jahre : vorher === 'versagt290' ? i.sperre_290_jahre : 0;
-  return { jahre, ab: jahre ? addDays(addYears(datum, jahre), 1) : null, abtretungJahre: vorher === 'erteilt' ? i.abtretung_jahre_zweite : i.abtretung_jahre };
+  return { jahre, ab: jahre ? addDays(addYears(datum, jahre), 1) : null, abtretungJahre: vorher === 'erteilt' && !altesRecht ? i.abtretung_jahre_zweite : i.abtretung_jahre, altesRecht };
 }

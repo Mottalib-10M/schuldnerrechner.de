@@ -81,7 +81,8 @@ describe('Schufa (CoC DW 25.5.2024)', () => {
 
 describe('Privatinsolvenz', () => {
   it('ouverture 1.9.2026 → fin 1.9.2029 ; 2e procédure 5 ans', () => { expect(insolvenzEnde('2026-09-01', false).ende).toBe('2029-09-01'); expect(insolvenzEnde('2026-09-01', true).ende).toBe('2031-09-01'); });
-  it('Verwalter minimum', () => { expect(verwalterMin(6, false)).toBe(1400); expect(verwalterMin(12, false)).toBe(1610); expect(verwalterMin(31, false)).toBe(1400 + 4 * 210 + 140); expect(verwalterMin(6, true)).toBe(1120); });
+  it('Verwalter minimum', () => { expect(verwalterMin(6, false)).toBe(1400); expect(verwalterMin(12, false)).toBe(1610); expect(verwalterMin(31, false)).toBe(1400 + 4 * 210 + 140); expect(verwalterMin(6, true)).toBe(1120); expect(verwalterMin(12, true)).toBe(1330); expect(verwalterMin(40, false)).toBe(2520); });
+  it('Verwalter : barème § 2 Abs. 1 InsVV au-delà de 35 000 € ; Treuhänder au minimum de 140 € par an', () => { const k = insolvenzKosten(48000, 6, false, 3); expect(k.verwalter).toBe(r(14000 + 13000 * 0.26, 1.19)); expect(k.treuhaender).toBe(r(420, 1.19)); });
   it('masse nulle : frais de justice 0,5 + 2,5 sur la première tranche', () => { expect(insolvenzKosten(0, 6, true, 0).gericht).toBe(120); });
   it('Jana : 2 100 € net, 1 enfant → rien de saisissable', () => { expect(insolvenzZahlung(2100, 1, 6, 18000).monat).toBe(0); });
 });
@@ -93,6 +94,7 @@ describe('Budget et accord', () => {
 import { rsbSperre } from './index';
 describe('§ 287a Sperrfristen', () => {
   it('RSB erteilt 1.9.2029 → neuer Antrag ab 2.9.2040, dann 5 Jahre', () => { const s = rsbSperre('erteilt', '2029-09-01'); expect(s.ab).toBe('2040-09-02'); expect(s.abtretungJahre).toBe(5); });
+  it('RSB erteilt vor dem 1.10.2020 : altes Recht, neue Abtretungsfrist 3 Jahre', () => { const s = rsbSperre('erteilt', '2016-05-01'); expect(s.altesRecht).toBe(true); expect(s.abtretungJahre).toBe(3); });
   it('versagt nach § 290 → 3 Jahre', () => { expect(rsbSperre('versagt290', '2026-01-10').ab).toBe('2029-01-11'); });
   it('keine → sofort', () => { expect(rsbSperre('keine', '2026-01-10').ab).toBeNull(); });
 });

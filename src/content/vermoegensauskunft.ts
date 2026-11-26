@@ -18,7 +18,7 @@ export default defineGuide({
   miniHref: 'schuldnerverzeichnis',
   tool: 'mini',
   related: ['schuldnerverzeichnis', 'gerichtsvollzieher', 'schufa-eintrag-loeschen', 'zwangsvollstreckung'],
-  sources: ['zpo802c', 'zpo802d', 'zpo882c', 'zpo882e', 'zpo802b', 'gvkostg'],
+  sources: ['zpo802c', 'zpo802d', 'zpo882c', 'zpo882d', 'zpo882e', 'zpo802b', 'gvkostg'],
   de: {
     slug: 'vermoegensauskunft',
     nav: 'Vermögensauskunft',
@@ -29,7 +29,7 @@ export default defineGuide({
     intro: 'Geben Sie den Tag ein, an dem Sie die Vermögensauskunft abgegeben haben. Der Rechner nennt die Frist für die Zahlung, die Sperrfrist und die Gebühr.',
     resume: (H) => `Bei der Vermögensauskunft legen Sie dem Gerichtsvollzieher alle Einnahmen, Konten, Forderungen und Wertgegenstände offen und versichern die Richtigkeit an Eides statt. Der Gläubiger bekommt eine Abschrift und weiß dann, wo eine Pfändung lohnt. Die Gebühr des Gerichtsvollziehers beträgt ${H.eur(H.P.gv.va, 2)}, und sie kommt auf Ihre Schuld. Nach der Abgabe haben Sie einen Monat, um dem Gerichtsvollzieher nachzuweisen, dass der Gläubiger vollständig bezahlt ist; sonst ordnet er die Eintragung ins Schuldnerverzeichnis an. Zeigt Ihre Auskunft, dass eine Vollstreckung offensichtlich nicht zur vollen Befriedigung führt, darf er die Eintragung sogar sofort anordnen. Jana hat ihre Auskunft am ${H.date(ex(H).va_abgabe)} abgegeben; der Nachweis muss bis ${H.date(jana(H).zahlenBis)} vorliegen. Eine neue Vermögensauskunft kann für ${H.num(H.P.frist.va_sperre_jahre)} Jahre nicht verlangt werden, bis ${H.date(jana(H).sperreBis)}, außer Ihre Verhältnisse haben sich wesentlich geändert. Ein Ratenplan mit dem Gerichtsvollzieher, den Sie einhalten, verhindert die Eintragung.`,
     body: (H) => `<h2>Vermögensauskunft: Pflicht und Inhalt</h2>
-<p>Nach ${H.src('zpo802c', '§ 802c ZPO')} müssen Sie auf Verlangen des Gläubigers Auskunft über Ihr Vermögen geben: Arbeitgeber, Konten, Versicherungen, Fahrzeuge, Forderungen gegen Dritte, auch Schenkungen der letzten Jahre. Falsche Angaben sind strafbar. Wer zum Termin nicht erscheint, riskiert einen Haftbefehl zur Erzwingung der Auskunft.</p>
+<p>Nach ${H.src('zpo802c', '§ 802c ZPO')} müssen Sie auf Verlangen des Gerichtsvollziehers Auskunft über Ihr Vermögen geben: Arbeitgeber, Konten, Versicherungen, Fahrzeuge, Forderungen gegen Dritte, auch Schenkungen der letzten Jahre. Falsche Angaben sind strafbar. Wer zum Termin nicht erscheint, riskiert einen Haftbefehl zur Erzwingung der Auskunft.</p>
 <h2>Die Frist von einem Monat</h2>
 ${folgen(H)}
 <p>Die Regeln stehen in ${H.src('zpo882c', '§ 882c Abs. 1 ZPO')}. Der Nachweis geht an den Gerichtsvollzieher, am besten mit einer schriftlichen Bestätigung des Gläubigers. Gelöscht wird ein Eintrag nach ${H.src('zpo882e', '§ 882e ZPO')} drei Jahre nach der Eintragungsanordnung, siehe ${H.a('schuldnerverzeichnis', 'Löschung im Schuldnerverzeichnis')}.</p>
@@ -54,7 +54,7 @@ ${folgen(H)}
     intro: 'Statement of assets calculator: enter the day you gave the statement of assets. The calculator gives the payment deadline, the two-year bar and the bailiff’s fee, and what next.',
     resume: (H) => `With a statement of assets (<em>Vermögensauskunft</em>) you disclose to the bailiff all income, accounts, claims and valuables and confirm it in lieu of an oath. The creditor receives a copy and then knows where seizure is worthwhile. The bailiff’s fee is ${H.eur(H.P.gv.va, 2)}, and it is added to your debt. After giving it you have one month to prove to the bailiff that the creditor has been paid in full; otherwise the bailiff orders entry in the debtor register. If your statement shows that enforcement obviously cannot pay the creditor in full, the entry can even be ordered at once. Jana gave her statement on ${H.date(ex(H).va_abgabe)}; proof must be in by ${H.date(jana(H).zahlenBis)}. A new statement cannot be demanded for ${H.num(H.P.frist.va_sperre_jahre)} years, until ${H.date(jana(H).sperreBis)}, unless your situation has changed substantially. A payment plan with the bailiff that you keep to prevents the entry.`,
     body: (H) => `<h2>Statement of assets: duty and content</h2>
-<p>Under ${H.src('zpo802c', 's. 802c ZPO')} you must disclose your assets at the creditor’s request: employer, accounts, insurance, vehicles, claims against others, and gifts made in recent years. False statements are a criminal offence. Failing to attend risks an arrest warrant to compel the statement.</p>
+<p>Under ${H.src('zpo802c', 's. 802c ZPO')} you must disclose your assets when the bailiff requires it: employer, accounts, insurance, vehicles, claims against others, and gifts made in recent years. False statements are a criminal offence. Failing to attend risks an arrest warrant to compel the statement.</p>
 <h2>The one-month period</h2>
 ${folgen(H)}
 <p>The rules are in ${H.src('zpo882c', 's. 882c(1) ZPO')}. Proof goes to the bailiff, ideally with written confirmation from the creditor. An entry is deleted under ${H.src('zpo882e', 's. 882e ZPO')} three years after the entry order: see ${H.a('schuldnerverzeichnis', 'deletion from the debtor register')}.</p>
