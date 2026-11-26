@@ -6,8 +6,8 @@
  "valid_to": "2027-06-30",
  "exemple": {
   "description": {
-   "de": "Beispiel: Jana aus Hamburg, 2 100 € netto im Monat, ein Kind, Handyrechnung über 480 € seit März 2025 offen",
-   "en": "Example: Jana from Hamburg, €2,100 net a month, one child, a €480 phone bill unpaid since March 2025"
+   "de": "Beispiel: Jana aus Hamburg, 2 100 € netto im Monat, ein Kind, eine Handyrechnung über 480 € seit März 2025 offen, insgesamt 18 000 € Schulden bei sechs Gläubigern",
+   "en": "Example: Jana from Hamburg, €2,100 net a month, one child, a €480 phone bill unpaid since March 2025, €18,000 of debts with six creditors in all"
   },
   "valeurs": {
    "land": "HH",
@@ -22,8 +22,12 @@
    "glaeubiger": 6,
    "fixkosten": 1450,
    "raten": 520,
-   "eroeffnung": "2026-09-01",
-   "va_abgabe": "2026-10-14"
+   "eroeffnung": "2027-06-01",
+   "va_abgabe": "2027-03-10",
+   "rechtskraft": "2027-01-08",
+   "sv_anordnung": "2027-04-10",
+   "einmeldung": "2025-09-01",
+   "vergleich_betrag": 4500
   }
  },
  "frist": {
@@ -287,7 +291,7 @@
   "erledigt_jahre": 3,
   "erledigt_kurz_monate": 18,
   "kurz_tage": 100,
-  "kurz_ab": "2025-01-01",
+  "kurz_ab": "2024-05-25",
   "sv_jahre": 3,
   "rsb_monate": 6,
   "anfrage_min_jahre": 1,

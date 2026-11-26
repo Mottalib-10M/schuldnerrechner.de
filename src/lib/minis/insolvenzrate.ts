@@ -1,0 +1,31 @@
+import { insolvenzZahlung, freibetrag, P } from '../engine';
+import { T, EX, euros, pct, pfad, type L } from './_kit';
+import type { MiniSpec } from '../mini-types';
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Was bleibt Ihnen in der Privatinsolvenz?', 'What do you keep in personal insolvency?'),
+  cta: T(l, 'Was kostet das Verfahren?', 'What does the procedure cost?'),
+  exemple: T(l, `Beispiel: Jana, ${euros(EX.netto, 'de')} netto, ein Kind, ${euros(EX.gesamtschulden, 'de')} Schulden bei ${EX.glaeubiger} Gläubigern`, `Example: Jana, ${euros(EX.netto, 'en')} net, one child, ${euros(EX.gesamtschulden, 'en')} owed to ${EX.glaeubiger} creditors`),
+  inputs: [
+    { id: 'netto', label: T(l, 'Nettoeinkommen im Monat', 'Net income per month'), def: EX.netto, unit: '€', max: 100000, remember: 'sr-netto', help: T(l, 'Wie auf der Lohnabrechnung ausgezahlt, ohne Kindergeld.', 'As paid out on your payslip, without child benefit.') },
+    { id: 'unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
+    { id: 'schulden', label: T(l, 'Schulden insgesamt', 'Total debts'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
+    { id: 'glaeubiger', label: T(l, 'Zahl der Gläubiger', 'Number of creditors'), def: EX.glaeubiger, max: 500, avance: true },
+  ],
+  run: (v) => {
+    const z = insolvenzZahlung(v.netto, v.unterhalt, v.glaeubiger, v.schulden);
+    return {
+      head: [T(l, 'Bleibt Ihnen im Monat', 'You keep each month'), euros(z.bleibt, l)],
+      rows: [
+        [T(l, 'Geht monatlich an den Treuhänder', 'Paid monthly to the trustee'), euros(z.monat, l)],
+        [T(l, `In ${z.monate} Monaten zusammen`, `Over ${z.monate} months`), euros(z.masse, l)],
+        [T(l, 'Davon Verfahrenskosten', 'Of which procedure costs'), euros(Math.min(z.kosten, z.masse), l)],
+        [T(l, 'Bei den Gläubigern kommt an', 'Reaches the creditors'), `${euros(z.anGlaeubiger, l)} (${pct(z.quote, l, 1)})`],
+      ],
+      alert: z.masse < z.kosten ? T(l, `Ihr pfändbarer Betrag deckt die Verfahrenskosten von etwa ${euros(z.kosten, l)} nicht: Sie beantragen die Stundung, die Restschuldbefreiung bleibt möglich.`, `Your seizable amount does not cover the roughly ${euros(z.kosten, l)} of procedure costs: you apply for deferral, and debt discharge remains possible.`) : undefined,
+      note: T(l, `Pfändungsfrei ab 1. Juli 2026: ${euros(freibetrag(v.unterhalt), l)} bei Ihrer Zahl an Unterhaltsberechtigten. Ändert sich jedes Jahr am 1. Juli.`, `Exempt from 1 July 2026: ${euros(freibetrag(v.unterhalt), l)} for your number of dependants. Changes every 1 July.`),
+      details: T(l, 'Gerechnet mit der Pfändungstabelle ab 1. Juli 2026 über die ganze Abtretungsfrist, ohne Lohnerhöhung, ohne Erbschaft, ohne Steuererstattung. Kosten: Gericht und Treuhänder bei Antrag über eine Schuldnerberatungsstelle.', 'Computed with the garnishment table from 1 July 2026 across the whole assignment period, with no pay rise, inheritance or tax refund. Costs: court and trustee where the application goes through a debt-advice agency.'),
+      sources: T(l, `§ 850c ZPO mit Pfändungsfreigrenzenbekanntmachung 2026 (BGBl. 2026 I Nr. 80); § 287 Abs. 2 InsO (${P.insolvenz.abtretung_jahre} Jahre); GKG KV 2310, 2320; §§ 2, 7, 13 InsVV.`, `s. 850c ZPO with the 2026 garnishment notice (Federal Law Gazette 2026 I No. 80); s. 287(2) InsO (${P.insolvenz.abtretung_jahre} years); GKG items 2310, 2320; ss. 2, 7, 13 InsVV.`),
+      go: [T(l, 'Was kostet das Verfahren?', 'What does the procedure cost?'), pfad(l, 'privatinsolvenz-beantragen')],
+    };
+  },
+});

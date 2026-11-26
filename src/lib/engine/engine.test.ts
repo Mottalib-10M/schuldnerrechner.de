@@ -75,7 +75,7 @@ describe('Gerichtsvollzieher, Vermögensauskunft, Schuldnerverzeichnis', () => {
 describe('Schufa (CoC DW 25.5.2024)', () => {
   it('payé dans les 100 jours, sans autre entrée : 18 mois', () => { const s = schufaLoeschung({ art: 'erledigt', datum: '2026-03-01', einmeldung: '2026-01-15' }); expect(s.kurz).toBe(true); expect(s.ende).toBe('2027-09-01'); });
   it('payé après 100 jours : 3 ans', () => { expect(schufaLoeschung({ art: 'erledigt', datum: '2026-06-01', einmeldung: '2026-01-15' }).ende).toBe('2029-06-01'); });
-  it('payé avant 2025 : 3 ans', () => { expect(schufaLoeschung({ art: 'erledigt', datum: '2024-12-20', einmeldung: '2024-11-01' }).kurz).toBe(false); });
+  it('payé avant l’entrée en vigueur du CoC (25.5.2024) : 3 ans', () => { expect(schufaLoeschung({ art: 'erledigt', datum: '2024-03-20', einmeldung: '2024-01-01' }).kurz).toBe(false); });
   it('Restschuldbefreiung : 6 mois', () => { expect(schufaLoeschung({ art: 'rsb', datum: '2029-09-01' }).ende).toBe('2030-03-01'); });
 });
 
@@ -89,4 +89,10 @@ describe('Privatinsolvenz', () => {
 describe('Budget et accord', () => {
   it('haushalt', () => { const h = haushalt(2100, 1450, 520, 18000); expect(h.frei).toBe(650); expect(h.stufe).toBe('gruen'); expect(h.monate).toBe(28); });
   it('vergleich pro rata', () => { const v = vergleich(3000, [6000, 12000]); expect(v.angebote).toEqual([1000, 2000]); });
+});
+import { rsbSperre } from './index';
+describe('§ 287a Sperrfristen', () => {
+  it('RSB erteilt 1.9.2029 → neuer Antrag ab 2.9.2040, dann 5 Jahre', () => { const s = rsbSperre('erteilt', '2029-09-01'); expect(s.ab).toBe('2040-09-02'); expect(s.abtretungJahre).toBe(5); });
+  it('versagt nach § 290 → 3 Jahre', () => { expect(rsbSperre('versagt290', '2026-01-10').ab).toBe('2029-01-11'); });
+  it('keine → sofort', () => { expect(rsbSperre('keine', '2026-01-10').ab).toBeNull(); });
 });

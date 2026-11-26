@@ -6,7 +6,7 @@
 import type { SourceKey, Params } from './engine/params';
 
 export type Lang = 'de' | 'en';
-export type Group = 'steuern' | 'ust' | 'sozial' | 'anlage';
+export type Group = 'inkasso' | 'gericht' | 'vollstreckung' | 'auswege' | 'insolvenz';
 /** Hauptwerkzeug der Seite: `mini` = der Mini-Rechner der Seite (`mini`) steht als Werkzeug oben (Rechnerseite, 500 bis 700 Wörter). */
 export type Tool = 'mini';
 export interface FAQ { q: string; a: string }

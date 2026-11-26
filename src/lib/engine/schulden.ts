@@ -174,7 +174,7 @@ export function insolvenzZahlung(netto: number, personen: number, glaeubiger: nu
   const monat = pfaendbar(netto, personen, '2026');
   const monate = P.insolvenz.abtretung_jahre * 12;
   const masse = r2(monat * monate);
-  const kosten = insolvenzKosten(masse, glaeubiger, stelle, 0);
+  const kosten = insolvenzKosten(masse, glaeubiger, stelle, P.insolvenz.abtretung_jahre);
   const anGlaeubiger = r2(Math.max(0, masse - kosten.gesamt));
   return { monat, monate, masse, kosten: kosten.gesamt, anGlaeubiger, quote: schulden > 0 ? anGlaeubiger / schulden : 0, bleibt: r2(netto - monat) };
 }
@@ -214,4 +214,12 @@ export function vergleich(verfuegbar: number, forderungen: number[]) {
   const summe = forderungen.reduce((a, b) => a + b, 0);
   const quote = summe > 0 ? Math.min(verfuegbar / summe, 1) : 0;
   return { summe, quote, angebote: forderungen.map((f) => r2(f * quote)) };
+}
+
+/* ---------------------------------------------------------------- Sperrfristen für eine neue Restschuldbefreiung (§ 287a Abs. 2 InsO) */
+export type Vorher = 'keine' | 'erteilt' | 'versagt297' | 'versagt290';
+export function rsbSperre(vorher: Vorher, datum: ISO) {
+  const i = P.insolvenz;
+  const jahre = vorher === 'erteilt' ? i.sperre_rsb_jahre : vorher === 'versagt297' ? i.sperre_297_jahre : vorher === 'versagt290' ? i.sperre_290_jahre : 0;
+  return { jahre, ab: jahre ? addDays(addYears(datum, jahre), 1) : null, abtretungJahre: vorher === 'erteilt' ? i.abtretung_jahre_zweite : i.abtretung_jahre };
 }

@@ -9,5 +9,5 @@ export const PAGES: PageDef[] = Object.entries(mods)
     return g;
   })
   .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-export const GROUPS: Group[] = ['steuern', 'ust', 'sozial', 'anlage'];
+export const GROUPS: Group[] = ['inkasso', 'gericht', 'vollstreckung', 'auswege', 'insolvenz'];
 export const pageById = (id: string) => PAGES.find((p) => p.id === id);
