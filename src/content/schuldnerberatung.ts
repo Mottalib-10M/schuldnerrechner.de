@@ -43,10 +43,10 @@ export default defineGuide({
     slug: 'debt-advice',
     nav: 'Debt advice',
     card: 'Does your money cover the repayments, and when does advice help?',
-    title: 'Schuldnerberatung 2026: free debt advice and a budget check',
+    title: 'Debt advice 2026: free help and a budget check in Germany',
     description: 'Debt advice in Germany (Schuldnerberatung): the calculator shows whether your income covers your repayments and how long it takes, and where to get free help.',
     h1: 'Debt advice: does your money cover the repayments?',
-    intro: 'Enter your income, fixed costs, repayments and debts. The calculator shows what is left, whether the repayments are affordable and how long repaying takes.',
+    intro: 'Debt advice calculator: enter your income, fixed costs, repayments and debts. The calculator shows what is left, whether the repayments are affordable and how long repaying takes.',
     resume: (H) => `You are over-indebted when, in the long run, your income no longer covers your repayments and running bills, even after cutting everything you can do without. The first sum is simple: income minus fixed costs for rent, energy, insurance and food gives the amount available for debts. If that is less than the repayments being asked for, the debt grows every month as interest, reminder fees and collection charges are added. Jana has ${H.eur(ex(H).netto)} of income and ${H.eur(ex(H).fixkosten)} of fixed costs; ${H.eur(jana(H).frei)} is left, so her ${H.eur(ex(H).raten)} of repayments are just affordable. Paying everything left over, she would be debt-free in about ${H.num(jana(H).monate)} months, before interest. If nothing is left, an approved debt-advice service (<em>Schuldnerberatung</em>) helps: it is free at consumer advice centres, charities and local councils, negotiates with every creditor and issues the certificate needed for personal insolvency.`,
     body: (H) => `<h2>Debt advice: what it does</h2>
 <p>An approved debt-advice service first sorts your papers, checks each claim for amount, fees and limitation, and protects your minimum income, for example with a garnishment-protected account. It then draws up a plan for all creditors. If the out-of-court settlement fails, it certifies this under ${H.src('inso305', 's. 305(1) no. 1 of the Insolvency Code (InsO)')}: without that certificate there is no consumer insolvency.</p>

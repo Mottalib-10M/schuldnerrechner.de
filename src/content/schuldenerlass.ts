@@ -53,10 +53,10 @@ ${plan(H)}
     slug: 'debt-settlement-offer',
     nav: 'Settlement offer',
     card: 'How much to offer each creditor in a settlement.',
-    title: 'Schuldenerlass 2026: work out a settlement with creditors',
+    title: 'Debt settlement 2026: work out an offer to your creditors',
     description: 'Debt settlement in Germany (Schuldenerlass): the calculator splits what you can pay among all creditors pro rata and compares it with personal insolvency.',
     h1: 'Debt settlement: how much to offer each creditor?',
-    intro: 'Enter how much you can raise and how much you owe. The calculator gives the rate and the offer to each creditor.',
+    intro: 'Debt settlement calculator: enter how much you can raise and how much you owe. The calculator gives the rate and the offer to each creditor.',
     resume: (H) => `In Germany part of a debt is only written off with the creditor’s consent, through a settlement (<em>Vergleich</em>). The usual approach is an offer to all creditors at the same rate: whatever you can pay as a lump sum or fixed instalments is split in proportion to the claims. Creditors agree when they get more, and sooner, than through garnishment or personal insolvency. Jana can raise ${H.eur(ex(H).vergleich_betrag)}, for example with family help, against ${H.eur(ex(H).gesamtschulden)} of debts. That is a rate of ${H.pct(quote(H), 1)}; she offers the phone company ${H.eur(ex(H).forderung * quote(H), 2)}. In personal insolvency her creditors would probably get ${H.pct(ins(H).quote, 1)} on her income. Pay only once everyone has agreed in writing, and have them confirm they waive the rest. If the settlement fails, it doubles as the out-of-court attempt required before consumer insolvency.`,
     body: (H) => `<h2>Debt settlement: how it works</h2>
 <p>A write-off is a contract: the creditor waives the rest when you pay the agreed sum. There is no unilateral write-off. So that no creditor feels short-changed, each gets the same rate.</p>

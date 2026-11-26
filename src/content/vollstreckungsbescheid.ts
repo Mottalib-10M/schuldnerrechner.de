@@ -55,10 +55,10 @@ ${ablauf(H)}
     slug: 'enforcement-order',
     nav: 'Appeal deadline',
     card: 'By when you can appeal against an enforcement order.',
-    title: 'Vollstreckungsbescheid 2026: deadline to appeal in Germany',
+    title: 'Enforcement order 2026: your deadline to appeal in Germany',
     description: 'Received a German enforcement order (Vollstreckungsbescheid)? The calculator gives the last day to appeal, with state holidays, and why seizure can start.',
     h1: 'Enforcement order: by when can you appeal?',
-    intro: 'Enter the service date and the state. The calculator gives the last day to appeal against the enforcement order.',
+    intro: 'Enforcement order calculator: enter the service date and the state. The calculator gives the last day to appeal against the enforcement order.',
     resume: (H) => `An enforcement order (<em>Vollstreckungsbescheid</em>) follows a court payment order to which no objection was made. It counts as a default judgment: the creditor may enforce at once, sending the bailiff or having wages or a bank account garnished. You can appeal (<em>Einspruch</em>) within ${H.num(H.P.frist.einspruch_wochen)} weeks of service. This is a statutory period: it cannot be extended, and if you miss it you only get reinstatement when the delay was not your fault. If it ends on a Saturday, Sunday or state holiday, it runs to the next working day. Jana was served on ${H.date(ex(H).vb_zugestellt)}; her appeal must reach the court by ${H.date(jana(H).ende)}. The appeal does not stop enforcement by itself; that needs a separate application to suspend it. With no appeal the order becomes final and stays enforceable for thirty years. If the claim is right, an appeal usually only adds cost.`,
     body: (H) => `<h2>Enforcement order: what it means</h2>
 <p>The court issues the enforcement order at the creditor’s request when you did not object to the payment order in time (${H.src('zpo699', 's. 699 ZPO')}). Under ${H.src('zpo700', 's. 700(1) ZPO')} it equals a default judgment declared provisionally enforceable.</p>

@@ -48,10 +48,10 @@ ${tabelle(H)}
     slug: 'invoice-limitation-period',
     nav: 'Limitation period',
     card: 'The day an unpaid bill becomes time-barred in Germany.',
-    title: 'Verjährung 2026: when is an unpaid bill time-barred?',
+    title: 'Limitation of a bill 2026: on which day is it time-barred?',
     description: 'Limitation of a German bill (Verjährung): the calculator gives the day a debt becomes time-barred, with restart by part payment and suspension by court order.',
     h1: 'Limitation of an unpaid bill: on which day?',
-    intro: 'Enter when the bill fell due and what has happened since. The calculator gives the day the claim becomes time-barred.',
+    intro: 'Limitation of a bill calculator: enter when the bill fell due and what has happened since. The calculator gives the day the claim becomes time-barred.',
     resume: (H) => `An ordinary bill in Germany, for a phone contract, energy or an online purchase, becomes time-barred after ${jahre(H)} years (<em>Verjährung</em>). The period does not start on the due date but at the end of the year in which the claim arose and the creditor knew who you were. A bill from the spring is therefore only time-barred at the end of 31 December three years later. Jana’s phone bill, due on ${H.date(ex(H).faellig)}, is time-barred at the end of ${H.date(jana(H).ende)}. Reminders and collection letters do not stop the clock. A part payment, a request for instalments or a written acknowledgement restart it, from that day and without waiting for year end. A court payment order or claim served before the deadline suspends it. Once the claim is time-barred, you must raise it yourself: you plead the limitation defence. If you pay anyway, you cannot get the money back.`,
     body: (H) => `<h2>Limitation of a bill: the rule</h2>
 <p>The standard period under ${H.src('bgb195', 's. 195 of the Civil Code (BGB)')} is ${jahre(H)} years. Under ${H.src('bgb199', 's. 199(1) BGB')} it starts at the end of the year in which the claim arose and the creditor knew who the debtor was. Without that knowledge it ends at the latest ${H.num(H.P.verjaehrung.hoechst_jahre)} years after the claim arose.</p>

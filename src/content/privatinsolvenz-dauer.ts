@@ -27,7 +27,7 @@ export default defineGuide({
     title: 'Privatinsolvenz Dauer 2026: Wann bin ich schuldenfrei?',
     description: 'Privatinsolvenz Dauer: Der Rechner nennt das Ende der Abtretungsfrist, die Löschung bei der Schufa und wann ein neuer Antrag zulässig ist. Mit Sperrfristen.',
     h1: 'Privatinsolvenz: An welchem Tag sind Sie schuldenfrei?',
-    intro: 'Geben Sie den Tag der Eröffnung ein und ob Sie schon einmal ein Insolvenzverfahren hatten. Der Rechner nennt das Ende der Abtretungsfrist.',
+    intro: 'Privatinsolvenz Dauer berechnen: Geben Sie den Tag der Eröffnung ein und ob Sie schon einmal ein Insolvenzverfahren hatten. Der Rechner nennt das Ende der Abtretungsfrist.',
     resume: (H) => `Seit der Reform von 2020 dauert die Abtretungsfrist in der Privatinsolvenz ${H.num(i(H).abtretung_jahre)} Jahre ab der Eröffnung des Verfahrens. Danach entscheidet das Gericht über die Restschuldbefreiung; haben Sie Ihre Pflichten erfüllt und beantragt kein Gläubiger erfolgreich die Versagung, sind die übrigen Schulden erlassen. Wer schon einmal eine Restschuldbefreiung bekommen hat, muss nach einer zweiten Eröffnung ${H.num(i(H).abtretung_jahre_zweite)} Jahre warten, und einen neuen Antrag darf er frühestens ${H.num(i(H).sperre_rsb_jahre)} Jahre nach der ersten Befreiung stellen. Jana plant die Eröffnung zum ${H.date(ex(H).eroeffnung)}; ihre Abtretungsfrist endet am ${H.date(jana(H).ende)}. Die Schufa speichert die Information über die erteilte Befreiung ${H.num(H.P.schufa.rsb_monate)} Monate ab der öffentlichen Bekanntmachung, bei Jana also etwa bis ${H.date(jana(H).schufaBis)}. Früher frei werden Sie nur, wenn alle Gläubiger, die Forderungen angemeldet haben, und die Verfahrenskosten vollständig bezahlt sind, oder wenn kein Gläubiger eine Forderung angemeldet hat.`,
     body: (H) => `<h2>Privatinsolvenz Dauer: die Abtretungsfrist</h2>
 <p>Nach ${H.src('inso287', '§ 287 Abs. 2 InsO')} beträgt die Abtretungsfrist ${H.num(i(H).abtretung_jahre)} Jahre ab Eröffnung. Wurde Ihnen schon einmal Restschuldbefreiung erteilt, beträgt sie ${H.num(i(H).abtretung_jahre_zweite)} Jahre. Die Frist läuft auch, wenn das Verfahren selbst früher aufgehoben wird; dann übernimmt der Treuhänder.</p>
@@ -49,10 +49,10 @@ ${sperren(H)}
     slug: 'insolvency-duration',
     nav: 'Insolvency duration',
     card: 'The day you will be free of debt.',
-    title: 'Privatinsolvenz Dauer 2026: when will I be debt-free?',
+    title: 'Insolvency duration 2026: when will I be free of my debts?',
     description: 'Duration of personal insolvency in Germany: the calculator gives the end of the assignment period, the Schufa deletion and when a new petition is allowed.',
-    h1: 'Personal insolvency: on which day are you debt-free?',
-    intro: 'Enter the opening date and whether you have been through insolvency before. The calculator gives the end of the assignment period.',
+    h1: 'Insolvency duration: on which day are you debt-free?',
+    intro: 'Insolvency duration calculator: enter the opening date and whether you have been through insolvency before. The calculator gives the end of the assignment period.',
     resume: (H) => `Since the 2020 reform the assignment period in German personal insolvency lasts ${H.num(i(H).abtretung_jahre)} years from the opening of proceedings. The court then decides on debt discharge; if you met your duties and no creditor successfully applies for refusal, the remaining debts are written off. Anyone who has had a discharge before must wait ${H.num(i(H).abtretung_jahre_zweite)} years after a second opening, and may only file again ${H.num(i(H).sperre_rsb_jahre)} years after the first discharge. Jana plans for proceedings to open on ${H.date(ex(H).eroeffnung)}; her assignment period ends on ${H.date(jana(H).ende)}. Schufa stores the information about the granted discharge for ${H.num(H.P.schufa.rsb_monate)} months from the public notice, so for Jana until about ${H.date(jana(H).schufaBis)}. You are only released earlier if all creditors who filed claims and the procedure costs are paid in full, or if no creditor filed a claim at all.`,
     body: (H) => `<h2>Insolvency duration: the assignment period</h2>
 <p>Under ${H.src('inso287', 's. 287(2) InsO')} the assignment period is ${H.num(i(H).abtretung_jahre)} years from opening. If you have been granted discharge before, it is ${H.num(i(H).abtretung_jahre_zweite)} years. The period keeps running even if the proceedings themselves end earlier; the trustee then takes over.</p>

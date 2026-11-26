@@ -48,10 +48,10 @@ ${folgen(H)}
     slug: 'statement-of-assets',
     nav: 'Statement of assets',
     card: 'By when to pay after the statement of assets to avoid the register.',
-    title: 'Vermögensauskunft 2026: deadline, cost and register entry',
+    title: 'Statement of assets 2026: deadline, cost and register entry',
     description: 'Gave a statement of assets (Vermögensauskunft)? The calculator gives the day by which to prove payment, the two-year bar and the bailiff’s fee, and what next.',
     h1: 'Statement of assets: pay by when to avoid the register?',
-    intro: 'Enter the day you gave the statement of assets. The calculator gives the payment deadline, the two-year bar and the bailiff’s fee, and what next.',
+    intro: 'Statement of assets calculator: enter the day you gave the statement of assets. The calculator gives the payment deadline, the two-year bar and the bailiff’s fee, and what next.',
     resume: (H) => `With a statement of assets (<em>Vermögensauskunft</em>) you disclose to the bailiff all income, accounts, claims and valuables and confirm it in lieu of an oath. The creditor receives a copy and then knows where seizure is worthwhile. The bailiff’s fee is ${H.eur(H.P.gv.va, 2)}, and it is added to your debt. After giving it you have one month to prove to the bailiff that the creditor has been paid in full; otherwise the bailiff orders entry in the debtor register. If your statement shows that enforcement obviously cannot pay the creditor in full, the entry can even be ordered at once. Jana gave her statement on ${H.date(ex(H).va_abgabe)}; proof must be in by ${H.date(jana(H).zahlenBis)}. A new statement cannot be demanded for ${H.num(H.P.frist.va_sperre_jahre)} years, until ${H.date(jana(H).sperreBis)}, unless your situation has changed substantially. A payment plan with the bailiff that you keep to prevents the entry.`,
     body: (H) => `<h2>Statement of assets: duty and content</h2>
 <p>Under ${H.src('zpo802c', 's. 802c ZPO')} you must disclose your assets at the creditor’s request: employer, accounts, insurance, vehicles, claims against others, and gifts made in recent years. False statements are a criminal offence. Failing to attend risks an arrest warrant to compel the statement.</p>

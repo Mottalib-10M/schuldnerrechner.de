@@ -45,10 +45,10 @@ ${arten(H)}
     slug: 'debt-discharge',
     nav: 'Debt discharge',
     card: 'Which debts remain after discharge.',
-    title: 'Restschuldbefreiung 2026: which debts survive discharge?',
+    title: 'Debt discharge 2026: which debts survive German insolvency?',
     description: 'Debt discharge in Germany (Restschuldbefreiung): the calculator splits your debts into written off and remaining, such as fines and intentional torts.',
     h1: 'Debt discharge: which debts remain?',
-    intro: 'Enter your debts by type. The calculator shows what the discharge writes off and what you still have to pay afterwards.',
+    intro: 'Debt discharge calculator: enter your debts by type. The calculator shows what the discharge writes off and what you still have to pay afterwards.',
     resume: (H) => `Debt discharge (<em>Restschuldbefreiung</em>) is the goal of German personal insolvency: after the assignment period the court writes off every debt that existed when proceedings opened, including those of creditors who never filed a claim. But the law excludes some debts. Criminal fines, administrative fines and equivalent payments always remain. Claims from an intentional tort, from maintenance you wilfully failed to pay, and tax debts after a final conviction for tax evasion remain only if the creditor filed them on exactly that legal ground. Interest-free loans given to you to pay the procedure costs also remain. Of Jana’s ${H.eur(ex(H).gesamtschulden)} of debts nearly all are written off; only a fine must still be paid. Guarantors and co-debtors are not released: anyone who guaranteed your loan stays liable. Discharge can be refused if you breached your duties or gave false information.`,
     body: (H) => `<h2>Debt discharge: what is written off</h2>
 ${arten(H)}

@@ -50,10 +50,10 @@ ${gruende(H)}
     slug: 'debtor-register',
     nav: 'Debtor register',
     card: 'When your entry in the debtor register is deleted.',
-    title: 'Schuldnerverzeichnis 2026: when is a register entry deleted?',
+    title: 'Debtor register 2026: when is an entry in Germany deleted?',
     description: 'German debtor register (Schuldnerverzeichnis): the calculator gives the automatic deletion date three years after the entry order and when it can come sooner.',
     h1: 'Debtor register: when is your entry deleted?',
-    intro: 'Enter the date of the entry order and whether the debt is paid. The calculator gives the deletion date.',
+    intro: 'Debtor register calculator: enter the date of the entry order and whether the debt is paid. The calculator gives the deletion date.',
     resume: (H) => `The debtor register (<em>Schuldnerverzeichnis</em>) is kept by the central enforcement court of each German state. You are entered if you refuse the statement of assets, if enforcement obviously cannot succeed, or if after the statement you do not prove full payment within one month. Only people and bodies with a legitimate purpose may look at the register, such as creditors and credit bureaus like Schufa, which copy the entry. It is deleted automatically ${H.num(H.P.frist.schuldnerverzeichnis_jahre)} years after the date of the entry order, not the date of entry. For Jana, whose order is dated ${H.date(ex(H).sv_anordnung)}, that is ${H.date(ende(H))}. It is deleted earlier if you prove to the central enforcement court that the creditor has been paid in full, or if the ground for entry has fallen away. There is no form: a short letter with the case number and the creditor’s confirmation is enough. Schufa then deletes its entry too once it learns of the deletion.`,
     body: (H) => `<h2>Debtor register: deletion</h2>
 <p>Deletion is governed by ${H.src('zpo882e', 's. 882e ZPO')}. What counts is the date of the bailiff’s entry order under ${H.src('zpo882c', 's. 882c ZPO')}, shown on the letter served on you.</p>
