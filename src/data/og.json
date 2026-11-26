@@ -1,0 +1,20 @@
+{
+ "accent": "#7A5C00",
+ "symbol": "SR",
+ "variants": [
+  {
+   "file": "og-de.png",
+   "title": "Schulden 2026\nFristen und Kosten nachgerechnet",
+   "subtitle": "Inkasso · Mahnbescheid · Gerichtsvollzieher · Schufa · Privatinsolvenz",
+   "badge": "Nach Gesetz, mit Werten 2026",
+   "brand": "Schuldnerrechner"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Debt in Germany 2026\ndeadlines and costs worked out",
+   "subtitle": "Debt collection · Payment order · Bailiff · Schufa · Insolvency",
+   "badge": "From the statutes, 2026 values",
+   "brand": "Schuldnerrechner"
+  }
+ ]
+}

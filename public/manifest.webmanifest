@@ -1,0 +1,21 @@
+{
+ "name": "Schuldnerrechner",
+ "short_name": "Schuldnerrechner",
+ "description": "Inkasso, Mahnbescheid, Schufa, Privatinsolvenz: Fristen auf den Tag und Kosten, die man Ihnen höchstens berechnen darf. Mit Gesetzesquelle, ohne Anmeldung.",
+ "start_url": "/de/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#7A5C00",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

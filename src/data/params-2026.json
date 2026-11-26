@@ -1,0 +1,783 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site (RECETTE §4). Lus sur la source officielle le 2026-11-26 (copies : reports/niches-2026-11-25/agents/allemagne-juridique/prep-site-22/sources/). Les valeurs 2027 non publiées sont null : le site le dit.",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-01-01",
+ "valid_to": "2027-06-30",
+ "exemple": {
+  "description": {
+   "de": "Beispiel: Jana aus Hamburg, 2 100 € netto im Monat, ein Kind, Handyrechnung über 480 € seit März 2025 offen",
+   "en": "Example: Jana from Hamburg, €2,100 net a month, one child, a €480 phone bill unpaid since March 2025"
+  },
+  "valeurs": {
+   "land": "HH",
+   "netto": 2100,
+   "unterhalt": 1,
+   "forderung": 480,
+   "faellig": "2025-03-15",
+   "inkasso_kosten": 104.5,
+   "mahnbescheid_zugestellt": "2026-11-26",
+   "vb_zugestellt": "2026-12-17",
+   "gesamtschulden": 18000,
+   "glaeubiger": 6,
+   "fixkosten": 1450,
+   "raten": 520,
+   "eroeffnung": "2026-09-01",
+   "va_abgabe": "2026-10-14"
+  }
+ },
+ "frist": {
+  "widerspruch_wochen": 2,
+  "einspruch_wochen": 2,
+  "einspruch_ausland_monate": 1,
+  "va_zahlung_monate": 1,
+  "va_sperre_jahre": 2,
+  "schuldnerverzeichnis_jahre": 3,
+  "zahlungsplan_monate": 12,
+  "zahlungsplan_rueckstand_wochen": 2
+ },
+ "pfaendung": {
+  "2025": {
+   "gilt_ab": "2025-07-01",
+   "gilt_bis": "2026-06-30",
+   "grund": 1555.0,
+   "erste": 585.23,
+   "weitere": 326.04,
+   "max": 4766.99,
+   "bgbl": "BGBl. 2025 I Nr. 110"
+  },
+  "2026": {
+   "gilt_ab": "2026-07-01",
+   "gilt_bis": "2027-06-30",
+   "grund": 1587.4,
+   "erste": 597.42,
+   "weitere": 332.83,
+   "max": 4866.3,
+   "bgbl": "BGBl. 2026 I Nr. 80"
+  },
+  "2027": null,
+  "anteil": [
+   0.7,
+   0.5,
+   0.4,
+   0.3,
+   0.2,
+   0.1
+  ],
+  "max_personen": 5,
+  "rundung": 10
+ },
+ "basiszins": [
+  {
+   "ab": "2022-07-01",
+   "satz": -0.0088
+  },
+  {
+   "ab": "2023-01-01",
+   "satz": 0.0162
+  },
+  {
+   "ab": "2023-07-01",
+   "satz": 0.0312
+  },
+  {
+   "ab": "2024-01-01",
+   "satz": 0.0362
+  },
+  {
+   "ab": "2024-07-01",
+   "satz": 0.0337
+  },
+  {
+   "ab": "2025-01-01",
+   "satz": 0.0227
+  },
+  {
+   "ab": "2025-07-01",
+   "satz": 0.0127
+  },
+  {
+   "ab": "2026-01-01",
+   "satz": 0.0127
+  },
+  {
+   "ab": "2026-07-01",
+   "satz": 0.0152
+  }
+ ],
+ "basiszins_naechster": {
+  "ab": "2027-01-01",
+  "satz": null
+ },
+ "verzug": {
+  "aufschlag_verbraucher": 0.05,
+  "aufschlag_unternehmen": 0.09,
+  "pauschale_unternehmen": 40,
+  "zahlungsfrist_tage": 30,
+  "tage_jahr": 365
+ },
+ "verjaehrung": {
+  "regel_jahre": 3,
+  "hoechst_jahre": 10,
+  "titel_jahre": 30,
+  "hemmung_nachlauf_monate": 6
+ },
+ "rvg": {
+  "basis": 51.5,
+  "bis": 500,
+  "stufen": [
+   [
+    2000,
+    500,
+    41.5
+   ],
+   [
+    10000,
+    1000,
+    59.5
+   ],
+   [
+    25000,
+    3000,
+    55.0
+   ],
+   [
+    50000,
+    5000,
+    86.0
+   ],
+   [
+    200000,
+    15000,
+    99.5
+   ],
+   [
+    500000,
+    30000,
+    140.0
+   ],
+   [
+    1000000000000.0,
+    50000,
+    175.0
+   ]
+  ],
+  "min": 15,
+  "inkasso_klein_bis": 50,
+  "inkasso_klein_basis": 31.5
+ },
+ "gkg": {
+  "basis": 40,
+  "bis": 500,
+  "stufen": [
+   [
+    2000,
+    500,
+    21.0
+   ],
+   [
+    10000,
+    1000,
+    22.5
+   ],
+   [
+    25000,
+    3000,
+    30.5
+   ],
+   [
+    50000,
+    5000,
+    40.5
+   ],
+   [
+    200000,
+    15000,
+    140.0
+   ],
+   [
+    500000,
+    30000,
+    210.0
+   ],
+   [
+    1000000000000.0,
+    50000,
+    210.0
+   ]
+  ],
+  "min": 15
+ },
+ "inkasso": {
+  "satz_max": 1.3,
+  "satz_unbestritten": 0.9,
+  "satz_einfach": 0.5,
+  "einfach_tage": 14,
+  "einigung": 0.7,
+  "pauschale_anteil": 0.2,
+  "pauschale_max": 20
+ },
+ "mahn": {
+  "gericht_satz": 0.5,
+  "gericht_min": 38.0,
+  "anwalt_antrag": 1.0,
+  "anwalt_vb": 0.5,
+  "anwalt_gegner": 0.5
+ },
+ "ust": 0.19,
+ "gv": {
+  "zustellung": 12.0,
+  "zustellung_sonst": 3.6,
+  "guetlich": 19.2,
+  "guetlich_mit": 9.6,
+  "pfaendung": 31.2,
+  "va": 39.5,
+  "va_dritter": 39.5,
+  "nicht_erledigt": 18.0,
+  "wegegeld": [
+   [
+    10,
+    3.25
+   ],
+   [
+    20,
+    6.5
+   ],
+   [
+    30,
+    9.75
+   ],
+   [
+    40,
+    13.0
+   ],
+   [
+    1000000000.0,
+    16.25
+   ]
+  ],
+  "auslagen_anteil": 0.2,
+  "auslagen_min": 3.0,
+  "auslagen_max": 10.0
+ },
+ "insolvenz": {
+  "abtretung_jahre": 3,
+  "abtretung_jahre_zweite": 5,
+  "sperre_rsb_jahre": 11,
+  "sperre_297_jahre": 5,
+  "sperre_290_jahre": 3,
+  "gericht_antrag": 0.5,
+  "gericht_durchfuehrung": 2.5,
+  "verwalter_quote": 0.4,
+  "verwalter_quote_bis": 35000,
+  "verwalter_min": 1400,
+  "verwalter_min_stelle": 1120,
+  "verwalter_min_glaeubiger": 10,
+  "verwalter_plus_11_30": 210,
+  "verwalter_plus_ab_31": 140,
+  "treuhaender_quote": 0.05,
+  "treuhaender_quote_bis": 35000,
+  "treuhaender_min_jahr": 140,
+  "treuhaender_plus_5": 70,
+  "bescheinigung_monate": 6,
+  "rsb_schufa_monate": 6
+ },
+ "schufa": {
+  "offen_jahre": 3,
+  "erledigt_jahre": 3,
+  "erledigt_kurz_monate": 18,
+  "kurz_tage": 100,
+  "kurz_ab": "2025-01-01",
+  "sv_jahre": 3,
+  "rsb_monate": 6,
+  "anfrage_min_jahre": 1,
+  "anfrage_max_jahre": 3
+ },
+ "sources": {
+  "zpo692": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__692.html",
+   "label": {
+    "de": "§ 692 ZPO – Mahnbescheid (Widerspruchsfrist zwei Wochen)",
+    "en": "s. 692 ZPO (Code of Civil Procedure) – payment order, two-week objection period"
+   }
+  },
+  "zpo694": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__694.html",
+   "label": {
+    "de": "§ 694 ZPO – Widerspruch gegen den Mahnbescheid",
+    "en": "s. 694 ZPO – objection to the payment order"
+   }
+  },
+  "zpo699": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__699.html",
+   "label": {
+    "de": "§ 699 ZPO – Vollstreckungsbescheid",
+    "en": "s. 699 ZPO – enforcement order"
+   }
+  },
+  "zpo700": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__700.html",
+   "label": {
+    "de": "§ 700 ZPO – Einspruch gegen den Vollstreckungsbescheid",
+    "en": "s. 700 ZPO – appeal against the enforcement order"
+   }
+  },
+  "zpo339": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__339.html",
+   "label": {
+    "de": "§ 339 ZPO – Einspruchsfrist",
+    "en": "s. 339 ZPO – time limit for an appeal (Einspruch)"
+   }
+  },
+  "zpo222": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__222.html",
+   "label": {
+    "de": "§ 222 ZPO – Fristberechnung",
+    "en": "s. 222 ZPO – computing time limits"
+   }
+  },
+  "zpo802b": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__802b.html",
+   "label": {
+    "de": "§ 802b ZPO – Gütliche Erledigung, Zahlungsplan",
+    "en": "s. 802b ZPO – amicable settlement, payment plan"
+   }
+  },
+  "zpo802c": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__802c.html",
+   "label": {
+    "de": "§ 802c ZPO – Vermögensauskunft des Schuldners",
+    "en": "s. 802c ZPO – debtor’s statement of assets"
+   }
+  },
+  "zpo802d": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__802d.html",
+   "label": {
+    "de": "§ 802d ZPO – Weitere Vermögensauskunft",
+    "en": "s. 802d ZPO – further statement of assets"
+   }
+  },
+  "zpo850c": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__850c.html",
+   "label": {
+    "de": "§ 850c ZPO – Pfändungsgrenzen für Arbeitseinkommen",
+    "en": "s. 850c ZPO – garnishment limits for earned income"
+   }
+  },
+  "zpo850k": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__850k.html",
+   "label": {
+    "de": "§ 850k ZPO – Pfändungsschutzkonto",
+    "en": "s. 850k ZPO – garnishment protection account (P-Konto)"
+   }
+  },
+  "zpo882c": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__882c.html",
+   "label": {
+    "de": "§ 882c ZPO – Eintragungsanordnung",
+    "en": "s. 882c ZPO – order to enter the debtor register"
+   }
+  },
+  "zpo882e": {
+   "url": "https://www.gesetze-im-internet.de/zpo/__882e.html",
+   "label": {
+    "de": "§ 882e ZPO – Löschung im Schuldnerverzeichnis",
+    "en": "s. 882e ZPO – deletion from the debtor register"
+   }
+  },
+  "pfbek2026": {
+   "url": "https://www.recht.bund.de/bgbl/1/2026/80/VO.html",
+   "label": {
+    "de": "Pfändungsfreigrenzenbekanntmachung 2026, BGBl. 2026 I Nr. 80",
+    "en": "Garnishment Limits Notice 2026, Federal Law Gazette 2026 I No. 80"
+   },
+   "published": "2026-03-26"
+  },
+  "bgb187": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__187.html",
+   "label": {
+    "de": "§ 187 BGB – Fristbeginn",
+    "en": "s. 187 BGB (Civil Code) – start of a period"
+   }
+  },
+  "bgb188": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__188.html",
+   "label": {
+    "de": "§ 188 BGB – Fristende",
+    "en": "s. 188 BGB – end of a period"
+   }
+  },
+  "bgb195": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__195.html",
+   "label": {
+    "de": "§ 195 BGB – Regelmäßige Verjährungsfrist",
+    "en": "s. 195 BGB – standard limitation period"
+   }
+  },
+  "bgb197": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__197.html",
+   "label": {
+    "de": "§ 197 BGB – Dreißigjährige Verjährungsfrist",
+    "en": "s. 197 BGB – thirty-year limitation period"
+   }
+  },
+  "bgb199": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__199.html",
+   "label": {
+    "de": "§ 199 BGB – Beginn der regelmäßigen Verjährungsfrist",
+    "en": "s. 199 BGB – start of the standard limitation period"
+   }
+  },
+  "bgb204": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__204.html",
+   "label": {
+    "de": "§ 204 BGB – Hemmung der Verjährung durch Rechtsverfolgung",
+    "en": "s. 204 BGB – suspension of limitation by legal action"
+   }
+  },
+  "bgb212": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__212.html",
+   "label": {
+    "de": "§ 212 BGB – Neubeginn der Verjährung",
+    "en": "s. 212 BGB – limitation period starting afresh"
+   }
+  },
+  "bgb214": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__214.html",
+   "label": {
+    "de": "§ 214 BGB – Wirkung der Verjährung",
+    "en": "s. 214 BGB – effect of limitation"
+   }
+  },
+  "bgb247": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__247.html",
+   "label": {
+    "de": "§ 247 BGB – Basiszinssatz",
+    "en": "s. 247 BGB – base interest rate"
+   }
+  },
+  "bgb286": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__286.html",
+   "label": {
+    "de": "§ 286 BGB – Verzug des Schuldners",
+    "en": "s. 286 BGB – debtor in default"
+   }
+  },
+  "bgb288": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__288.html",
+   "label": {
+    "de": "§ 288 BGB – Verzugszinsen",
+    "en": "s. 288 BGB – default interest"
+   }
+  },
+  "bgb289": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__289.html",
+   "label": {
+    "de": "§ 289 BGB – Zinseszinsverbot",
+    "en": "s. 289 BGB – no interest on interest"
+   }
+  },
+  "bgb367": {
+   "url": "https://www.gesetze-im-internet.de/bgb/__367.html",
+   "label": {
+    "de": "§ 367 BGB – Anrechnung auf Zinsen und Kosten",
+    "en": "s. 367 BGB – payments applied to costs and interest first"
+   }
+  },
+  "bbkbasis": {
+   "url": "https://www.bundesbank.de/de/bundesbank/organisation/agb-und-regelungen/basiszinssatz-607820",
+   "label": {
+    "de": "Deutsche Bundesbank – Basiszinssatz nach § 247 BGB",
+    "en": "Deutsche Bundesbank – base rate under s. 247 BGB"
+   }
+  },
+  "rdg13a": {
+   "url": "https://www.gesetze-im-internet.de/rdg/__13a.html",
+   "label": {
+    "de": "§ 13a RDG – Darlegungs- und Informationspflichten bei Inkassodienstleistungen",
+    "en": "s. 13a RDG (Legal Services Act) – what a debt collector must disclose"
+   }
+  },
+  "rdg13e": {
+   "url": "https://www.gesetze-im-internet.de/rdg/__13e.html",
+   "label": {
+    "de": "§ 13e RDG – Erstattungsfähigkeit der Inkassokosten",
+    "en": "s. 13e RDG – recoverable debt-collection costs"
+   }
+  },
+  "rdg13f": {
+   "url": "https://www.gesetze-im-internet.de/rdg/__13f.html",
+   "label": {
+    "de": "§ 13f RDG – Inkassodienstleister und Rechtsanwalt",
+    "en": "s. 13f RDG – collector and lawyer both instructed"
+   }
+  },
+  "rvg13": {
+   "url": "https://www.gesetze-im-internet.de/rvg/__13.html",
+   "label": {
+    "de": "§ 13 RVG – Wertgebühren",
+    "en": "s. 13 RVG (Lawyers’ Fees Act) – value-based fees"
+   }
+  },
+  "rvgvv": {
+   "url": "https://www.gesetze-im-internet.de/rvg/anlage_1.html",
+   "label": {
+    "de": "RVG Anlage 1 – Vergütungsverzeichnis (Nr. 1000, 2300, 3305, 3308, 7002, 7008)",
+    "en": "RVG Annex 1 – fee schedule (items 1000, 2300, 3305, 3308, 7002, 7008)"
+   }
+  },
+  "rvgtab": {
+   "url": "https://www.gesetze-im-internet.de/rvg/anlage_2.html",
+   "label": {
+    "de": "RVG Anlage 2 – Gebührentabelle (BGBl. 2025 I Nr. 109)",
+    "en": "RVG Annex 2 – fee table (Federal Law Gazette 2025 I No. 109)"
+   }
+  },
+  "gkg34": {
+   "url": "https://www.gesetze-im-internet.de/gkg_2004/__34.html",
+   "label": {
+    "de": "§ 34 GKG – Wertgebühren",
+    "en": "s. 34 GKG (Court Fees Act) – value-based fees"
+   }
+  },
+  "gkgkv": {
+   "url": "https://www.gesetze-im-internet.de/gkg_2004/anlage_1.html",
+   "label": {
+    "de": "GKG Anlage 1 – Kostenverzeichnis (Nr. 1100, 2310, 2320)",
+    "en": "GKG Annex 1 – court fee schedule (items 1100, 2310, 2320)"
+   }
+  },
+  "gkg58": {
+   "url": "https://www.gesetze-im-internet.de/gkg_2004/__58.html",
+   "label": {
+    "de": "§ 58 GKG – Wert im Insolvenzverfahren",
+    "en": "s. 58 GKG – value in insolvency proceedings"
+   }
+  },
+  "gvkostg": {
+   "url": "https://www.gesetze-im-internet.de/gvkostg/anlage.html",
+   "label": {
+    "de": "GvKostG Anlage – Kostenverzeichnis der Gerichtsvollzieher",
+    "en": "GvKostG Annex – bailiff fee schedule"
+   }
+  },
+  "inso4a": {
+   "url": "https://www.gesetze-im-internet.de/inso/__4a.html",
+   "label": {
+    "de": "§ 4a InsO – Stundung der Verfahrenskosten",
+    "en": "s. 4a InsO (Insolvency Code) – deferral of procedure costs"
+   }
+  },
+  "inso36": {
+   "url": "https://www.gesetze-im-internet.de/inso/__36.html",
+   "label": {
+    "de": "§ 36 InsO – Unpfändbare Gegenstände",
+    "en": "s. 36 InsO – exempt assets"
+   }
+  },
+  "inso287": {
+   "url": "https://www.gesetze-im-internet.de/inso/__287.html",
+   "label": {
+    "de": "§ 287 InsO – Antrag auf Restschuldbefreiung, Abtretungsfrist",
+    "en": "s. 287 InsO – application for discharge, assignment period"
+   }
+  },
+  "inso287a": {
+   "url": "https://www.gesetze-im-internet.de/inso/__287a.html",
+   "label": {
+    "de": "§ 287a InsO – Entscheidung des Insolvenzgerichts, Sperrfristen",
+    "en": "s. 287a InsO – court decision, waiting periods"
+   }
+  },
+  "inso290": {
+   "url": "https://www.gesetze-im-internet.de/inso/__290.html",
+   "label": {
+    "de": "§ 290 InsO – Versagung der Restschuldbefreiung",
+    "en": "s. 290 InsO – refusal of discharge"
+   }
+  },
+  "inso295": {
+   "url": "https://www.gesetze-im-internet.de/inso/__295.html",
+   "label": {
+    "de": "§ 295 InsO – Obliegenheiten des Schuldners",
+    "en": "s. 295 InsO – debtor’s obligations"
+   }
+  },
+  "inso300": {
+   "url": "https://www.gesetze-im-internet.de/inso/__300.html",
+   "label": {
+    "de": "§ 300 InsO – Entscheidung über die Restschuldbefreiung",
+    "en": "s. 300 InsO – decision on discharge"
+   }
+  },
+  "inso302": {
+   "url": "https://www.gesetze-im-internet.de/inso/__302.html",
+   "label": {
+    "de": "§ 302 InsO – Ausgenommene Forderungen",
+    "en": "s. 302 InsO – debts not discharged"
+   }
+  },
+  "inso305": {
+   "url": "https://www.gesetze-im-internet.de/inso/__305.html",
+   "label": {
+    "de": "§ 305 InsO – Eröffnungsantrag des Schuldners",
+    "en": "s. 305 InsO – debtor’s petition"
+   }
+  },
+  "insvv2": {
+   "url": "https://www.gesetze-im-internet.de/insvv/__2.html",
+   "label": {
+    "de": "§ 2 InsVV – Regelsätze des Insolvenzverwalters",
+    "en": "s. 2 InsVV – insolvency administrator’s standard fees"
+   }
+  },
+  "insvv13": {
+   "url": "https://www.gesetze-im-internet.de/insvv/__13.html",
+   "label": {
+    "de": "§ 13 InsVV – Vergütung im Verbraucherinsolvenzverfahren",
+    "en": "s. 13 InsVV – fee in consumer insolvency"
+   }
+  },
+  "insvv14": {
+   "url": "https://www.gesetze-im-internet.de/insvv/__14.html",
+   "label": {
+    "de": "§ 14 InsVV – Vergütung des Treuhänders",
+    "en": "s. 14 InsVV – trustee’s fee"
+   }
+  },
+  "insvv7": {
+   "url": "https://www.gesetze-im-internet.de/insvv/__7.html",
+   "label": {
+    "de": "§ 7 InsVV – Umsatzsteuer",
+    "en": "s. 7 InsVV – VAT on the fee"
+   }
+  },
+  "ustg12": {
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+   "label": {
+    "de": "§ 12 UStG – Steuersätze",
+    "en": "s. 12 UStG – VAT rates"
+   }
+  },
+  "cocdw": {
+   "url": "https://www.die-wirtschaftsauskunfteien.de/code-of-conduct",
+   "label": {
+    "de": "Die Wirtschaftsauskunfteien e. V. – Verhaltensregeln für Prüf- und Speicherfristen vom 25. Mai 2024 (genehmigt vom HBDI)",
+    "en": "German credit bureaus’ association – code of conduct on storage periods of 25 May 2024 (approved by the Hesse data protection authority)"
+   },
+   "published": "2024-05-25"
+  },
+  "ftg-bw": {
+   "url": "https://www.landesrecht-bw.de/bsbw/document/jlr-FeiertGBWrahmen",
+   "label": {
+    "de": "Baden-Württemberg: Gesetz über die Sonntage und Feiertage (Feiertagsgesetz), § 1",
+    "en": "Baden-Württemberg: Sunday and Public Holiday Act, section 1"
+   }
+  },
+  "ftg-by": {
+   "url": "https://www.gesetze-bayern.de/Content/Document/BayFTG-1",
+   "label": {
+    "de": "Bayern: Feiertagsgesetz (FTG), Art. 1",
+    "en": "Bavaria: Public Holiday Act (FTG), Art. 1"
+   }
+  },
+  "ftg-be": {
+   "url": "https://gesetze.berlin.de/perma?a=FeiertG_BE",
+   "label": {
+    "de": "Berlin: Gesetz über die Sonn- und Feiertage (FeiertG), § 1",
+    "en": "Berlin: Sunday and Public Holiday Act (FeiertG), section 1"
+   }
+  },
+  "ftg-bb": {
+   "url": "https://bravors.brandenburg.de/gesetze/ftg_2015",
+   "label": {
+    "de": "Brandenburg: Feiertagsgesetz (FTG), § 2",
+    "en": "Brandenburg: Public Holiday Act (FTG), section 2"
+   }
+  },
+  "ftg-hb": {
+   "url": "https://www.transparenz.bremen.de/metainformationen/gesetz-ueber-die-sonn-gedenk-und-feiertage-vom-12-november-1954-74780",
+   "label": {
+    "de": "Bremen: Gesetz über die Sonn-, Gedenk- und Feiertage, § 2",
+    "en": "Bremen: Act on Sundays, Days of Remembrance and Public Holidays, section 2"
+   }
+  },
+  "ftg-hh": {
+   "url": "https://www.landesrecht-hamburg.de/bsha/document/jlr-FeiertGHArahmen",
+   "label": {
+    "de": "Hamburg: Gesetz über Sonntage, Feiertage, Gedenktage und Trauertage (Feiertagsgesetz), § 1",
+    "en": "Hamburg: Public Holiday Act, section 1"
+   }
+  },
+  "ftg-he": {
+   "url": "https://www.rv.hessenrecht.hessen.de/bshe/document/jlr-FeiertGHE1952rahmen",
+   "label": {
+    "de": "Hessen: Hessisches Feiertagsgesetz (HFeiertagsG), § 1",
+    "en": "Hesse: Public Holiday Act (HFeiertagsG), section 1"
+   }
+  },
+  "ftg-mv": {
+   "url": "https://www.landesrecht-mv.de/bsmv/document/jlr-FTGMVrahmen",
+   "label": {
+    "de": "Mecklenburg-Vorpommern: Feiertagsgesetz (FTG M-V), § 2",
+    "en": "Mecklenburg-Western Pomerania: Public Holiday Act (FTG M-V), section 2"
+   }
+  },
+  "ftg-ni": {
+   "url": "https://www.mi.niedersachsen.de/themen/allgemeine_angelegenheiten_inneren/feiertagsrecht/feiertagsgesetz-61491.html",
+   "label": {
+    "de": "Niedersachsen: Niedersächsisches Gesetz über die Feiertage (NFeiertagsG), § 2, Innenministerium",
+    "en": "Lower Saxony: Public Holiday Act (NFeiertagsG), section 2, Ministry of the Interior"
+   }
+  },
+  "ftg-nw": {
+   "url": "https://recht.nrw.de/lrgv/gesetz/01012000-bekanntmachung-der-neufassung-des-gesetzes-ueber-die-sonn-und-feiertage/",
+   "label": {
+    "de": "Nordrhein-Westfalen: Gesetz über die Sonn- und Feiertage (Feiertagsgesetz NW), § 2",
+    "en": "North Rhine-Westphalia: Sunday and Public Holiday Act (Feiertagsgesetz NW), section 2"
+   }
+  },
+  "ftg-rp": {
+   "url": "https://landesrecht.rlp.de/bsrp/document/jlr-FeiertGRPrahmen",
+   "label": {
+    "de": "Rheinland-Pfalz: Landesgesetz über den Schutz der Sonn- und Feiertage (LFtG), § 2",
+    "en": "Rhineland-Palatinate: Sunday and Public Holiday Protection Act (LFtG), section 2"
+   }
+  },
+  "ftg-sl": {
+   "url": "https://recht.saarland.de/perma?a=FeiertG_SL",
+   "label": {
+    "de": "Saarland: Gesetz über die Sonn- und Feiertage (SFG), § 2",
+    "en": "Saarland: Sunday and Public Holiday Act (SFG), section 2"
+   }
+  },
+  "ftg-sn": {
+   "url": "https://www.revosax.sachsen.de/vorschrift/3997-SaechsSFG",
+   "label": {
+    "de": "Sachsen: Gesetz über Sonn- und Feiertage im Freistaat Sachsen (SächsSFG), § 1",
+    "en": "Saxony: Sunday and Public Holiday Act (SächsSFG), section 1"
+   }
+  },
+  "ftg-st": {
+   "url": "https://www.landesrecht.sachsen-anhalt.de/perma?a=FeiertG_ST",
+   "label": {
+    "de": "Sachsen-Anhalt: Gesetz über die Sonn- und Feiertage (FeiertG LSA), § 2",
+    "en": "Saxony-Anhalt: Sunday and Public Holiday Act (FeiertG LSA), section 2"
+   }
+  },
+  "ftg-sh": {
+   "url": "https://www.gesetze-rechtsprechung.sh.juris.de/perma?a=FeiertG_SH",
+   "label": {
+    "de": "Schleswig-Holstein: Gesetz über Sonn- und Feiertage (SFTG), § 2",
+    "en": "Schleswig-Holstein: Sunday and Public Holiday Act (SFTG), section 2"
+   }
+  },
+  "ftg-th": {
+   "url": "https://landesrecht.thueringen.de/bsth/document/jlr-FeiertGTHrahmen",
+   "label": {
+    "de": "Thüringen: Thüringer Feier- und Gedenktagsgesetz (ThürFGtG), §§ 2 und 10",
+    "en": "Thuringia: Public Holiday and Commemoration Act (ThürFGtG), sections 2 and 10"
+   }
+  }
+ }
+}
