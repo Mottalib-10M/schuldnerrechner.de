@@ -16,6 +16,15 @@
  *   lecteur l'emporte sur le montant d'exemple de la page, jamais sur la valeur que la page donne (`locked`).
  * 2026-11-26 (défauts de la vague de portage, point 1) : les champs présents dans l'adresse (« /outil/?dette=30000 »,
  *   lien `data-lien-outil` qu'admet check-simulateurs) sont relus après le premier rendu (`depuisAdresse`).
+ * 2026-11-27 (reproches communs des testeurs du 26/11, reports/trame-2026-11-27/ETAT-D1.md) :
+ * - un choix par bouton ou par liste vaut saisie (`touched`), comme un chiffre tapé : la mention d'exemple et
+ *   « Enter your own details » disparaissent au premier clic (défauts 26, 44) ; une valeur reprise de la mémoire ou de
+ *   l'adresse n'en est pas une ;
+ * - Oui / Non et listes de 5 options au plus : des boutons, même avec une valeur d'exemple (non enfoncés tant que le
+ *   lecteur n'a pas choisi, défauts 27, 28) ;
+ * - champ `decisif` (ou `dateExemple`) jamais dans le repli (défauts 43, 45) ; date d'exemple calculée depuis aujourd'hui ;
+ * - `adresse` : des valeurs viennent du lien suivi (la mention ne cite plus l'exemple fixe de la spec, défaut 40) ;
+ * - `annoncerSaisie` : prévient un bloc `<Exemple>` de la page, qui se replie (défauts 41, 44).
  */
 import { useEffect, useMemo, useState } from 'react';
 import type { MiniInput, MiniOut, MiniSpec } from './mini-types';
@@ -64,7 +73,41 @@ export function depuisAdresse(inputs: MiniInput[], search: string, locked: strin
 
 /** Choix décisif (`choisir`, sans valeur d'avance) de 5 options au plus : des boutons, pas une liste (2026-11-26 :
  *  métier ou statut dans une liste réglée d'avance passaient inaperçus). */
-export const enBoutons = (i: MiniInput) => !!(i.choisir && i.options && i.options.length <= 5);
+export const enBoutons = (i: MiniInput) => !!(i.options && i.options.length <= 5);
+/** 2026-11-27 : un bouton n'est enfoncé que pour un choix du lecteur (ou un champ parti vide, `choisir`, déjà rempli) ;
+ *  la valeur d'exemple d'un Oui / Non ne l'est pas : le résultat reste annoncé comme exemple. */
+export const choixPresse = (i: MiniInput, v: Record<string, number>, touched: Record<string, boolean>, valeur: string) =>
+  String(v[i.id]) === valeur && (!!i.choisir || !!touched[i.id]);
+/** Champ rangé dans le repli des autres données : `avance`, jamais s'il est décisif (date, statut, défauts 43, 45). */
+export const dansRepli = (i: MiniInput) => !!i.avance && !i.decisif && !i.dateExemple;
+/** Séparateur de milliers : absent pour une année (entier 1900-2100 sans unité ni décimales), sauf `groupe` donné. */
+export const groupeDe = (i: MiniInput) => i.groupe ?? !(!i.unit && !i.decimals && Number.isInteger(i.def) && i.def >= 1900 && i.def <= 2100);
+/** Valeur d'un champ `dateExemple` pour ce jour : aujourd'hui moins `joursAvant` (heure locale du lecteur). */
+export function dateDuJour(i: MiniInput, aujourdhui = new Date()): number | undefined {
+  if (!i.dateExemple) return undefined;
+  const d = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate() - i.dateExemple.joursAvant);
+  const a = d.getFullYear(), m = d.getMonth() + 1, j = d.getDate();
+  return { a, m, j, aaaammjj: a * 10000 + m * 100 + j }[i.dateExemple.partie];
+}
+/** Gros chiffre ou réponse en gros sans mot coupé (défaut 42, « Einzelunternehme / n ») : la plus grande taille, à partir
+ *  de `depart`, où le mot le plus long tient sur une ligne d'une carte de téléphone (~300 px, gras ≈ 0,6 em par signe). */
+const TAILLES = [['text-4xl', 13], ['text-3xl', 16], ['text-2xl', 20], ['text-xl', 25], ['text-lg', 99]] as const;
+export function tailleTitre(texte: string, depart: 'text-4xl' | 'text-3xl' | 'text-2xl' = 'text-3xl'): string {
+  const mot = Math.max(0, ...texte.split(/\s+/).map((m) => [...m].length));
+  const t = TAILLES.slice(TAILLES.findIndex(([c]) => c === depart));
+  return (t.find(([, n]) => mot <= n) ?? t[t.length - 1])[0];
+}
+/** Ce que suppose l'exemple, tel qu'affiché : une phrase fixe (page ou spec) n'est plus dite quand des valeurs viennent de
+ *  l'adresse (elle contredirait l'écran, défaut 40) ; une fonction des valeurs l'est toujours. */
+export function supposeAffiche(page: string | undefined, spec: MiniSpec['exemple'], v: Record<string, number>, parAdresse: boolean): string | undefined {
+  if (parAdresse) return typeof spec === 'function' && !page ? spec(v)?.trim() || undefined : undefined;
+  const t = page ?? (typeof spec === 'function' ? spec(v) : spec);
+  return t?.trim() || undefined;
+}
+/** Un choix du lecteur (chiffre tapé, bouton, liste, bouton rapide) compte comme saisie, champ `choisir` compris. */
+export const marquerSaisi = (o: Record<string, boolean>, id: string) => (o[id] ? o : { ...o, [id]: true });
+/** Le lecteur a saisi ou choisi : un bloc `<Exemple>` de la page (Exemple.astro) se replie. */
+export const annoncerSaisie = (kind: string) => { try { window.dispatchEvent(new CustomEvent('trame:saisie', { detail: { kind } })); } catch { /* hors navigateur */ } };
 
 interface Opts { defaults?: Record<string, number>; locked?: string[]; saisiParLeLecteur?: boolean }
 
@@ -74,21 +117,24 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const [libres, setLibres] = useState<string[]>([]);
   const [retenu, setRetenu] = useState<Record<string, number>>({});
   const [rapide, setParRapide] = useState<Record<string, boolean>>({});
+  const [adresse, setParAdresse] = useState(false);
   const fixe = (id: string) => locked.includes(id) && !libres.includes(id);
   useEffect(() => {
     const { retenu: r, rapide: rp } = lireMemoire(spec.inputs);
     setRetenu(r); setParRapide(rp);
     const repris = depart(spec.inputs, r, defaults, locked);
     const adresse = depuisAdresse(spec.inputs, window.location.search, locked);
-    if (Object.keys(repris).length || Object.keys(adresse).length) {
-      setV((o) => ({ ...o, ...repris, ...adresse }));
+    setParAdresse(Object.keys(adresse).length > 0);
+    const dates = Object.fromEntries(spec.inputs.flatMap((i) => { const x = dateDuJour(i); return x === undefined || defaults[i.id] !== undefined || locked.includes(i.id) ? [] : [[i.id, x]]; }));
+    if (Object.keys(repris).length || Object.keys(adresse).length || Object.keys(dates).length) {
+      setV((o) => ({ ...o, ...dates, ...repris, ...adresse }));
       setTouched((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => repris[i.id] !== undefined && adresse[i.id] === undefined && exemplaire(i)).map((i) => [i.id, true])) }));
     }
   }, [spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const choisirValeur = (id: string, x: number, parRapide: boolean) => {
     const i = spec.inputs.find((n) => n.id === id);
     setV((o) => ({ ...o, [id]: x }));
-    if (exemplaire(i)) setTouched((o) => (o[id] ? o : { ...o, [id]: true }));
+    setTouched((o) => marquerSaisi(o, id)); // un clic vaut saisie (2026-11-27)
     if (i?.remember) { ecrireChoix(i, x, parRapide); setRetenu((o) => ({ ...o, [id]: x })); setParRapide((o) => ({ ...o, [id]: parRapide })); }
   };
   const set = (id: string) => (x: number) => choisirValeur(id, x, false);
@@ -108,5 +154,5 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const attente = visibles.find((i) => i.choisir && !v[i.id]);
   const out: MiniOut | null = useMemo(() => (attente ? null : spec.run(v, touched)), [v, spec, touched, attente?.id]);
   const memoire = spec.inputs.some((i) => i.remember && retenu[i.id] !== undefined && retenu[i.id] === v[i.id] && !fixe(i.id));
-  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter((i) => i.avance), attente, retenu, retour, debloquer, oublier, memoire };
+  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter(dansRepli), attente, retenu, retour, debloquer, oublier, memoire, adresse };
 }

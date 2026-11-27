@@ -7,6 +7,12 @@ describe('minis', () => {
     const v = Object.fromEntries(s.inputs.map((i) => [i.id, i.def]));
     const out = JSON.stringify(s.run(v, {}));
     expect(out).not.toMatch(/NaN|undefined|Infinity/);
-    for (const i of s.inputs) if (i.options) for (const o of i.options) expect(JSON.stringify(s.run({ ...v, [i.id]: +o.value }, {}))).not.toMatch(/NaN|undefined/);
+    for (const i of s.inputs) if (i.options) for (const o of i.options) {
+      const r = s.run({ ...v, [i.id]: +o.value }, {});
+      expect(JSON.stringify(r)).not.toMatch(/NaN|undefined/);
+      // trame D : chaque réponse chiffrée porte une étape suivante (la spec ou la réponse)
+      if (!r.vide) expect(r.ensuite?.texte ?? s.ensuite?.texte, `${k} ${l} ${i.id}=${o.value}`).toBeTruthy();
+    }
+    expect(s.run(v, {}).ensuite?.texte ?? s.ensuite?.texte, `${k} ${l}`).toBeTruthy();
   });
 });

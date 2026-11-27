@@ -1,6 +1,6 @@
 # Plan de test — schuldnerrechner.de (site n° 22, dettes côté débiteur, DE + EN)
 
-État au 2026-11-26, après relecture. Rien de ce plan n'a été exécuté (pas de navigateur dans ce lot).
+État au 2026-11-26, après relecture ; gestes et attendus mis à jour au portage D (2026-11-27). Rien de ce plan n'a été exécuté (pas de navigateur dans ce lot).
 
 ## Réglages
 
@@ -20,7 +20,7 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
 
 ## Gestes de capture
 
-- **Sur ce site, aucun choix n'est en boutons** : il n'y a pas de `[data-boutons] button` (aucun champ `choisir`, tous les choix ont une valeur d'exemple). Tous les choix sont des listes `<select>` : `choisir=#<id>=<valeur>`, la valeur étant le rang de l'option (0, 1, 2…).
+- **Depuis le portage D (2026-11-27)** : tout choix de 5 options au plus (Oui / Non, « Der letzte Brief », « Art des Eintrags », « Wie haben Sie reagiert? ») est une rangée de boutons `[data-boutons] [data-choix=<valeur>]` : geste `cliquer=[data-mini=<mini>] fieldset:has(legend:has-text("<début du libellé>")) [data-choix=<valeur>]` (ou `cliquer=[data-mini=<mini>] [data-choix=<valeur>]` quand le mini n'a qu'une rangée). Les listes de plus de 5 options restent des `<select>` (Land : 16 ; « Personen, denen Sie Unterhalt zahlen » : 6) : `choisir=#<id>=<valeur>`.
 - Champ nombre ou date : `taper=#<id>=<valeur>`. Une date se tape au format ISO `AAAA-MM-JJ` (champ `type="date"`). Un montant à décimales se tape avec la virgule en allemand (`76,44`), avec le point en anglais.
 - Identifiant d'un champ : `outil-<mini>-<champ>` sur une page outil, `stand-stand-<champ>` sur l'accueil.
 - Land du tribunal (liste de 16) : rang dans l'ordre BW 0, BY 1, BE 2, BB 3, HB 4, HH 5, HE 6, MV 7, NI 8, NW 9, RP 10, SL 11, SN 12, ST 13, SH 14, TH 15. Le Land et le revenu net sont retenus d'une page à l'autre (`sr-land`, `sr-netto`) : dans un même cas, la page suivante les affiche déjà.
@@ -38,17 +38,17 @@ Résultats attendus calculés par le moteur du site le 2026-11-26 (`reports/rele
 Portrait : 45 ans, salarié, à l'aise avec son téléphone, ne connaît rien au droit, ne lit pas les longs paragraphes. Il a trouvé dans sa boîte, le jeudi 3 décembre 2026, une enveloppe jaune du tribunal (Mahngericht en Rhénanie-du-Nord-Westphalie) : un Mahnbescheid pour un rappel d'électricité de 1 250 €, précédé d'une lettre d'Inkasso qui réclamait 220 € de frais. Sa question : « jusqu'à quand puis-je réagir, et combien cela va-t-il me coûter ? »
 
 ```
---neuf '/de/|choisir=#stand-stand-brief=2|taper=#stand-stand-zugestellt=2026-12-03|choisir=#stand-stand-land=9'
+--neuf '/de/|cliquer=[data-mini=stand] [data-choix="2"]|taper=#stand-stand-zugestellt=2026-12-03|choisir=#stand-stand-land=9'
        '/de/mahnbescheid/|taper=#outil-widerspruch-zugestellt=2026-12-03|choisir=#outil-widerspruch-land=9'
        '/de/mahnbescheid-kosten/|taper=#outil-mahnkosten-forderung=1250'
-       '/de/inkasso/|taper=#outil-inkasso-forderung=1250|taper=#outil-inkasso-gefordert=220'
+       '/de/inkasso/|taper=#outil-inkasso-forderung=1250|taper=#outil-inkasso-gefordert=220|cliquer=[data-mini=inkasso] fieldset:has(legend:has-text("Mahnbescheid")) [data-choix="1"]'
 ```
 
 Attendu :
 - accueil : « Widerspruch bis einschließlich » **Donnerstag, 17. Dezember 2026** ; Tage ab Zustellung 14 ; lien « Widerspruch: alles zum Mahnbescheid ».
 - `/de/mahnbescheid/` : **Donnerstag, 17. Dezember 2026** ; Zustellung Donnerstag, 3. Dezember 2026 ; Frist 2 Wochen.
 - `/de/mahnbescheid-kosten/` : « Kosten, die Sie tragen » **195,50 €** ; Gerichtsgebühr 41 € ; Antrag 134,50 € ; Auslagen und Umsatzsteuer 20 €.
-- `/de/inkasso/` : « Höchstens erlaubt » **141,05 €** ; Verlangt 220 € ; Zu viel verlangt 78,95 € ; Gebühr (Satz 0,9) 121,05 € ; Auslagenpauschale 20 € ; alerte « Den Mehrbetrag von 78,95 € müssen Sie nicht zahlen… ».
+- `/de/inkasso/` (Mahnbescheid : Ja) : « Höchstens erlaubt » **141,05 €** ; Verlangt 220 € ; Zu viel verlangt 78,95 € ; Gebühr : 0,9 × volle Gebühr 134,50 € = 121,05 € ; Pauschale für Porto und Telefon 20 € ; « Mit den Kosten des Mahnbescheids zusammen höchstens » 336,55 € ; alerte « Den Mehrbetrag von 78,95 € müssen Sie nicht zahlen. » ; étape suivante « Widersprechen Sie nur dem zu hohen Teil (78,95 €)… ».
 
 À dire au testeur : « Les captures NN-… sont le cas de Markus sur un téléphone neuf : Mahnbescheid tapé au 3 décembre 2026, tribunal en Nordrhein-Westfalen, 1 250 € de créance, 220 € de frais d'Inkasso réclamés. »
 
@@ -58,12 +58,12 @@ Portrait : 24 ans, très à l'aise avec les apps, ferme la page s'il ne comprend
 
 ```
 --neuf '/de/inkasso/|taper=#outil-inkasso-forderung=89|taper=#outil-inkasso-gefordert=76,44'
-       '/de/schufa-eintrag-loeschen/|choisir=#outil-schufa-art=1|taper=#outil-schufa-meldung=2026-06-15|taper=#outil-schufa-bezahlt=2026-08-20'
+       '/de/schufa-eintrag-loeschen/|cliquer=[data-mini=schufa] [data-choix="1"]|taper=#outil-schufa-meldung=2026-06-15|taper=#outil-schufa-bezahlt=2026-08-20'
 ```
 
 Attendu :
-- `/de/inkasso/` : « Höchstens erlaubt » **55,62 €** ; Verlangt 76,44 € ; Zu viel verlangt 20,82 € ; Gebühr (Satz 0,9) 46,35 € ; Auslagenpauschale 9,27 €.
-- `/de/schufa-eintrag-loeschen/` : « Gelöscht am » **20. Februar 2028** ; Kurze Frist (18 Monate) : ja ; note « Gerechnet ab dem Tag der vollständigen Zahlung… ».
+- `/de/inkasso/` : « Höchstens erlaubt » **55,62 €** ; Verlangt 76,44 € ; Zu viel verlangt 20,82 € ; Gebühr : 0,9 × volle Gebühr 51,50 € = 46,35 € ; Pauschale 9,27 € ; note « Die Gebühr steigt in Stufen… bis 500 € gleich hoch… » ; étape suivante « Schreiben Sie dem Inkassobüro… ».
+- `/de/schufa-eintrag-loeschen/` : « Gelöscht am » **20. Februar 2028** ; Kurze Frist (18 Monate) : « ja: bezahlt nach 66 Tagen (höchstens 100), keine weiteren Einträge » ; note « Prüfen Sie das Datum in Ihrer Datenkopie… » ; étape suivante « Fordern Sie Ihre kostenlose Datenkopie… ».
 
 À dire au testeur : « Les captures NN-… sont le cas de Leon sur un téléphone neuf : 89 € de créance, 76,44 € de frais réclamés ; puis une entrée Schufa payée, signalée le 15 juin 2026 et payée le 20 août 2026. »
 
@@ -79,10 +79,10 @@ Portrait : 61 ans, téléphone pour WhatsApp et la météo, lit lentement et cou
 ```
 
 Attendu :
-- `/de/schuldnerberatung/` : « Raten zu hoch » **170 €** ; Frei nach festen Kosten 170 € ; Fehlt für die Raten 220 € ; Schuldenfrei … in 136 Monaten ; alerte « Keine neuen Kredite für alte Raten… ».
-- `/de/privatinsolvenz/` : « Bleibt Ihnen im Monat » **1.480 €** ; an den Treuhänder 0 € ; bei den Gläubigern 0 € (0,0 %) ; alerte « … Verfahrenskosten von etwa 1.952,60 € nicht: Sie beantragen die Stundung… » ; note « Pfändungsfrei ab 1. Juli 2026: 1.587,40 €… ».
-- `/de/privatinsolvenz-dauer/` : « Abtretungsfrist endet am » **1. März 2030** ; Schufa löscht die Befreiung etwa 1. September 2030 ; nächste Restschuldbefreiung frühestens 2. März 2041.
-- `/de/verjaehrung-rechnung/` : « Verjährt seit » **31. Dezember 2025** ; Frist beginnt 1. Januar 2023 ; alerte « Verjährung müssen Sie selbst einwenden… ».
+- `/de/schuldnerberatung/` : réponse en gros **« Nein: Es fehlen 220 € im Monat »** ; dessous « Frei nach festen Kosten : 170 € » ; Schuldenfrei … in etwa 11 Jahren (136 Monaten) ; alerte « Keine neuen Kredite für alte Raten. » ; étape suivante « Melden Sie sich bei einer kostenlosen Schuldnerberatung… ».
+- `/de/privatinsolvenz/` : « Bleibt Ihnen im Monat » **1.480 €** ; an den Treuhänder 0 € ; bei den Gläubigern 0 € (0,0 %) ; Frei von den restlichen Schulden : nach 3 Jahren ab Eröffnung ; alerte « Die Verfahrenskosten von etwa 1.952,60 € müssen Sie vorerst nicht zahlen: Sie beantragen die Stundung… » ; étape suivante « Gehen Sie zu einer anerkannten Schuldnerberatung… » ; note « Pfändungsfrei ab 1. Juli 2026: 1.587,40 €… ».
+- `/de/privatinsolvenz-dauer/` : « Abtretungsfrist endet am » **1. März 2030** ; Schufa löscht die Befreiung etwa 1. September 2030 ; « nächste Restschuldbefreiung » passée dans Details ; étape suivante « Bis 1. März 2030 erfüllen Sie Ihre Pflichten… ».
+- `/de/verjaehrung-rechnung/` : réponse en gros **« Ja, die Rechnung ist verjährt »** ; dessous « Verjährt seit : 31. Dezember 2025 » ; Frist beginnt 1. Januar 2023 ; étape suivante « Zahlen Sie nicht… „Ich erhebe die Einrede der Verjährung.“… ».
 
 À dire au testeur : « Les captures NN-… sont le cas de Renate sur un téléphone neuf : 1 480 € de revenus, 1 310 € de frais fixes, 390 € de mensualités, 23 000 € de dettes ; ouverture de la procédure tapée au 1er mars 2027 ; facture échue le 10 septembre 2022. »
 

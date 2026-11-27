@@ -61,3 +61,15 @@ export interface PageDef {
   en: PageText;
 }
 export const defineGuide = (g: PageDef): PageDef => g;
+
+/** 2026-11-27 (trame D) : la partie « Jana » du résumé, balisée <x-ex>…</x-ex>, est aussi montrée dans <Exemple> sous
+ *  l'outil (repliée à la 1re saisie). */
+export function separerExemple(brut: string): { resume: string; exemple: string } {
+  const m = brut.match(/<x-ex>([\s\S]*?)<\/x-ex>/);
+  const nu = (t: string) => t.replace(/<[^>]+>/g, '').replace(/\s{2,}/g, ' ').trim();
+  // shortcut: le Clamp garde tout le résumé (Jana comprise, dans sa partie repliée) : sans elle, 16 pages tombent sous
+  // les 120 mots citables de check-seo §21. À revoir si le résumé est réécrit plus long sans l'exemple.
+  return { resume: nu(brut), exemple: m ? nu(m[1]) : '' };
+}
+/** Titre de l'exemple : la phrase `exemple` de la spec, sans « Beispiel: » (l'étiquette le dit déjà). */
+export const titreExemple = (e: unknown) => (typeof e === 'string' ? e.replace(/^(Beispiel|Example):\s*/, '') : '');

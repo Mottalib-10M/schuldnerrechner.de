@@ -1,0 +1,129 @@
+
+> schuldnerrechner.de@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> schuldnerrechner.de@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:15:25 [types] Generated 32ms
+11:15:25 [build] output: "static"
+11:15:25 [build] mode: "static"
+11:15:25 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/dist/
+11:15:25 [build] Collecting build info...
+11:15:25 [build] ✓ Completed in 51ms.
+11:15:25 [build] Building static entrypoints...
+11:15:27 [vite] ✓ built in 2.21s
+11:15:28 [vite] ✓ built in 722ms
+11:15:28 [build] Rearranging server assets...
+
+ generating static routes 
+11:15:28   ├─ /404.html (+12ms) 
+11:15:28   ├─ /de/cookies/index.html (+5ms) 
+11:15:28   ├─ /de/datenschutz/index.html (+4ms) 
+11:15:28   ├─ /de/impressum/index.html (+3ms) 
+11:15:28   ├─ /de/kontakt/index.html (+4ms) 
+11:15:28   ├─ /de/methode/index.html (+6ms) 
+11:15:28   ├─ /de/redaktionsgrundsaetze/index.html (+3ms) 
+11:15:28   ├─ /de/ueber-uns/index.html (+5ms) 
+11:15:28   ├─ /de/widget/index.html (+5ms) 
+11:15:28   ├─ /de/inkasso/index.html (+28ms) 
+11:15:28   ├─ /de/verjaehrung-rechnung/index.html (+8ms) 
+11:15:28   ├─ /de/verzugszinsen/index.html (+9ms) 
+11:15:28   ├─ /de/mahnbescheid/index.html (+7ms) 
+11:15:28   ├─ /de/mahnbescheid-kosten/index.html (+7ms) 
+11:15:28   ├─ /de/vollstreckungsbescheid/index.html (+6ms) 
+11:15:28   ├─ /de/gerichtsvollzieher/index.html (+7ms) 
+11:15:28   ├─ /de/zwangsvollstreckung/index.html (+5ms) 
+11:15:28   ├─ /de/vermoegensauskunft/index.html (+6ms) 
+11:15:28   ├─ /de/schuldnerverzeichnis/index.html (+4ms) 
+11:15:28   ├─ /de/schuldnerberatung/index.html (+5ms) 
+11:15:28   ├─ /de/schuldenerlass/index.html (+5ms) 
+11:15:28   ├─ /de/schufa-eintrag-loeschen/index.html (+4ms) 
+11:15:28   ├─ /de/privatinsolvenz/index.html (+5ms) 
+11:15:28   ├─ /de/privatinsolvenz-beantragen/index.html (+6ms) 
+11:15:28   ├─ /de/privatinsolvenz-dauer/index.html (+5ms) 
+11:15:28   ├─ /de/restschuldbefreiung/index.html (+5ms) 
+11:15:28   ├─ /de/index.html (+10ms) 
+11:15:28   ├─ /embed/debt-collection-fees/index.html (+4ms) 
+11:15:28   ├─ /embed/inkassokosten/index.html (+3ms) 
+11:15:28   ├─ /en/about/index.html (+5ms) 
+11:15:28   ├─ /en/contact/index.html (+3ms) 
+11:15:28   ├─ /en/cookies/index.html (+4ms) 
+11:15:28   ├─ /en/editorial-policy/index.html (+3ms) 
+11:15:28   ├─ /en/legal-notice/index.html (+3ms) 
+11:15:28   ├─ /en/method/index.html (+4ms) 
+11:15:28   ├─ /en/privacy/index.html (+3ms) 
+11:15:28   ├─ /en/widget/index.html (+3ms) 
+11:15:28   ├─ /en/debt-collection-fees/index.html (+6ms) 
+11:15:28   ├─ /en/invoice-limitation-period/index.html (+5ms) 
+11:15:28   ├─ /en/late-payment-interest/index.html (+5ms) 
+11:15:28   ├─ /en/court-payment-order/index.html (+6ms) 
+11:15:28   ├─ /en/payment-order-costs/index.html (+5ms) 
+11:15:28   ├─ /en/enforcement-order/index.html (+4ms) 
+11:15:28   ├─ /en/bailiff-costs/index.html (+4ms) 
+11:15:28   ├─ /en/enforcement-time-limit/index.html (+4ms) 
+11:15:28   ├─ /en/statement-of-assets/index.html (+5ms) 
+11:15:28   ├─ /en/debtor-register/index.html (+3ms) 
+11:15:28   ├─ /en/debt-advice/index.html (+3ms) 
+11:15:28   ├─ /en/debt-settlement-offer/index.html (+5ms) 
+11:15:28   ├─ /en/schufa-entry-deletion/index.html (+4ms) 
+11:15:28   ├─ /en/personal-insolvency/index.html (+4ms) 
+11:15:28   ├─ /en/filing-for-insolvency/index.html (+3ms) 
+11:15:28   ├─ /en/insolvency-duration/index.html (+4ms) 
+11:15:28   ├─ /en/debt-discharge/index.html (+3ms) 
+11:15:28   ├─ /en/index.html (+6ms) 
+11:15:28   ├─ /index.html (+5ms) 
+11:15:28 ✓ Completed in 349ms.
+
+11:15:28 [build] ✓ Completed in 3.34s.
+11:15:28 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:15:28 [build] 56 page(s) built in 3.43s
+11:15:28 [build] Complete!
+typo-nbsp: 4 espace(s) rendue(s) insécable(s) dans 3 page(s)
+check-snippets : 40 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de
+
+
+ Test Files  9 passed (9)
+      Tests  237 passed (237)
+   Start at  11:15:34
+   Duration  1.38s (transform 3.74s, setup 0ms, import 6.09s, tests 1.40s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 40 pages indexables, 0 à corriger
+
+. : 40 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 55 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 59 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 77 source(s) (77 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+. : 36 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 40 pages, 40 avec hreflang, 0 à corriger
+. : 20 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 59 sites comparés.
+check-cookies : 0 défaut (57 pages, Clarity sur 0, GA4 sur 0, langues de, en)
+check-droits : 55 page(s) lues dans dist ; licences citées : aucune ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : carinsuranceminimums.com (22 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 322 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/36 page(s) où le terme-clé du titre manque {}
+check-charte : 49 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 17 page(s) de service et légales, 0 reste(s) d’un autre site
+relever-statique : check:statique vert relevé pour 1c6a16f (reports/logs/.statique-ok)

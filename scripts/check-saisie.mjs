@@ -35,6 +35,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { aller } from './onglet-neuf.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -88,13 +89,14 @@ if (live) base = arg.replace(/\/$/, ''); else ({ base, server } = await serve(ar
 const toutes = await sitemapUrls(base);
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const page = await ctx.newPage();
-page.setDefaultTimeout(5000); // une action bloquée ne doit jamais garder le verrou Playwright (2026-10-22)
+let page = await ctx.newPage();
+const delai = (q) => q.setDefaultTimeout(5000);
+delai(page); // une action bloquée ne doit jamais garder le verrou Playwright (2026-10-22)
 
 const pages = [];
 for (const u of toutes) {
   if (pages.length >= MAX) break;
-  await page.goto(u, { waitUntil: 'domcontentloaded' }).catch(() => {});
+  [page] = await aller(page, u, { waitUntil: 'domcontentloaded' }, delai);
   const n = await page.locator('input[type="number"], input[inputmode="decimal"], input[inputmode="numeric"]').count();
   if (n) pages.push(u);
 }
@@ -105,7 +107,7 @@ for (const u of pages) {
       // le réseau de retomber au repos et chaque page consommait alors ses
       // trente secondes de délai (netsalaire.com, 2026-09-24). `load` suffit :
       // les feuilles de style et les images sont là, c'est tout ce qu'il faut.
-  await page.goto(u, { waitUntil: 'load' }).catch(() => {});
+  [page] = await aller(page, u, { waitUntil: 'load' }, delai);
   await page.waitForTimeout(250);
   const chemin = u.replace(base, '') || '/';
 

@@ -6,6 +6,9 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import Exemple from './Exemple.astro';
+import { separerExemple, titreExemple } from '../lib/guide-types';
+import { getSpec } from '../lib/mini-specs';
 import { route, ROUTES, type Locale } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -22,7 +25,7 @@ const ui = t(lang);
 const de = lang === 'de';
 const path = route(page.id, lang);
 const H = helpers(lang);
-const resume = x.resume(H).replace(/<[^>]+>/g, ''); // Clamp rend du texte brut
+const { resume, exemple } = separerExemple(x.resume(H)); // Clamp rend du texte brut
 const body = x.body(H);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
@@ -43,6 +46,7 @@ const miniHref = cible && ROUTES.some((r) => r.id === cible) && cible !== page.i
       </header>
       {page.mini && <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} defaults={page.outil as Record<string, number> | undefined} /></div>}
     </div>
+    {exemple && page.mini && <Exemple lang={lang} titre={titreExemple(getSpec(page.mini, lang).exemple)} kind={page.mini}><p>{exemple}</p></Exemple>}
     {x.sousOutil && <div class="prose prose-slate mb-4 mt-6 max-w-none"><Fragment set:html={x.sousOutil(H)} /></div>}
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
     <p class="mb-6 text-sm text-navy-700">{de ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{de ? ', unabhängig: keine Kanzlei, kein Inkasso, keine Provision.' : ', independent: no law firm, no debt collector, no commission.'} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
