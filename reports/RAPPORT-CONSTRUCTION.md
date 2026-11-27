@@ -191,3 +191,66 @@ Reproches principaux : (1) Inkasso pour qui a déjà payé (aucune option, étap
 (2) entrées introuvables depuis l'accueil (Schufa sous « Auswege », « Reicht mein Geld? ») et délai d'exemple de Jana en gros
 sur l'accueil ; (3) jargon et notes trop denses (imputation 0,75, paliers « bis 500 € » montrés pour 1 250 €, frais « vorerst
 nicht zahlen » sans suite). À vérifier : Schufa « Gelöscht am 20. Februar 2028 » tombe un dimanche.
+
+---
+
+# Portage des correctifs D3 et D4 de la factory (2026-11-27, soir) — commits 162da5f, a1b4135
+
+Fusion trois voies (base `banc-D/_trame` 6910dfa, trame `_trame` d85355f = banc 3072a6b) : mini-etat, mini-types,
+libelles-trame, MiniSim (conflit : import DateField du site gardé), MiniSimAutonome, kit, Exemple.astro, PageLayout,
+check-saisie, gen-legal-pages, tests 26c (contournement du site retiré, la trame lit les dates ISO et le Land en lettres),
+27 ; nouveaux : exemple-page.ts, tests 27b, 27c.
+
+Allègement (priorité de ce tour) :
+- les 17 `sansEnsuite` de façade retirés : l'étape suivante vient de chaque réponse (`MiniOut.ensuite`), et le contrôle
+  « une étape par issue » (ensuiteFigee) tourne maintenant sur les 18 specs, vert ;
+- Inkasso : option « Später alles bezahlt, auch die Gebühren » → aucun calcul, renvoi Verbraucherzentrale /
+  Schuldnerberatung (remboursement non sourcé) ; note réduite à l'hypothèse en une phrase (« … solange Sie die Gebühren
+  noch nicht bezahlt haben ») ; paliers, « bis 50 € » (seulement si la créance y est), 1,3 contesté et intérêts dans Details ;
+- Mahnbescheid-Kosten : note d'une ligne ; imputation « zur Hälfte, höchstens 0,75 » dans Details ; « Auslagen » seul sans
+  TVA ; phrase « wer den Prozess verliert » retirée (§ 91 ZPO reste dans Quellen) ;
+- Privatinsolvenz : ligne « Davon Verfahrenskosten 0 € » retirée quand rien n'est pfändbar (l'alerte Stundung le dit) ;
+- « Fordert eine Privatperson das Geld? (Firma = Nein) » au lieu de « Gläubiger ist eine Privatperson (dann kommt
+  Umsatzsteuer dazu) » ;
+- accueil : délai de Jana tu tant que rien n'est saisi (`verdict` sur la branche délai du hub) ; menu : Schufa sous
+  « Vollstreckung » (« Gerichtsvollzieher, Schufa ») ; page Schuldnerberatung nommée « Reicht mein Geld? » ;
+- `<Exemple>` sous l'outil retiré (doublon) : Jana reste dans le paragraphe citable, étiquetée « Beispiel: » et cachée à la
+  1re saisie (`exempleEnLigne`, D4 point 7) ;
+- Schufa : « Fällt das Ende auf ein Wochenende … nächsten Arbeitstag » retiré (outil et page) : aucune citation du code de
+  conduite lu ne le porte (coc.txt, RAPPORT §sources) ; le 20 février 2028 (dimanche) reste la date calculée.
+D4 :
+- clés `remember` communes : sr-forderung (inkasso, mahnkosten, zinsen), sr-schulden, sr-glaeubiger, sr-unterhalt (sauf
+  vergleich, champ nombre et non liste), sr-mb-zugestellt (widerspruch, stand) ;
+- `dateExemple: { joursAvant: 1, partie: 'jours' }` sur les dates de signification (widerspruch, stand, einspruch) ;
+  phrases d'exemple « gestern zugestellt ». Les autres dates d'exemple restent fixes (cohérentes avec les textes de Jana).
+Réserve « fériés de 11 Länder non relus » : inchangée.
+
+Contrôles : build 56 pages, tsc 0, vitest 259/259, check:statique EXIT 0
+(`reports/schuldnerrechner-check-statique-2026-11-27-d34.log`).
+
+Défauts de factory vus :
+1. `_trame/_template/tests/trame-2026-11-27.test.ts` l. 84 exige toujours `spec.ensuite` ou `sansEnsuite` : une spec dont
+   l'étape vient de chaque réponse échoue. Contourné dans le site (même test) : `run(défauts).ensuite` compte aussi,
+   commentaire en place. Le `sansEnsuite` de façade, lui, faisait sauter le contrôle par issue (l. 111).
+2. `dateExemple` : la phrase `exemple` de la spec reste fixe ; une date d'exemple qui suit le jour ne peut pas être citée
+   dans la mention « Beispiel: … » (contourné : « gestern »).
+
+## Test naïf, tour 03 (2026-11-27) — VALIDÉ
+
+Version testée a1b4135. Captures sous verrou (`check-puis-captures.sh`, port auto, `--sans-statique` relancé car code changé) :
+EXIT 0, 0 erreur JS, contrôles navigateur verts. Vu à l'écran : date et Land repris de l'accueil sur la page Widerspruch, 1 250 €
+repris sur la page Inkasso, accueil avec délai de Jana tu (« Geben Sie Ihre eigenen Angaben ein »), Inkasso avec 4 boutons dont
+« Später alles bezahlt », note d'une ligne et « Nächster Schritt » sous chaque résultat, « Auslagen 20 € » sans TVA, Privatinsolvenz
+sans ligne « Davon Verfahrenskosten 0 € ».
+
+| Critère | Tour 02 | Tour 03 |
+|---|---|---|
+| Clarté | 7,0 | 7,3 (8 · 7 · 7) |
+| Facilité | 6,3 | 7,0 (7 · 7 · 7) |
+| Utilité | 7,3 | 7,3 (7 · 7 · 8) |
+
+`check-test-naif.py` : 0 défaut. Aucune correction après le tour (consigne). Reproches principaux restants : (1) pas de total
+créance + frais et conseils différents d'une page à l'autre (opposer / payer / opposer en partie) ; (2) valeur d'exemple d'un choix
+non enfoncée et « (Beispielwerte) » (dessin AVANT-APRES-2 non validé) ; accueil centré sur les lettres du tribunal (« Reicht mein
+Geld? » au 3e écran, Schufa sous « Vollstreckung ») ; (3) libellés : « (Firma = Nein) » à double sens, « Schufa löscht die
+Befreiung », « Bleibt Ihnen 1.480 € » à côté des 170 €, « vorerst / Stundung ».

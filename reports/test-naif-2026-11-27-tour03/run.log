@@ -1,0 +1,15 @@
+--sans-statique : aucun statique vert relevé sur ce code exact, relancé
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/reports/logs/schuldnerrechner.de-statique-2026-11-27T15-42-33.log
+verrou Playwright occupé (/Users/mottalib/Documents/GitHub/.playwright.lock) : en file d'attente, au plus 14400 s ; la commande partira seule
+verrou Playwright : toujours en attente (5 min)
+verrou Playwright : toujours en attente (10 min)
+verrou Playwright pris : départ
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/reports/logs/schuldnerrechner.de-navigateur-2026-11-27T15-57-46.log
+port libre : 56489
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/reports/logs/schuldnerrechner.de-captures-2026-11-27T15-57-46.log
+captures : / → /de/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-de-inkasso-replis, 04-de-mahnbescheid-replis, 05-de-vollstreckungsbescheid-replis, 06-de-schufa-eintrag-loeschen-replis, 07-de-privatinsolvenz-replis, 08-de-verjaehrung-rechnung-replis, 09-de-2-2026-12-03-9-replis, 10-de-mahnbescheid-replis, 11-de-mahnbescheid-kosten-1250-replis, 12-de-inkasso-220-Mahnbescheid-replis, 13-de-inkasso-89-76-44-replis, 14-de-schufa-eintrag-loeschen-1-2026-06-15-replis, 15-de-schuldnerberatung-1480-1310-390-23000-replis, 16-de-privatinsolvenz-0-replis, 17-de-privatinsolvenz-dauer-2027-03-01-replis, 18-de-verjaehrung-rechnung-2022-09-10-replis
+découpe : 175 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 38 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/reports/test-naif-2026-11-27-tour03/captures · de-DE Europe/Berlin · erreurs JS : 0
+EXIT 0
