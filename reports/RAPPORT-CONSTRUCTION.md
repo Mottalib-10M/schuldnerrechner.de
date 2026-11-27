@@ -134,3 +134,39 @@ Version testée f06941d (correctif C porté). Contrôles navigateur à 0 (2e pas
 Reproches principaux : (1) Schuldnerberatung : « Raten zu hoch 170 € » en gros alors que le manque est 220 € (vu par 2 testeurs) ; (2) pas de suite pratique au résultat (aucun total Mahnbescheid + Inkasso, rien pour un trop-payé, pas de formule de Verjährung, Inkasso aveugle au stade Mahnbescheid) ; (3) jargon et justification absente (Satz 0,9, Auslagenpauschale, Hauptforderung ; 18 mois « ja » sans les conditions ; plafond identique 89 € / 480 € sans dire « par paliers »).
 
 Défaut du dispositif vu : les 3 testeurs ont perdu de leur mémoire une partie des captures 01 à 08 (limite d'images, 165 images) ; les avis sur les pages d'exemple sont plus généraux, les cas tapés ont été vus en entier.
+
+---
+
+# Portage du correctif D de la factory (2026-11-27) — commit c304d8f
+
+Fait : fusion trois voies (base `banc-D/_trame` 6bc88c2, trame `_trame` 386eb58) de MiniSim, MiniSimAutonome, kit, NumberField,
+mini-etat, mini-types, libelles-trame, format, mini-specs (cache `DEJA`), tests 25/27, scripts D2 (check-charte,
+check-reste-autre-site, onglet-neuf, check-* remplacés) ; `check:statique` complété (charte, reste-autre-site, relever-statique).
+Conflits résolus à la main : MiniSim (champ date du site gardé sous les boutons), mini-specs (MINIS du site + cache).
+
+Specs (18) : `sansEnsuite` au niveau spec (« étape propre à chaque réponse ») et `ensuite` dans chaque réponse ; `minis.test.ts`
+vérifie que chaque réponse non vide de chaque option a une étape suivante. Textes d'étape repris des pages déjà relues
+(§ 692, 694, 339, 802b ZPO ; § 212, 214, 288 Abs. 3 BGB ; § 305 InsO ; code de conduite Schufa ; Art. 15 DSGVO).
+Reproches du tour 01 traités : T2-7/T3-1 (réponse « Nein: Es fehlen 220 € im Monat »), T1-3/T1-4 (Inkasso : champ
+« Schon einen Mahnbescheid? », décisif ; Teilwiderspruch ; total avec les frais du Mahnbescheid, « höchstens »), T1-5
+(imputation dite dans la note du Mahnbescheid-Kosten), T1-6 (aide « Antrag von einem Anwalt… »), T1-7/T2-8 (Satz 0,9,
+Auslagenpauschale, Hauptforderung glosés), T2-1 (trop payé : § 214 Abs. 2 pour la prescription ; Inkasso : « rechnet dieses
+Werkzeug nicht », renvoi Verbraucherzentrale — aucune règle de remboursement sans source lue), T2-2 (paliers RVG dits),
+T2-3 (« Wie haben Sie reagiert? »), T2-5 (« ja: bezahlt nach 66 Tagen (höchstens 100) »), T2-6 (action d'abord, réserve
+gardée), T3-2 (Stundung d'abord), T3-3 (ligne « Frei von den restlichen Schulden : nach 3 Jahren »), T3-4 (aide date),
+T3-5 (« nächste Restschuldbefreiung » en Details), T3-6 (« Ich erhebe die Einrede der Verjährung. »), T3-8 (« etwa 11 Jahren »).
+Non traités : T1-1 total en une ligne sur l'accueil, T1-8, T2-4 (menu), T3-7 (6e option à l'accueil casserait les boutons).
+Pages : la phrase « Jana » du résumé est balisée `<x-ex>` et montrée dans `<Exemple>` sous l'outil (repliée à la 1re saisie) ;
+chapeaux « Terme: … » réécrits (nouveau check-motcle). Réserve « fériés de 11 Länder non relus » : inchangée.
+
+Contrôles : build 56 pages, tsc 0, vitest 237/237, check:statique EXIT 0 (`reports/schuldnerrechner-check-statique-2026-11-27.log`).
+
+Défauts de factory vus au portage :
+1. `_template/src/components/Exemple.astro` + `check-seo.py` §21 : sortir l'exemple du bloc citable fait tomber 16 pages sous
+   120 mots (premier tiers). Contourné : le Clamp garde le résumé entier (exemple aussi dans <Exemple>, `separerExemple`,
+   commentaire `shortcut:`).
+2. `_template/tests/trame-2026-11-27.test.ts` §2 n'accepte que `spec.ensuite`/`sansEnsuite` : une spec dont l'étape dépend de
+   la réponse (`MiniOut.ensuite`) doit écrire un `sansEnsuite` de façade. Le test devrait accepter `run(defaults).ensuite`.
+3. `MiniInput.dateExemple` ne connaît que a/m/j/aaaammjj : un champ date d'un seul nombre (jour depuis 1970, `DateField` du
+   site) ne peut pas l'utiliser ; dates d'exemple restées fixes (cohérentes avec les textes de Jana).
+4. `check-motcle.py` (D2) refuse « Mahnbescheid-Rechner: … » et « Debts in Germany: … » : 20 chapeaux réécrits ici.

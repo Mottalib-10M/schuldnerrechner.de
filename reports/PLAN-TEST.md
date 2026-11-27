@@ -23,7 +23,7 @@ bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
 - **Depuis le portage D (2026-11-27)** : tout choix de 5 options au plus (Oui / Non, « Der letzte Brief », « Art des Eintrags », « Wie haben Sie reagiert? ») est une rangée de boutons `[data-boutons] [data-choix=<valeur>]` : geste `cliquer=[data-mini=<mini>] fieldset:has(legend:has-text("<début du libellé>")) [data-choix=<valeur>]` (ou `cliquer=[data-mini=<mini>] [data-choix=<valeur>]` quand le mini n'a qu'une rangée). Les listes de plus de 5 options restent des `<select>` (Land : 16 ; « Personen, denen Sie Unterhalt zahlen » : 6) : `choisir=#<id>=<valeur>`.
 - Champ nombre ou date : `taper=#<id>=<valeur>`. Une date se tape au format ISO `AAAA-MM-JJ` (champ `type="date"`). Un montant à décimales se tape avec la virgule en allemand (`76,44`), avec le point en anglais.
 - Identifiant d'un champ : `outil-<mini>-<champ>` sur une page outil, `stand-stand-<champ>` sur l'accueil.
-- Land du tribunal (liste de 16) : rang dans l'ordre BW 0, BY 1, BE 2, BB 3, HB 4, HH 5, HE 6, MV 7, NI 8, NW 9, RP 10, SL 11, SN 12, ST 13, SH 14, TH 15. Le Land et le revenu net sont retenus d'une page à l'autre (`sr-land`, `sr-netto`) : dans un même cas, la page suivante les affiche déjà.
+- Land du tribunal (liste de 16) : rang dans l'ordre BW 0, BY 1, BE 2, BB 3, HB 4, HH 5, HE 6, MV 7, NI 8, NW 9, RP 10, SL 11, SN 12, ST 13, SH 14, TH 15. Le Land et le revenu net sont retenus d'une page à l'autre (`sr-land`, `sr-netto`) : dans un même cas, la page suivante les affiche déjà ; ne pas les re-choisir (« écran inchangé » = anomalie, code 1, tour 02).
 - Un champ qui n'apparaît qu'après un choix (Schufa « Vollständig bezahlt am », après « Forderung bezahlt ») se tape APRÈS le `choisir=` qui le fait apparaître.
 - Les champs du repli « Weitere Angaben ändern » (nombre de créanciers, Umsatzsteuer) ne sont pas tapés dans les cas ci-dessous : ils gardent la valeur d'exemple. Pour en taper un : `ouvrir=#outil details` d'abord.
 - Replis sous le résultat (« Details », « Quellen ») : capturés tout seuls dans l'image « -replis ».
@@ -39,7 +39,7 @@ Portrait : 45 ans, salarié, à l'aise avec son téléphone, ne connaît rien au
 
 ```
 --neuf '/de/|cliquer=[data-mini=stand] [data-choix="2"]|taper=#stand-stand-zugestellt=2026-12-03|choisir=#stand-stand-land=9'
-       '/de/mahnbescheid/|taper=#outil-widerspruch-zugestellt=2026-12-03|choisir=#outil-widerspruch-land=9'
+       '/de/mahnbescheid/|taper=#outil-widerspruch-zugestellt=2026-12-03'
        '/de/mahnbescheid-kosten/|taper=#outil-mahnkosten-forderung=1250'
        '/de/inkasso/|taper=#outil-inkasso-forderung=1250|taper=#outil-inkasso-gefordert=220|cliquer=[data-mini=inkasso] fieldset:has(legend:has-text("Mahnbescheid")) [data-choix="1"]'
 ```
