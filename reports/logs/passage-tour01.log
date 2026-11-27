@@ -1,0 +1,16 @@
+1/3 check:statique : déjà vert sur ce code (f06941d), sauté (--sans-statique)
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/schuldnerrechner.de/reports/logs/schuldnerrechner.de-navigateur-2026-11-26T22-50-14.log
+
+> schuldnerrechner.de@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 40 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 40 page(s) du sitemap, 6 défaut(s)
+  /en/late-payment-interest/ — ne charge pas
+  /en/method/ — ne charge pas
+  /en/payment-order-costs/ — ne charge pas
+  /en/personal-insolvency/ — ne charge pas
+  /en/schufa-entry-deletion/ — ne charge pas
+  /en/statement-of-assets/ — ne charge pas
+check:navigateur en échec : pas de captures
+EXIT=1

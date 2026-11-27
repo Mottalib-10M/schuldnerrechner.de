@@ -117,3 +117,20 @@ Fin de relecture : `npm run build` 56 pages, 0 erreur ; `npx vitest run` 202/202
 2. `BRIEF-RELECTURE.md` étape 4 affirme « les choix sont des `[data-boutons] button` » : faux pour un site dont tous les choix ont une valeur d'exemple (`MiniSim.tsx` ne fait des boutons que pour un champ `choisir`). Ici tout est `<select>` : geste `choisir=`. La règle « 5 options au plus → boutons » n'est donc pas tenue par le gabarit pour les Oui / Non.
 3. `H.num()` appliqué à une année met un séparateur de milliers (« 2.022 ») : aucun contrôle statique ne le voit.
 4. `content.test.ts` ne vérifie pas le format des nombres dans les `details` des minis (« 0.9 » en allemand).
+
+## Test naïf, tour 01 (2026-11-27, reprise après coupure) — NON VALIDÉ
+
+Version testée f06941d (correctif C porté). Contrôles navigateur à 0 (2e passage, 23:45 ; le 1er était sorti à 1 sur 6 pages /en/ « ne charge pas », sans changement de code entre les deux : serveur instable au 1er passage). 165 captures, de-DE, 0 erreur JS, prises après le correctif de `captures.mjs` (a9fa674). Résultats des cas conformes au PLAN-TEST (17.12.2026, 55,62 €, 20.2.2028, 31.12.2025…).
+
+| Testeur | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| Markus 45 | 8 | 7 | 7 |
+| Leon 24 | 7 | 7 | 8 |
+| Renate 61 | 6 | 6 | 8 |
+| Moyenne | 7,0 | **6,7** | 7,7 |
+
+`check-test-naif.py` : 1 défaut (Facilité 6,7 < 7). Un seul tour (consigne de l'éditeur) : rien corrigé, décisions « non retenu pour ce tour » avec « à corriger » dans `reports/test-naif-2026-11-26-tour01/synthese.md`.
+
+Reproches principaux : (1) Schuldnerberatung : « Raten zu hoch 170 € » en gros alors que le manque est 220 € (vu par 2 testeurs) ; (2) pas de suite pratique au résultat (aucun total Mahnbescheid + Inkasso, rien pour un trop-payé, pas de formule de Verjährung, Inkasso aveugle au stade Mahnbescheid) ; (3) jargon et justification absente (Satz 0,9, Auslagenpauschale, Hauptforderung ; 18 mois « ja » sans les conditions ; plafond identique 89 € / 480 € sans dire « par paliers »).
+
+Défaut du dispositif vu : les 3 testeurs ont perdu de leur mémoire une partie des captures 01 à 08 (limite d'images, 165 images) ; les avis sur les pages d'exemple sont plus généraux, les cas tapés ont été vus en entier.
