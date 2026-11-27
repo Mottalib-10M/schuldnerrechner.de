@@ -170,3 +170,24 @@ Défauts de factory vus au portage :
 3. `MiniInput.dateExemple` ne connaît que a/m/j/aaaammjj : un champ date d'un seul nombre (jour depuis 1970, `DateField` du
    site) ne peut pas l'utiliser ; dates d'exemple restées fixes (cohérentes avec les textes de Jana).
 4. `check-motcle.py` (D2) refuse « Mahnbescheid-Rechner: … » et « Debts in Germany: … » : 20 chapeaux réécrits ici.
+
+## Test naïf, tour 02 (2026-11-27) — NON VALIDÉ
+
+Version testée ad8d997 (code c304d8f). Captures sous verrou (`check-puis-captures.sh`, port auto) : 2e passage EXIT 0, 0 erreur JS,
+contrôles navigateur verts ; le 1er était sorti à 1 (Land re-choisi alors que déjà retenu : geste corrigé). Vu à l'écran : réponse
+en gros (« Nein: Es fehlen 220 € im Monat », « Ja, die Rechnung ist verjährt »), « Nächster Schritt » sous chaque résultat tapé,
+exemple « Beispiel Jana » replié après saisie, Oui / Non et « Der letzte Brief » en boutons, champ décisif « Schon einen
+Mahnbescheid? » hors repli, total 336,55 € et Teilwiderspruch affichés.
+
+| Critère | Tour 01 | Tour 02 |
+|---|---|---|
+| Clarté | 7,0 | 7,0 (8 · 7 · 6) |
+| Facilité | 6,7 | 6,3 (7 · 6 · 6) |
+| Utilité | 7,7 | 7,3 (7 · 7 · 8) |
+
+`check-test-naif.py` : 1 défaut (Facilité 6,3 < 7). Aucune correction après le tour (consigne). Décisions dans
+`reports/test-naif-2026-11-27-tour02/synthese.md`.
+Reproches principaux : (1) Inkasso pour qui a déjà payé (aucune option, étape suivante inadaptée, pas de lien vers la Schufa) ;
+(2) entrées introuvables depuis l'accueil (Schufa sous « Auswege », « Reicht mein Geld? ») et délai d'exemple de Jana en gros
+sur l'accueil ; (3) jargon et notes trop denses (imputation 0,75, paliers « bis 500 € » montrés pour 1 250 €, frais « vorerst
+nicht zahlen » sans suite). À vérifier : Schufa « Gelöscht am 20. Februar 2028 » tombe un dimanche.

@@ -1,0 +1,38 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/inkasso/
+03 même page, replis ouverts (« 03-de-inkasso-replis-… »)
+04 /de/mahnbescheid/
+04 même page, replis ouverts (« 04-de-mahnbescheid-replis-… »)
+05 /de/vollstreckungsbescheid/
+05 même page, replis ouverts (« 05-de-vollstreckungsbescheid-replis-… »)
+06 /de/schufa-eintrag-loeschen/
+06 même page, replis ouverts (« 06-de-schufa-eintrag-loeschen-replis-… »)
+07 /de/privatinsolvenz/
+07 même page, replis ouverts (« 07-de-privatinsolvenz-replis-… »)
+08 /de/verjaehrung-rechnung/
+08 même page, replis ouverts (« 08-de-verjaehrung-rechnung-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /de/ (gestes : cliquer=[data-mini=stand] [data-choix="2"] · taper=#stand-stand-zugestellt=2026-12-03 · choisir=#stand-stand-land=9)
+09 même page, replis ouverts (« 09-de-2-2026-12-03-9-replis-… »)
+10 /de/mahnbescheid/ (gestes : taper=#outil-widerspruch-zugestellt=2026-12-03)
+10 même page, replis ouverts (« 10-de-mahnbescheid-2026-12-03-replis-… »)
+11 /de/mahnbescheid-kosten/ (gestes : taper=#outil-mahnkosten-forderung=1250)
+11 même page, replis ouverts (« 11-de-mahnbescheid-kosten-1250-replis-… »)
+12 /de/inkasso/ (gestes : taper=#outil-inkasso-forderung=1250 · taper=#outil-inkasso-gefordert=220 · cliquer=[data-mini=inkasso] fieldset:has(legend:has-text("Mahnbescheid")) [data-choix="1"])
+12 même page, replis ouverts (« 12-de-inkasso-1250-220-Mahnbescheid-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+13 /de/inkasso/ (gestes : taper=#outil-inkasso-forderung=89 · taper=#outil-inkasso-gefordert=76,44)
+13 même page, replis ouverts (« 13-de-inkasso-89-76-44-replis-… »)
+14 /de/schufa-eintrag-loeschen/ (gestes : cliquer=[data-mini=schufa] [data-choix="1"] · taper=#outil-schufa-meldung=2026-06-15 · taper=#outil-schufa-bezahlt=2026-08-20)
+14 même page, replis ouverts (« 14-de-schufa-eintrag-loeschen-1-2026-06-15-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+15 /de/schuldnerberatung/ (gestes : taper=#outil-haushalt-ein=1480 · taper=#outil-haushalt-fix=1310 · taper=#outil-haushalt-raten=390 · taper=#outil-haushalt-schulden=23000)
+15 même page, replis ouverts (« 15-de-schuldnerberatung-1480-1310-390-23000-replis-… »)
+16 /de/privatinsolvenz/ (gestes : taper=#outil-insolvenzrate-netto=1480 · choisir=#outil-insolvenzrate-unterhalt=0 · taper=#outil-insolvenzrate-schulden=23000)
+16 même page, replis ouverts (« 16-de-privatinsolvenz-1480-0-23000-replis-… »)
+17 /de/privatinsolvenz-dauer/ (gestes : taper=#outil-insdauer-eroeffnung=2027-03-01)
+17 même page, replis ouverts (« 17-de-privatinsolvenz-dauer-2027-03-01-replis-… »)
+18 /de/verjaehrung-rechnung/ (gestes : taper=#outil-verjaehrung-faellig=2022-09-10)
+18 même page, replis ouverts (« 18-de-verjaehrung-rechnung-2022-09-10-replis-… »)
