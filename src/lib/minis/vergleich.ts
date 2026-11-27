@@ -5,10 +5,9 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wie viel bieten Sie jedem Gläubiger an?', 'How much do you offer each creditor?'),
   cta: T(l, 'Was bleibt in der Privatinsolvenz?', 'What do you keep in insolvency?'),
   exemple: T(l, `Beispiel: Jana bietet ${euros(EX.vergleich_betrag, 'de')} auf ${euros(EX.gesamtschulden, 'de')} Schulden, die Handyrechnung ist ${euros(EX.forderung, 'de')}`, `Example: Jana offers ${euros(EX.vergleich_betrag, 'en')} against ${euros(EX.gesamtschulden, 'en')} of debts, the phone bill is ${euros(EX.forderung, 'en')}`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'betrag', label: T(l, 'Betrag, den Sie aufbringen können (einmalig oder Raten zusammen)', 'Amount you can raise (lump sum or all instalments)'), def: EX.vergleich_betrag, unit: '€', max: 100000000 },
-    { id: 'schulden', label: T(l, 'Alle Schulden zusammen', 'All debts together'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
+    { id: 'schulden', remember: 'sr-schulden', label: T(l, 'Alle Schulden zusammen', 'All debts together'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
     { id: 'eine', label: T(l, 'Forderung eines Gläubigers', 'One creditor’s claim'), def: EX.forderung, unit: '€', max: 100000000 },
     { id: 'netto', label: T(l, 'Nettoeinkommen im Monat (zum Vergleich mit der Insolvenz)', 'Net monthly income (to compare with insolvency)'), def: EX.netto, unit: '€', max: 100000, avance: true, remember: 'sr-netto' },
     { id: 'unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, max: 5, avance: true },

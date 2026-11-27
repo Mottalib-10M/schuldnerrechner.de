@@ -6,7 +6,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wann sind Sie schuldenfrei?', 'When will you be debt-free?'),
   cta: T(l, 'Welche Schulden bleiben?', 'Which debts remain?'),
   exemple: T(l, 'Beispiel: Jana, Verfahren eröffnet am 1. Juni 2027, erste Insolvenz', 'Example: Jana, proceedings opened on 1 June 2027, first insolvency'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'eroeffnung', label: T(l, 'Verfahren eröffnet am (oder geplant)', 'Proceedings opened on (or planned)'), def: J(EX.eroeffnung), date: true, help: T(l, 'Noch nicht beantragt? Geben Sie den Tag ein, an dem Sie mit der Eröffnung rechnen.', 'Not filed yet? Enter the day you expect proceedings to open.') },
     { id: 'vorher', label: T(l, 'Frühere Restschuldbefreiung', 'Earlier debt discharge'), def: 0, options: [

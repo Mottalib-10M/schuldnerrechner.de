@@ -106,9 +106,11 @@ export function deuxPoints(lang?: string): string {
   return b === 'fr' ? '\u00a0:' : b === 'zh' || b === 'ja' ? '：' : ':';
 }
 
-/** Libellé suivi du deux-points, sauf s'il finit déjà par un point d'interrogation (« Married?: No », défaut 39). */
+/** Libellé suivi du deux-points, sauf s'il finit déjà par un point d'interrogation (« Married?: No », défaut 39), ou
+ *  s'il porte déjà un deux-points (« Scadenza: saldo » : tiret, pas « Scadenza: saldo: 30 giugno », contipartitaiva.it). */
 export function libelleDp(label: string, lang?: string): string {
-  return /[?？؟]\s*$/.test(label) ? label : `${label}${deuxPoints(lang)}`;
+  if (/[?？؟]\s*$/.test(label)) return label;
+  return /[:：]/.test(label) ? `${label.trimEnd()} \u2014` : `${label}${deuxPoints(lang)}`;
 }
 
 /** Ligne « Ce que nous avons supposé : … » d'un repli, en texte (lecteur d'écran, tests, sites qui l'affichent

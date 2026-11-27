@@ -5,7 +5,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Welche Schulden bleiben nach der Befreiung?', 'Which debts remain after discharge?'),
   cta: T(l, 'Wann bin ich schuldenfrei?', 'When will I be debt-free?'),
   exemple: T(l, `Beispiel: Jana, ${euros(EX.gesamtschulden, 'de')} Schulden, darunter ein Bußgeld über 240 €`, `Example: Jana, ${euros(EX.gesamtschulden, 'en')} of debts, including a €240 fine`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'normal', label: T(l, 'Kredite, Rechnungen, Miete, Dispo', 'Loans, bills, rent, overdraft'), def: EX.gesamtschulden - 240, unit: '€', max: 100000000 },
     { id: 'strafe', label: T(l, 'Geldstrafen, Bußgelder, Ordnungs- und Zwangsgelder', 'Criminal fines, administrative fines, coercive penalties'), def: 240, unit: '€', max: 10000000 },

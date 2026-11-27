@@ -43,6 +43,8 @@ région de LANG_TAGS (site-config.ts). 2026-11-27 : it, sv, nb, da, fi, ko ajout
 juriste natif) ; la LSSI-CE n'est citée que pour es-ES ; sans GA4_ID, les pages absentes ou déjà générées sont
 écrites (une page écrite à la main est gardée, sauf --force). Une langue non gérée (pt, pl, el, tr, id…)
 est signalée : ses pages se rédigent à la main sur le modèle français, avec les mêmes faits.
+2026-11-27 (D4, tramitecalc.com : aviso legal corrigé à la main récrit) : une page qui porte le marqueur
+« page relue à la main : ne pas régénérer » n'est jamais récrite, même avec --force (retirer le marqueur pour la régénérer).
 Turc et indonésien (2026-10-28) : non générés à dessein. Avec GA4, la KVKK (loi n° 6698, art. 9 :
 transfert à l'étranger par clauses types notifiées à l'Autorité) et l'UU PDP (loi n° 27/2022,
 art. 56) demandent des faits que l'éditeur doit établir avant qu'un texte type puisse les affirmer.
@@ -59,6 +61,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 DRY = '--dry-run' in sys.argv
 FORCE = '--force' in sys.argv
 LAYOUT = '--layout' in sys.argv
+RELUE = 'page relue à la main : ne pas régénérer'
 TRAME_LAYOUT = os.path.expanduser('~/Documents/GitHub/_trame/_template/src/layouts/BaseLayout.astro')
 SITE = os.path.abspath(ARGS[0] if ARGS else '.')
 
@@ -1311,15 +1314,27 @@ def page(lang, kind, region, depth, body):
             "---\n"
             "{/* Page générée par scripts/gen-legal-pages.py (trame, décision GA4 du 2026-10-17). Ne pas\n"
             "     retoucher à la main : relancer le script. Un passage propre au site se garde entre\n"
-            "     les marqueurs site:debut et site:fin. */}\n"
+            "     les marqueurs site:debut et site:fin (en tête de page : site-tete:debut et site-tete:fin). Corrigée\n"
+            "     à la main : ajouter ici la phrase RELUE de gen-legal-pages.py (plus jamais récrite). */}\n"
             "<PageLayout title={title} description={description} lang={lang} noindex={true} "
             f"breadcrumbs={{[{{ label: '{bc}' }}]}} showAuthor={{false}}>\n"
             '  <div class="prose prose-slate max-w-none">\n' + body + "\n  </div>\n</PageLayout>\n")
 
 
-def bloc_site(ancien):
-    m = re.search(r'[ \t]*\{/\* site:debut \*/\}[\s\S]*?\{/\* site:fin \*/\}\n?', ancien or '')
+def bloc_site(ancien, nom='site'):
+    m = re.search(r'[ \t]*\{/\* ' + nom + r':debut \*/\}[\s\S]*?\{/\* ' + nom + r':fin \*/\}\n?', ancien or '')
     return m.group(0) if m else ''
+
+
+def avec_tete(body, ancien):
+    """Passage propre au site en TÊTE de page, sous le H1, entre {/* site-tete:debut */} et {/* site-tete:fin */}
+    (2026-11-27, jaesangyesan.com : « rien de ce que vous tapez n'est envoyé » avant le cadre juridique) : gardé
+    à la régénération, comme le bloc site:debut / site:fin."""
+    tete = bloc_site(ancien, 'site-tete')
+    if not tete:
+        return body
+    tete = tete if tete.endswith('\n') else tete + '\n'
+    return re.sub(r'(</h1>\n)', lambda m: m.group(1) + tete, body, count=1) if '</h1>\n' in body else tete + body
 
 
 def section_terms(lang, region):
@@ -1427,6 +1442,9 @@ def main():
             f = fichier(chemin)
             depth = os.path.relpath(f, os.path.join(SITE, 'src')).count(os.sep)
             ancien = open(f, encoding='utf-8').read() if os.path.isfile(f) else ''
+            if RELUE in ancien:
+                ignores.append(f'{os.path.relpath(f, SITE)} (« {RELUE} » : gardée)')
+                continue
             if prudent and ancien and 'gen-legal-pages.py (trame' not in ancien:
                 ignores.append(f'{os.path.relpath(f, SITE)} (écrite à la main, GA4 absent : gardée ; --force pour la remplacer)')
                 continue
@@ -1440,7 +1458,7 @@ def main():
                 body = body.replace('    <h2>«H2»</h2>\n«SEC»',
                                     '    {/* gen-legal-pages:terms */}\n' + section_terms(lang, region) + '\n    {/* /gen-legal-pages:terms */}')
             bloc = bloc_site(ancien)
-            body = body.replace('«SITE»', bloc)
+            body = avec_tete(body.replace('«SITE»', bloc), ancien)
             neuf = page(lang, kind, region, depth, body)
             # Un modèle sans «SITE» (mentions) ne doit pas perdre le passage propre au site ni ses imports
             # (rentindexer.com, 2026-10-24 : bloc licences effacé sur 5 pages).

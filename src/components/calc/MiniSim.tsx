@@ -58,7 +58,7 @@ import { getSpec } from '../../lib/mini-specs';
 import MentionExemple from './MentionExemple';
 import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, resultatExemple } from '../../lib/libelles-trame';
 import { formatNumber } from '../../lib/format';
-import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat } from '../../lib/mini-etat';
+import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
 import DateField from '../ui/DateField';
 import type { MiniInput } from '../../lib/mini-types';
 
@@ -74,7 +74,7 @@ export const valeurEnMots = (x: string) => x.length > 12 && /\p{L}{3}/u.test(x);
 export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
   // Mémoïsée : un objet neuf à chaque rendu relançait l'effet de useMiniEtat (rendus en boucle, défauts 34, 37).
   const spec = useMemo(() => getSpec(kind, lang), [kind, lang]);
-  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
   useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
@@ -82,10 +82,10 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const dp = deuxPoints(lang);
   const champ = (i: MiniInput) => (enBoutons(i)
     ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium text-navy-700">{i.label}</legend>
-        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value); return (
+        <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value, parAdresse); return (
           <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))}
             className={`rounded-lg border px-3 py-2 text-sm font-medium ${oui ? 'border-accent-600 bg-accent-600 text-white' : 'border-navy-300 bg-white text-navy-800 hover:border-accent-500'}`}>{o.label}</button>); })}</div>
-        {!i.choisir && !touched[i.id] && <p data-choix-exemple className="mt-1 text-xs text-navy-600">{libelleDp(lib.exempleTitre, lang)} {valeurAffichee(i, v[i.id], lang)}</p>}
+        {!valeurDuLecteur(i, touched, parAdresse) && <p data-choix-exemple className="mt-1 text-xs text-navy-600">{libelleDp(lib.exempleTitre, lang)} {valeurAffichee(i, v[i.id], lang)}</p>}
         {i.help && <p className="mt-1 text-xs text-navy-500">{i.help}</p>}</fieldset>
     : i.date
     ? <DateField key={i.id} id={fid(i.id)} label={i.label} value={v[i.id]} onChange={set(i.id)} help={i.help} />
@@ -132,15 +132,16 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
                 <button key={r} type="button" data-rapide={r} className="rounded-full border border-navy-300 bg-white px-3 py-1 text-xs font-medium text-accent-700 hover:border-accent-500" onClick={() => setRapide(attente.id)(Number(r))}>{attente.options?.find((o) => o.value === r)?.label ?? r}</button>))}</p> : null}
             </div>
           ) : (<>
-            {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse)} />}
+            {!out.vide && <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse || memoire)} />}
             {out.reponse && !masque ? (<>
-              <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
+              <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
               <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold text-navy-900">{out.head[1]}</span></p>
             </>) : (<>
-              <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>
+              {/* Verdict tu d'une réponse : le seuil (« Nötig ») seul, sans valeur, n'a pas de sens (point 50). */}
+              {!(masque && out.reponse) && <p className="text-sm font-medium text-navy-600">{out.head[0]}</p>}
               {masque
                 ? <p data-verdict-attente className="mt-1 text-base font-semibold text-navy-900">{lib.verdictAttente}</p>
-                : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
+                : <p className={`tabular-nums mt-1 font-bold text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`}>{out.head[1]}</p>}
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} />}

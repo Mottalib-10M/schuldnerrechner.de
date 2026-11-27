@@ -14,7 +14,7 @@ export default defineGuide({
   sources: ['inso305', 'zpo850c', 'pfbek2026'],
   de: {
     slug: 'schuldnerberatung',
-    nav: 'Schuldnerberatung',
+    nav: 'Reicht mein Geld?',
     card: 'Reicht Ihr Geld für die Raten, und wann hilft eine Beratung?',
     title: 'Schuldnerberatung 2026: Bin ich überschuldet? Rechner',
     description: 'Schuldnerberatung: Der Rechner zeigt, ob Ihr Einkommen die Raten trägt und wie lange die Rückzahlung dauert. Dazu: wo Sie kostenlose Beratung finden können.',
@@ -41,7 +41,7 @@ export default defineGuide({
   },
   en: {
     slug: 'debt-advice',
-    nav: 'Debt advice',
+    nav: 'Is my money enough?',
     card: 'Does your money cover the repayments, and when does advice help?',
     title: 'Debt advice 2026: free help and a budget check in Germany',
     description: 'Debt advice in Germany (Schuldnerberatung): the calculator shows whether your income covers your repayments and how long it takes, and where to get free help.',

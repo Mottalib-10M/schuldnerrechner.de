@@ -5,7 +5,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet der Besuch des Gerichtsvollziehers?', 'What does the bailiff’s visit cost?'),
   cta: T(l, 'Vermögensauskunft: bis wann zahlen?', 'Statement of assets: pay by when?'),
   exemple: T(l, 'Beispiel: Jana, Zustellung, Einigungsversuch und Vermögensauskunft, 15 km Weg', 'Example: Jana, service, settlement attempt and statement of assets, 15 km trip'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'guetlich', label: T(l, 'Versuch einer gütlichen Einigung (Ratenplan)', 'Attempt at an amicable settlement (payment plan)'), def: 1, options: jaNein(l) },
     { id: 'va', label: T(l, 'Vermögensauskunft abgenommen', 'Statement of assets taken'), def: 1, options: jaNein(l) },

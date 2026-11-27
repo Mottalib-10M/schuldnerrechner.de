@@ -4,10 +4,9 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Bis wann können Sie Widerspruch einlegen?', 'By when can you object?'),
   cta: T(l, 'Was kostet der Mahnbescheid?', 'What does the payment order cost?'),
-  exemple: T(l, 'Beispiel: Jana, Mahnbescheid zugestellt am Donnerstag, 26. November 2026, Mahngericht Hamburg', 'Example: Jana, payment order served on Thursday 26 November 2026, Hamburg court'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
+  exemple: T(l, 'Beispiel: Jana, Mahnbescheid gestern zugestellt, Mahngericht Hamburg', 'Example: Jana, payment order served yesterday, Hamburg court'),
   inputs: [
-    { id: 'zugestellt', label: T(l, 'Zugestellt am (Datum auf dem gelben Umschlag)', 'Served on (date on the yellow envelope)'), def: J(EX.mahnbescheid_zugestellt), date: true },
+    { id: 'zugestellt', remember: 'sr-mb-zugestellt', label: T(l, 'Zugestellt am (Datum auf dem gelben Umschlag)', 'Served on (date on the yellow envelope)'), def: J(EX.mahnbescheid_zugestellt), date: true, dateExemple: { joursAvant: 1, partie: 'jours' } },
     landFeld(l),
   ],
   run: (v) => {

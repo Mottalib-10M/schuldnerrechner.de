@@ -4,10 +4,9 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Bis wann können Sie Einspruch einlegen?', 'By when can you appeal?'),
   cta: T(l, 'Was kostet der Gerichtsvollzieher?', 'What does the bailiff cost?'),
-  exemple: T(l, 'Beispiel: Jana, Vollstreckungsbescheid zugestellt am 17. Dezember 2026 in Hamburg', 'Example: Jana, enforcement order served on 17 December 2026 in Hamburg'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
+  exemple: T(l, 'Beispiel: Jana, Vollstreckungsbescheid gestern zugestellt, in Hamburg', 'Example: Jana, enforcement order served yesterday, in Hamburg'),
   inputs: [
-    { id: 'zugestellt', label: T(l, 'Zugestellt am (Datum auf dem Umschlag)', 'Served on (date on the envelope)'), def: J(EX.vb_zugestellt), date: true },
+    { id: 'zugestellt', label: T(l, 'Zugestellt am (Datum auf dem Umschlag)', 'Served on (date on the envelope)'), def: J(EX.vb_zugestellt), date: true, dateExemple: { joursAvant: 1, partie: 'jours' } },
     landFeld(l),
   ],
   run: (v) => {

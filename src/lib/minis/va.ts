@@ -5,7 +5,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Bis wann zahlen, um den Eintrag zu vermeiden?', 'Pay by when to avoid the register?'),
   cta: T(l, 'Wann wird der Eintrag gelöscht?', 'When is the entry deleted?'),
   exemple: T(l, 'Beispiel: Jana, Vermögensauskunft abgegeben am 10. März 2027 in Hamburg', 'Example: Jana, statement of assets given on 10 March 2027 in Hamburg'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'abgabe', label: T(l, 'Vermögensauskunft abgegeben am', 'Statement of assets given on'), def: J(EX.va_abgabe), date: true },
     landFeld(l),

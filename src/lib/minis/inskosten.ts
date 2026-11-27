@@ -5,11 +5,10 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Was kostet das Insolvenzverfahren?', 'What does the insolvency procedure cost?'),
   cta: T(l, 'Wann bin ich schuldenfrei?', 'When will I be debt-free?'),
   exemple: T(l, `Beispiel: Jana, ${EX.glaeubiger} Gläubiger, ${euros(EX.netto, 'de')} netto, ein Kind, Antrag über eine Schuldnerberatung`, `Example: Jana, ${EX.glaeubiger} creditors, ${euros(EX.netto, 'en')} net, one child, application through a debt-advice agency`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
-    { id: 'glaeubiger', label: T(l, 'Zahl der Gläubiger', 'Number of creditors'), def: EX.glaeubiger, max: 500 },
+    { id: 'glaeubiger', remember: 'sr-glaeubiger', label: T(l, 'Zahl der Gläubiger', 'Number of creditors'), def: EX.glaeubiger, max: 500 },
     { id: 'netto', label: T(l, 'Nettoeinkommen im Monat', 'Net income per month'), def: EX.netto, unit: '€', max: 100000, remember: 'sr-netto' },
-    { id: 'unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
+    { id: 'unterhalt', remember: 'sr-unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
     { id: 'stelle', label: T(l, 'Unterlagen von Schuldnerberatung oder Anwalt vorbereitet', 'Papers prepared by a debt-advice agency or lawyer'), def: 1, options: jaNein(l), avance: true },
     { id: 'vermoegen', label: T(l, 'Verwertbares Vermögen (Erspartes, Auto über dem Bedarf)', 'Assets that can be sold (savings, car beyond need)'), def: 0, unit: '€', max: 10000000, avance: true },
   ],

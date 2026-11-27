@@ -3,6 +3,7 @@
  * reports/trame-2026-11-26/DEFAUTS-A-CORRIGER.md), réglés à la source dans les composants de la trame :
  *  1. le gros chiffre est la réponse (`out.reponse`, `<Head reponse>`) ; un verdict tu ne laisse rien le contredire ;
  *  2. une ligne « Étape suivante » sous le résultat, que chaque spec fournit (ou déclare absente avec une raison) ;
+ *     2026-11-27 (soir) : elle suit la réponse (`out.ensuite` par issue, ou `memeEnsuite` qui dit pourquoi) ;
  *  3. exemple qui ne reste pas figé : un clic vaut saisie, bloc <Exemple> qui se replie, exemple de la page, date
  *     d'exemple depuis aujourd'hui, mention cohérente avec l'adresse ;
  *  4. champ décisif jamais dans le repli, repli qui ne dit plus « facultatif » ;
@@ -80,11 +81,50 @@ describe('2. étape suivante sous le résultat', () => {
     const sans: string[] = [];
     for (const k of m.KINDS?.() ?? []) for (const l of Object.keys(LANG_TAGS)) {
       let s: MiniSpec; try { s = m.getSpec(k, l); } catch { continue; }
-      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim()) sans.push(`${k} (${l})`);
+      // Propre au site (défaut de factory, l. 84 de _trame) : une étape donnée par la réponse (`run(défauts).ensuite`) compte aussi ; ensuiteFigee vérifie ensuite chaque issue.
+      const parReponse = () => { try { return s.run(Object.fromEntries(s.inputs.map((i) => [i.id, i.def])), Object.fromEntries(s.inputs.map((i) => [i.id, true]))).ensuite?.texte.trim(); } catch { return ''; } };
+      if (!s.ensuite?.texte.trim() && !s.sansEnsuite?.trim() && !parReponse()) sans.push(`${k} (${l})`);
     }
     expect(sans, 'mini-specs : `ensuite: { texte, lien? }` ou `sansEnsuite: "raison"`').toEqual([]);
   });
+  it('cas témoins (2026-11-27) : deux réponses, une seule étape → signalé ; une étape par issue, ou `memeEnsuite`, → admis', () => {
+    const s = (ens: (v: Record<string, number>) => MiniOut['ensuite'], extra: Partial<MiniSpec> = {}) => (): MiniSpec => ({
+      title: 'T', cta: '', inputs: [REVENU, MARIE], ensuite: { texte: 'Generic.' }, ...extra,
+      run: (v) => ({ head: ['Min', '€1'], rows: [], reponse: v.mar === 2 ? 'Yes' : 'No', ensuite: ens(v) }) });
+    expect(ensuiteFigee(['k'], s(() => undefined), ['en'])).toEqual(['k (en) : 2 réponses, 1 étape suivante']);
+    expect(ensuiteFigee(['k'], s((v) => ({ texte: v.mar === 2 ? 'Apply.' : 'Appeal.' })), ['en'])).toEqual([]);
+    expect(ensuiteFigee(['k'], s(() => undefined, { memeEnsuite: 'Both answers go to the same office.' }), ['en'])).toEqual([]);
+    expect(ensuiteFigee(['k'], s(() => undefined, { sansEnsuite: 'List only.', ensuite: undefined }), ['en'])).toEqual([]);
+  });
+  it('specs du site : l’étape suivante suit la réponse (`out.ensuite` par issue, ou `memeEnsuite: "raison"`)', async () => {
+    const m = await vi.importActual<{ getSpec: (k: string, l: string) => MiniSpec; KINDS?: () => string[] }>('../src/lib/mini-specs');
+    const { LANG_TAGS } = await import('../src/data/site-config');
+    expect(ensuiteFigee(m.KINDS?.() ?? [], m.getSpec, Object.keys(LANG_TAGS)), 'mini-specs : `ensuite` dans `run` selon la réponse, ou `memeEnsuite: "raison"`').toEqual([]);
+  });
 });
+
+/** Specs dont la réponse change selon un choix (liste, boutons) alors que l'étape suivante reste la même (gruendungsrechner.de :
+ *  le test passait avec une étape fixe). Ne lit que les champs à options ; une spec sans étape relève du test au-dessus. */
+function ensuiteFigee(kinds: string[], getSpec: (k: string, l: string) => MiniSpec, langues: string[]) {
+  const fautes: string[] = [];
+  const cle = (o: MiniOut | null) => (o ? o.reponse ?? (o.verdict ? o.head[1] : undefined) : undefined);
+  for (const k of kinds) for (const l of langues) {
+    let s: MiniSpec; try { s = getSpec(k, l); } catch { continue; }
+    if (s.memeEnsuite?.trim() || s.sansEnsuite?.trim()) continue;
+    const v0 = Object.fromEntries(s.inputs.map((i) => [i.id, i.choisir && i.options ? Number(i.options[0].value) : i.def]));
+    const tous = Object.fromEntries(s.inputs.map((i) => [i.id, true]));
+    const reponses = new Set<string>(), etapes = new Set<string>();
+    const essai = (v: Record<string, number>) => {
+      let o: MiniOut | null; try { o = s.run(v, tous); } catch { return; }
+      const r = cle(o), e = (o?.ensuite ?? s.ensuite)?.texte;
+      if (r !== undefined && e) { reponses.add(r); etapes.add(e); }
+    };
+    essai(v0);
+    for (const i of s.inputs.filter((x) => x.options && (!x.showIf || x.showIf(v0)))) for (const o of i.options!) essai({ ...v0, [i.id]: Number(o.value) });
+    if (reponses.size > 1 && etapes.size === 1) fautes.push(`${k} (${l}) : ${reponses.size} réponses, 1 étape suivante`);
+  }
+  return fautes;
+}
 
 describe('3. l’exemple ne reste pas figé', () => {
   it('(a) un choix par bouton ou par liste vaut saisie, champ parti vide (`choisir`) compris', () => {
@@ -239,17 +279,34 @@ describe('5. petits défauts d’écran communs', () => {
       expect(s).not.toContain('data-choix-exemple');
     }
   });
-  it('spec mémoïsée (rendus en boucle, défauts 34, 37)', () => {
-    for (const f of ['components/calc/MiniSim.tsx', 'components/calc/MiniSimAutonome.tsx']) expect(src(f), f).toContain('useMemo(() => getSpec(kind, lang), [kind, lang])');
+  it('spec mémoïsée (rendus en boucle, défauts 34, 37) : getSpec appelé dans un useMemo qui dépend de kind et lang, plus au besoin d’autres valeurs simples (jour du lecteur)', async () => {
+    // 2026-11-27 (D4, point 50) : on teste le comportement, plus le texte exact (arbeitnehmerrechner.de devait doubler le useMemo).
+    const deps: Array<unknown[] | null> = []; let dansMemo: unknown[] | null = null;
+    vi.resetModules();
+    vi.doMock('react', async (orig) => { const R = await orig<typeof import('react')>();
+      const useMemo = <T,>(f: () => T, d: unknown[]) => R.useMemo(() => { const avant = dansMemo; dansMemo = d; try { return f(); } finally { dansMemo = avant; } }, d);
+      return { ...R, default: { ...R, useMemo }, useMemo }; });
+    vi.doMock('../src/lib/mini-specs', async (orig) => ({ ...(await orig<object>()), getSpec: () => { deps.push(dansMemo); return base(); } }));
+    for (const f of ['../src/components/calc/MiniSim', '../src/components/calc/MiniSimAutonome']) {
+      const { default: C } = await import(f);
+      deps.length = 0; renderToStaticMarkup(createElement(C, { kind: 'k', lang: 'en' }));
+      expect(deps.length, f).toBeGreaterThan(0);
+      for (const d of deps) {
+        expect(d, `${f} : getSpec hors d’un useMemo (spec neuve à chaque rendu → rendus en boucle)`).not.toBeNull();
+        expect(d).toEqual(expect.arrayContaining(['k', 'en']));
+        expect(d!.every((x) => x === null || typeof x !== 'object'), `${f} : dépendance objet ou fonction (neuve à chaque rendu)`).toBe(true);
+      }
+    }
+    vi.doUnmock('react'); vi.doUnmock('../src/lib/mini-specs'); vi.resetModules();
   });
   it('gros chiffre sans mot coupé : la taille suit le mot le plus long', () => {
     expect(tailleTitre('€1,380')).toBe('text-3xl');
-    expect(tailleTitre('Einzelunternehmen')).toBe('text-2xl');
-    expect(tailleTitre('Kündigungsschutzklagefrist')).toBe('text-lg');
+    expect(tailleTitre('Einzelunternehmen')).toBe('text-xl'); // 2026-11-27 (D4, point 50) : mesure prudente, voir 27c §3
+    expect(tailleTitre('Kündigungsschutzklagefrist')).toBe('text-sm');
     expect(tailleTitre('€1,380', 'text-4xl')).toBe('text-4xl');
     spec.courant = { ...base(), run: () => ({ head: ['Rechtsform', 'Einzelunternehmen'], rows: [] }) };
-    for (const C of DEUX) { const h = rendu(C, { saisiParLeLecteur: true }); expect(h).toMatch(/text-2xl"[^>]*>Einzelunternehmen</); expect(h).not.toContain('overflow-wrap:anywhere]">Einzel'); }
+    for (const C of DEUX) { const h = rendu(C, { saisiParLeLecteur: true }); expect(h).toMatch(/text-xl"[^>]*>Einzelunternehmen</); expect(h).not.toContain('overflow-wrap:anywhere]">Einzel'); }
     const k = renderToStaticMarkup(createElement(Shell, { id: 'c', lang: 'de', form: null, result: createElement(Head, { label: 'Rechtsform', value: 'Einzelunternehmen' }) }));
-    expect(k).toMatch(/text-2xl[^"]*">Einzelunternehmen</);
+    expect(k).toMatch(/text-xl[^"]*">Einzelunternehmen</);
   });
 });

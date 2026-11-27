@@ -6,7 +6,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wie lange darf aus dem Titel vollstreckt werden?', 'How long can the judgment be enforced?'),
   cta: T(l, 'Kosten des Gerichtsvollziehers', 'Bailiff costs'),
   exemple: T(l, `Beispiel: Jana, Vollstreckungsbescheid rechtskräftig seit ${datum(EX.rechtskraft, 'de')}, noch nicht vollstreckt`, `Example: Jana, enforcement order final since ${datum(EX.rechtskraft, 'en')}, not yet enforced`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'rk', label: T(l, 'Titel rechtskräftig seit', 'Judgment final since'), def: J(EX.rechtskraft), date: true, help: T(l, 'Vollstreckungsbescheid: der Tag nach Ablauf der Einspruchsfrist, wenn kein Einspruch kam.', 'Enforcement order: the day after the appeal period ended, if no appeal was made.') },
     { id: 'hatv', label: T(l, 'Schon eine Vollstreckungshandlung (Pfändung, Antrag beim Gerichtsvollzieher)', 'Any enforcement step yet (seizure, bailiff instructed)'), def: 0, options: jaNein(l) },

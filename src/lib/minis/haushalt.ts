@@ -10,7 +10,7 @@ export default (l: L): MiniSpec => ({
     { id: 'ein', label: T(l, 'Alle Einnahmen im Monat (netto, mit Kindergeld)', 'All monthly income (net, with child benefit)'), def: EX.netto, unit: '€', max: 100000, remember: 'sr-netto' },
     { id: 'fix', label: T(l, 'Feste Kosten (Miete, Strom, Versicherung, Essen)', 'Fixed costs (rent, energy, insurance, food)'), def: EX.fixkosten, unit: '€', max: 100000 },
     { id: 'raten', label: T(l, 'Raten, die Sie zahlen sollen', 'Repayments you are asked to make'), def: EX.raten, unit: '€', max: 100000 },
-    { id: 'schulden', label: T(l, 'Schulden insgesamt', 'Total debts'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
+    { id: 'schulden', remember: 'sr-schulden', label: T(l, 'Schulden insgesamt', 'Total debts'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
   ],
   run: (v) => {
     const h = haushalt(v.ein, v.fix, v.raten, v.schulden);

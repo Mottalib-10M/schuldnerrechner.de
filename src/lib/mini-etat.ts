@@ -25,6 +25,14 @@
  * - champ `decisif` (ou `dateExemple`) jamais dans le repli (défauts 43, 45) ; date d'exemple calculée depuis aujourd'hui ;
  * - `adresse` : des valeurs viennent du lien suivi (la mention ne cite plus l'exemple fixe de la spec, défaut 40) ;
  * - `annoncerSaisie` : prévient un bloc `<Exemple>` de la page, qui se replie (défauts 41, 44).
+ * 2026-11-27 (défauts du correctif D vus au portage, reports/trame-2026-11-27/ETAT-D3.md) :
+ * - une valeur venue de l'adresse enfonce son bouton et n'a pas de « Exemple : … » dessous (`parAdresse`) ; elle ne
+ *   compte toujours pas comme saisie (le reste de la carte peut rester annoncé comme exemple) ;
+ * - `liste: true` garde un choix de nombres (années, nombre d'enfants) en liste (eigenanteilrechner.de).
+ * 2026-11-27 (point 51, nordicdebtcalc.com, ETAT-D4) : la mémoire ne fait pas passer un mélange pour le cas du lecteur.
+ *   Les champs repris ne comptent comme saisie que si TOUS les champs à valeur d'exemple que l'outil montre viennent du
+ *   lecteur (`reprisSaisis`) ; sinon le résultat reste annoncé comme exemple et les valeurs reprises sont montrées
+ *   comme les siennes (bouton enfoncé, comme l'adresse).
  */
 import { useEffect, useMemo, useState } from 'react';
 import type { MiniInput, MiniOut, MiniSpec } from './mini-types';
@@ -71,13 +79,27 @@ export function depuisAdresse(inputs: MiniInput[], search: string, locked: strin
   return Object.fromEntries(inputs.filter((i) => !locked.includes(i.id)).flatMap((i) => { const x = valeurRetenue(i, q.get(i.id)); return x === undefined ? [] : [[i.id, x]]; }));
 }
 
+/** Champs repris de la mémoire qui comptent comme saisie (point 51 : « 5 253 kr » affiché comme le résultat du lecteur
+ *  avec SON salaire et le loyer, les enfants de l'exemple). Tous si chaque champ à valeur d'exemple montré par l'outil
+ *  (ni `choisir`, ni donné par la page, ni caché par `showIf`) vient du lecteur (mémoire ou adresse) ; aucun sinon. */
+export function reprisSaisis(inputs: MiniInput[], v: Record<string, number>, repris: Record<string, number>, adresse: Record<string, number> = {}, locked: string[] = []): string[] {
+  const duLecteur = (i: MiniInput) => repris[i.id] !== undefined || adresse[i.id] !== undefined;
+  const manque = inputs.some((i) => exemplaire(i) && !locked.includes(i.id) && (!i.showIf || i.showIf(v)) && !duLecteur(i));
+  return manque ? [] : inputs.filter((i) => repris[i.id] !== undefined && adresse[i.id] === undefined && exemplaire(i)).map((i) => i.id);
+}
+
 /** Choix décisif (`choisir`, sans valeur d'avance) de 5 options au plus : des boutons, pas une liste (2026-11-26 :
  *  métier ou statut dans une liste réglée d'avance passaient inaperçus). */
-export const enBoutons = (i: MiniInput) => !!(i.options && i.options.length <= 5);
-/** 2026-11-27 : un bouton n'est enfoncé que pour un choix du lecteur (ou un champ parti vide, `choisir`, déjà rempli) ;
- *  la valeur d'exemple d'un Oui / Non ne l'est pas : le résultat reste annoncé comme exemple. */
-export const choixPresse = (i: MiniInput, v: Record<string, number>, touched: Record<string, boolean>, valeur: string) =>
-  String(v[i.id]) === valeur && (!!i.choisir || !!touched[i.id]);
+export const enBoutons = (i: MiniInput) => !!(i.options && i.options.length <= 5 && !i.liste);
+/** Valeur que le lecteur a choisie : saisie (`touched`), champ parti vide (`choisir`) rempli, ou valeur venue de
+ *  l'ADRESSE (`parAdresse`, lien d'outil « ?champ=valeur ») : c'est son choix fait à la page d'avant (2026-11-27,
+ *  gruendungsrechner.de : « Beispiel: 2 » sous la réponse reprise faisait douter les 3 testeurs). */
+export const valeurDuLecteur = (i: MiniInput, touched: Record<string, boolean>, parAdresse: Record<string, boolean> = {}) =>
+  !!i.choisir || !!touched[i.id] || !!parAdresse[i.id];
+/** 2026-11-27 : un bouton n'est enfoncé que pour une valeur du lecteur (`valeurDuLecteur`) ; la valeur d'exemple d'un
+ *  Oui / Non ne l'est pas : le résultat reste annoncé comme exemple. */
+export const choixPresse = (i: MiniInput, v: Record<string, number>, touched: Record<string, boolean>, valeur: string, parAdresse: Record<string, boolean> = {}) =>
+  String(v[i.id]) === valeur && valeurDuLecteur(i, touched, parAdresse);
 /** Champ rangé dans le repli des autres données : `avance`, jamais s'il est décisif (date, statut, défauts 43, 45). */
 export const dansRepli = (i: MiniInput) => !!i.avance && !i.decisif && !i.dateExemple;
 /** Séparateur de milliers : absent pour une année (entier 1900-2100 sans unité ni décimales), sauf `groupe` donné. */
@@ -87,15 +109,21 @@ export function dateDuJour(i: MiniInput, aujourdhui = new Date()): number | unde
   if (!i.dateExemple) return undefined;
   const d = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate() - i.dateExemple.joursAvant);
   const a = d.getFullYear(), m = d.getMonth() + 1, j = d.getDate();
-  return { a, m, j, aaaammjj: a * 10000 + m * 100 + j }[i.dateExemple.partie];
+  return { a, m, j, aaaammjj: a * 10000 + m * 100 + j, jours: Date.UTC(a, m - 1, j) / 86_400_000 }[i.dateExemple.partie];
 }
 /** Gros chiffre ou réponse en gros sans mot coupé (défaut 42, « Einzelunternehme / n ») : la plus grande taille, à partir
- *  de `depart`, où le mot le plus long tient sur une ligne d'une carte de téléphone (~300 px, gras ≈ 0,6 em par signe). */
-const TAILLES = [['text-4xl', 13], ['text-3xl', 16], ['text-2xl', 20], ['text-xl', 25], ['text-lg', 99]] as const;
+ *  de `depart`, où le mot le plus long tient sur une ligne d'une carte de téléphone.
+ *  2026-11-27 (point 48, « pro-grammes ») : plus de `hyphens-auto` sur ces titres, la ligne se coupe entre les mots.
+ *  2026-11-27 (point 50, arbeitnehmerrechner.de) : « Kündigungsschutzgesetz » (22 signes) débordait en text-xl avec
+ *  0,6 em par signe sur 300 px. Mesure prudente : carte de 260 px (téléphone de 360 px), 0,68 em par signe en gras
+ *  (ü, m, w, majuscules) ; la taille descend jusqu'à text-xs plutôt que de couper le mot (`TAILLES_PX`). Un mot de plus
+ *  de 31 signes peut encore se couper (`overflow-wrap: break-word`, dernier recours contre le débordement). */
+export const LARGEUR_TITRE = 260, SIGNE_EM = 0.68;
+export const TAILLES_PX = [['text-4xl', 36], ['text-3xl', 30], ['text-2xl', 24], ['text-xl', 20], ['text-lg', 18], ['text-base', 16], ['text-sm', 14], ['text-xs', 12]] as const;
 export function tailleTitre(texte: string, depart: 'text-4xl' | 'text-3xl' | 'text-2xl' = 'text-3xl'): string {
-  const mot = Math.max(0, ...texte.split(/\s+/).map((m) => [...m].length));
-  const t = TAILLES.slice(TAILLES.findIndex(([c]) => c === depart));
-  return (t.find(([, n]) => mot <= n) ?? t[t.length - 1])[0];
+  const mot = Math.max(0, ...texte.split(/[\s-]+/).map((m) => [...m].length));
+  const t = TAILLES_PX.slice(TAILLES_PX.findIndex(([c]) => c === depart));
+  return (t.find(([, px]) => mot * SIGNE_EM * px <= LARGEUR_TITRE) ?? t[t.length - 1])[0];
 }
 /** Ce que suppose l'exemple, tel qu'affiché : une phrase fixe (page ou spec) n'est plus dite quand des valeurs viennent de
  *  l'adresse (elle contredirait l'écran, défaut 40) ; une fonction des valeurs l'est toujours. */
@@ -106,8 +134,12 @@ export function supposeAffiche(page: string | undefined, spec: MiniSpec['exemple
 }
 /** Un choix du lecteur (chiffre tapé, bouton, liste, bouton rapide) compte comme saisie, champ `choisir` compris. */
 export const marquerSaisi = (o: Record<string, boolean>, id: string) => (o[id] ? o : { ...o, [id]: true });
-/** Le lecteur a saisi ou choisi : un bloc `<Exemple>` de la page (Exemple.astro) se replie. */
-export const annoncerSaisie = (kind: string) => { try { window.dispatchEvent(new CustomEvent('trame:saisie', { detail: { kind } })); } catch { /* hors navigateur */ } };
+/** Le lecteur a saisi ou choisi : un bloc `<Exemple>` de la page (Exemple.astro) se replie ; un exemple gardé dans le
+ *  paragraphe (`<Exemple enLigne>`, exempleEnLigne) est caché ici même, sans script de page (D4, point 51). */
+export const annoncerSaisie = (kind: string) => {
+  try { window.dispatchEvent(new CustomEvent('trame:saisie', { detail: { kind } })); } catch { /* hors navigateur */ }
+  try { document.querySelectorAll<HTMLElement>('[data-exemple-texte]').forEach((s) => { if (!s.dataset.exempleTexte || s.dataset.exempleTexte === kind) s.hidden = true; }); } catch { /* hors navigateur */ }
+};
 
 interface Opts { defaults?: Record<string, number>; locked?: string[]; saisiParLeLecteur?: boolean }
 
@@ -117,18 +149,23 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const [libres, setLibres] = useState<string[]>([]);
   const [retenu, setRetenu] = useState<Record<string, number>>({});
   const [rapide, setParRapide] = useState<Record<string, boolean>>({});
-  const [adresse, setParAdresse] = useState(false);
+  const [parAdresse, setParAdresse] = useState<Record<string, boolean>>({});
+  const [parMemoire, setParMemoire] = useState<Record<string, boolean>>({});
   const fixe = (id: string) => locked.includes(id) && !libres.includes(id);
   useEffect(() => {
     const { retenu: r, rapide: rp } = lireMemoire(spec.inputs);
     setRetenu(r); setParRapide(rp);
     const repris = depart(spec.inputs, r, defaults, locked);
     const adresse = depuisAdresse(spec.inputs, window.location.search, locked);
-    setParAdresse(Object.keys(adresse).length > 0);
+    setParAdresse(Object.fromEntries(Object.keys(adresse).map((id) => [id, true])));
     const dates = Object.fromEntries(spec.inputs.flatMap((i) => { const x = dateDuJour(i); return x === undefined || defaults[i.id] !== undefined || locked.includes(i.id) ? [] : [[i.id, x]]; }));
     if (Object.keys(repris).length || Object.keys(adresse).length || Object.keys(dates).length) {
+      const v0 = { ...Object.fromEntries(spec.inputs.map((i) => [i.id, defaults[i.id] ?? i.def])), ...dates, ...repris, ...adresse };
+      const saisis = reprisSaisis(spec.inputs, v0, repris, adresse, locked);
       setV((o) => ({ ...o, ...dates, ...repris, ...adresse }));
-      setTouched((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => repris[i.id] !== undefined && adresse[i.id] === undefined && exemplaire(i)).map((i) => [i.id, true])) }));
+      setTouched((o) => ({ ...o, ...Object.fromEntries(saisis.map((id) => [id, true])) }));
+      // Cas incomplet : les valeurs reprises restent les siennes à l'écran (bouton enfoncé), pas une saisie.
+      setParMemoire(Object.fromEntries(Object.keys(repris).filter((id) => !saisis.includes(id)).map((id) => [id, true])));
     }
   }, [spec]); // eslint-disable-line react-hooks/exhaustive-deps
   const choisirValeur = (id: string, x: number, parRapide: boolean) => {
@@ -145,7 +182,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const debloquer = (id: string) => setLibres((o) => [...o, id]);
   const oublier = () => {
     for (const i of spec.inputs) ecrireChoix(i, null);
-    setRetenu({}); setParRapide({});
+    setRetenu({}); setParRapide({}); setParMemoire({});
     setV((o) => ({ ...o, ...Object.fromEntries(spec.inputs.filter((i) => i.remember && !fixe(i.id)).map((i) => [i.id, defaults[i.id] ?? i.def])) }));
     setTouched({});
   };
@@ -154,5 +191,7 @@ export function useMiniEtat(spec: MiniSpec, { defaults = {}, locked = [], saisiP
   const attente = visibles.find((i) => i.choisir && !v[i.id]);
   const out: MiniOut | null = useMemo(() => (attente ? null : spec.run(v, touched)), [v, spec, touched, attente?.id]);
   const memoire = spec.inputs.some((i) => i.remember && retenu[i.id] !== undefined && retenu[i.id] === v[i.id] && !fixe(i.id));
-  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter(dansRepli), attente, retenu, retour, debloquer, oublier, memoire, adresse };
+  const adresse = Object.keys(parAdresse).length > 0;
+  // `parAdresse` rendu = valeurs du lecteur non saisies ici : adresse, et mémoire d'un cas incomplet (point 51).
+  return { v, touched, set, setRapide, out, visibles, fixes, avances: visibles.filter(dansRepli), attente, retenu, retour, debloquer, oublier, memoire, adresse, parAdresse: { ...parMemoire, ...parAdresse } };
 }

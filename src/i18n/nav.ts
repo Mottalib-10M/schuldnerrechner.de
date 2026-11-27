@@ -10,8 +10,8 @@ const CORE: Record<Locale, Record<string, string>> = {
 const RUBRIQUES: Record<Group, { de: [string, string]; en: [string, string] }> = {
   inkasso: { de: ['Inkasso', 'Kosten, Zinsen, Verjährung'], en: ['Collection', 'Fees, interest, time limits'] },
   gericht: { de: ['Mahnbescheid', 'Widerspruch, Kosten, Einspruch'], en: ['Court order', 'Objection, costs, appeal'] },
-  vollstreckung: { de: ['Vollstreckung', 'Gerichtsvollzieher, Vermögensauskunft'], en: ['Enforcement', 'Bailiff, statement of assets'] },
-  auswege: { de: ['Auswege', 'Beratung, Vergleich, Schufa'], en: ['Ways out', 'Advice, settlement, Schufa'] },
+  vollstreckung: { de: ['Vollstreckung', 'Gerichtsvollzieher, Schufa'], en: ['Enforcement', 'Bailiff, Schufa'] },
+  auswege: { de: ['Auswege', 'Reicht mein Geld? Beratung, Vergleich'], en: ['Ways out', 'Is my money enough? Advice, settlement'] },
   insolvenz: { de: ['Insolvenz', 'Kosten, Dauer, Restschuld'], en: ['Insolvency', 'Costs, duration, discharge'] },
 };
 export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? id;

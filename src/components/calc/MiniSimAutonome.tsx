@@ -19,7 +19,7 @@ import { type ChangeEvent, useEffect, useLayoutEffect, useMemo, useRef, useState
 import { getSpec } from '../../lib/mini-specs';
 import { avecValeur, champsExemple, deuxPoints, libelleDp, libellesTrame, mentionExemple, resultatExemple } from '../../lib/libelles-trame';
 import { localeDe, nombreBrut, parseLocaleNumber } from '../../lib/format';
-import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat } from '../../lib/mini-etat';
+import { annoncerSaisie, choixPresse, dansRepli, enBoutons, groupeDe, optionsDe, supposeAffiche, tailleTitre, useMiniEtat, valeurDuLecteur } from '../../lib/mini-etat';
 import type { MiniInput } from '../../lib/mini-types';
 
 const C = {
@@ -67,24 +67,24 @@ const REPLI_STYLE = 'inline-flex w-fit cursor-pointer list-none items-center gap
 export default function MiniSimAutonome({ kind, lang = 'en', href, locale: localeDonnee, title, idPrefix = 'm', defaults = {}, saisiParLeLecteur = false, locked = [], exemple }: Props) {
   const spec = useMemo(() => getSpec(kind, lang), [kind, lang]); // mémoïsée : rendus en boucle sinon (défauts 34, 37)
   const locale = localeDonnee ?? localeDe(lang);
-  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
+  const { v, touched, set, setRapide, out, visibles, fixes, avances, attente, retour, debloquer, oublier, memoire, adresse, parAdresse } = useMiniEtat(spec, { defaults, locked, saisiParLeLecteur });
   const saisi = !resultatExemple(touched);
   useEffect(() => { if (saisi) annoncerSaisie(kind); }, [saisi, kind]);
   const fid = (id: string) => `${idPrefix}-${kind}-${id}`;
   const lib = libellesTrame(lang);
   const dp = deuxPoints(lang);
   const valeur = (i: MiniInput, x = v[i.id]) => (i.options ? (i.options.find((o) => o.value === String(x))?.label ?? '') : `${new Intl.NumberFormat(locale, { maximumFractionDigits: i.decimals ?? 0, useGrouping: groupeDe(i) }).format(x)}${i.unit ? `\u00a0${i.unit}` : ''}`);
-  const suppose = supposeAffiche(exemple, spec.exemple, v, adresse);
+  const suppose = supposeAffiche(exemple, spec.exemple, v, adresse || memoire);
   const lien: [string, string] | undefined = out?.go ?? (href && spec.cta ? [`${spec.cta} →`, href] : undefined);
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
   const masque = !!out?.verdict && enExemple; // verdict tu : rien d'autre ne le contredit (défaut 23)
   const ensuite = out?.ensuite ?? spec.ensuite;
   const champ = (i: MiniInput) => (enBoutons(i)
             ? <fieldset key={i.id} data-boutons className="min-w-0"><legend className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</legend>
-                <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value); return (
+                <div className="flex flex-wrap gap-2">{i.options!.map((o) => { const oui = choixPresse(i, v, touched, o.value, parAdresse); return (
                   <button key={o.value} type="button" data-choix={o.value} aria-pressed={oui} onClick={() => set(i.id)(Number(o.value))} className="rounded-lg border px-3 py-2 text-sm font-medium"
                     style={oui ? { background: C.link, borderColor: C.link, color: '#fff' } : { background: '#fff', borderColor: C.border, color: C.text }}>{o.label}</button>); })}</div>
-                {!i.choisir && !touched[i.id] && <p data-choix-exemple className="mt-1 text-xs" style={{ color: C.muted }}>{libelleDp(lib.exempleTitre, lang)} {valeur(i)}</p>}
+                {!valeurDuLecteur(i, touched, parAdresse) && <p data-choix-exemple className="mt-1 text-xs" style={{ color: C.muted }}>{libelleDp(lib.exempleTitre, lang)} {valeur(i)}</p>}
                 {i.help && <p className="mt-1 text-xs" style={{ color: C.muted }}>{i.help}</p>}</fieldset>
             : i.options
             ? <div key={i.id}><label htmlFor={fid(i.id)} className="mb-1 block text-sm font-medium" style={{ color: C.text }}>{i.label}</label>
@@ -131,13 +131,13 @@ export default function MiniSimAutonome({ kind, lang = 'en', href, locale: local
           ) : (<>
           {!out.vide && enExemple && (() => { const m = mentionExemple(lang, visibles, suppose); return <p data-exemple className="mb-2 text-xs leading-snug" style={{ color: C.muted }}><strong className="font-semibold">{m.titre.replace(/[.。]$/, '')}</strong>. {m.aide}</p>; })()}
           {out.reponse && !masque ? (<>
-            <p data-reponse className={`mt-1 font-bold leading-tight hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`} style={{ color: C.text }}>{out.reponse}</p>
+            <p data-reponse className={`mt-1 font-bold leading-tight [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`} style={{ color: C.text }}>{out.reponse}</p>
             <p data-seuil className="mt-1 text-sm" style={{ color: C.muted }}>{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold" style={{ color: C.text }}>{out.head[1]}</span></p>
           </>) : (<>
-            <p className="text-sm font-medium" style={{ color: C.muted }}>{out.head[0]}</p>
+            {!(masque && out.reponse) && <p className="text-sm font-medium" style={{ color: C.muted }}>{out.head[0]}</p>}{/* seuil seul : point 50 */}
             {masque
               ? <p data-verdict-attente className="mt-1 text-base font-semibold" style={{ color: C.text }}>{lib.verdictAttente}</p>
-              : <p className={`tabular-nums mt-1 font-bold hyphens-auto [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`} style={{ color: C.text }}>{out.head[1]}</p>}
+              : <p className={`tabular-nums mt-1 font-bold [overflow-wrap:break-word] ${tailleTitre(out.head[1])}`} style={{ color: C.text }}>{out.head[1]}</p>}
           </>)}
           {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 pl-2 text-sm font-semibold" style={{ borderColor: '#f59e0b', color: C.text }}>{out.alert}</p>}
           {!masque && <table className="mt-3 w-full text-sm"><tbody>

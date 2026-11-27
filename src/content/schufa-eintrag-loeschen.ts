@@ -13,7 +13,7 @@ const fristen = (H: Helpers) => {
 
 export default defineGuide({
   id: 'schufa-eintrag-loeschen',
-  group: 'auswege',
+  group: 'vollstreckung',
   order: 130,
   mini: 'schufa',
   miniHref: 'schuldnerverzeichnis',
@@ -31,7 +31,7 @@ export default defineGuide({
     resume: (H) => `Wie lange die Schufa und andere Auskunfteien einen negativen Eintrag speichern, regeln die Verhaltensregeln ihres Verbands vom 25. Mai 2024, genehmigt von der hessischen Datenschutzaufsicht. Eine offene, unbestrittene Forderung bleibt ${H.num(s(H).offen_jahre)} Jahre ab der Meldung gespeichert, und jede neue Meldung des Gläubigers zum Stand der Forderung lässt diese Frist neu beginnen. Eine bezahlte Forderung bleibt grundsätzlich ${H.num(s(H).erledigt_jahre)} Jahre. Schon nach ${H.num(s(H).erledigt_kurz_monate)} Monaten endet die Speicherung, wenn bis dahin keine weiteren Negativdaten gemeldet wurden, keine Einträge aus Schuldnerverzeichnis oder Insolvenz vorliegen und Sie innerhalb von ${H.num(s(H).kurz_tage)} Tagen nach der Meldung bezahlt haben. <x-ex>Janas Handyrechnung wurde am ${H.date(ex(H).einmeldung)} gemeldet und ist noch offen; ohne neue Meldung wird sie am ${H.date(jana(H).ende)} gelöscht.</x-ex> Wer schnell zahlt, verkürzt die Frist deutlich. Einen richtigen Eintrag kann niemand gegen Geld vorzeitig entfernen; einen falschen dürfen Sie jederzeit berichtigen lassen.`,
     body: (H) => `<h2>Schufa-Eintrag löschen: die Fristen</h2>
 ${fristen(H)}
-<p>Grundlage sind die ${H.src('cocdw', 'Verhaltensregeln für Prüf- und Speicherfristen')}. Nach Ablauf der Frist dürfen die Daten nicht mehr für Scoring und Auskünfte an Dritte verwendet werden. Fällt das Ende auf ein Wochenende oder einen Feiertag, wird spätestens am nächsten Arbeitstag gelöscht.</p>
+<p>Grundlage sind die ${H.src('cocdw', 'Verhaltensregeln für Prüf- und Speicherfristen')}. Nach Ablauf der Frist dürfen die Daten nicht mehr für Scoring und Auskünfte an Dritte verwendet werden.</p>
 <h2>Was die Regeln offenlassen</h2>
 <p>Für bezahlte Forderungen sagen die Verhaltensregeln nicht ausdrücklich, ab welchem Tag die ${H.num(s(H).erledigt_jahre)} Jahre und die ${H.num(s(H).erledigt_kurz_monate)} Monate laufen. Der Rechner zählt ab dem Tag der vollständigen Zahlung. Prüfen Sie das Datum in Ihrer Datenkopie und fragen Sie bei Zweifeln bei der Auskunftei nach.</p>
 <h2>Daten aus dem Schuldnerverzeichnis</h2>
@@ -60,7 +60,7 @@ ${fristen(H)}
     resume: (H) => `How long Schufa and other German credit bureaus store a negative entry is set by their association’s code of conduct of 25 May 2024, approved by the Hesse data protection authority. An unpaid, undisputed debt is stored for ${H.num(s(H).offen_jahre)} years from the report, and every new report by the creditor on the state of the debt restarts that period. A paid debt is generally stored for ${H.num(s(H).erledigt_jahre)} years. Storage already ends after ${H.num(s(H).erledigt_kurz_monate)} months if no further negative data has been reported by then, there is no register or insolvency information, and you paid within ${H.num(s(H).kurz_tage)} days of the report. <x-ex>Jana’s phone bill was reported on ${H.date(ex(H).einmeldung)} and is still unpaid; without a new report it will be deleted on ${H.date(jana(H).ende)}.</x-ex> Paying quickly shortens the period considerably. Nobody can remove a correct entry early for money; a wrong one you may have corrected at any time.`,
     body: (H) => `<h2>Schufa entry deletion: the periods</h2>
 ${fristen(H)}
-<p>The basis is the ${H.src('cocdw', 'code of conduct on review and storage periods')}. Once the period ends, the data may no longer be used for scoring or reports to third parties. If the end falls on a weekend or holiday, deletion happens on the next working day at the latest.</p>
+<p>The basis is the ${H.src('cocdw', 'code of conduct on review and storage periods')}. Once the period ends, the data may no longer be used for scoring or reports to third parties.</p>
 <h2>What the rules leave open</h2>
 <p>For paid debts the code does not say expressly from which day the ${H.num(s(H).erledigt_jahre)} years and the ${H.num(s(H).erledigt_kurz_monate)} months run. The calculator counts from the day of full payment. Check the date in your data copy and ask the bureau if in doubt.</p>
 <h2>Data from the debtor register</h2>

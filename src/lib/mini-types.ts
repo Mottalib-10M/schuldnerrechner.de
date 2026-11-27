@@ -24,11 +24,16 @@ export interface MiniInput { id: string; label: string; def: number;
   decisif?: boolean;
   /** 2026-11-27 (défaut 43) — date d'exemple calculée depuis aujourd'hui (jamais une date fixe déjà passée) : la valeur
    *  `def` (celle du build) est remplacée après le premier rendu par la partie voulue de « aujourd'hui moins `joursAvant` »
-   *  (année, mois, jour, ou `aaaammjj` en un seul nombre). Reste une valeur d'exemple (pas une saisie). */
-  dateExemple?: { joursAvant: number; partie: 'a' | 'm' | 'j' | 'aaaammjj' };
+   *  (année, mois, jour, ou `aaaammjj` en un seul nombre). Reste une valeur d'exemple (pas une saisie).
+   *  2026-11-27 (D4) : `jours` = la date en un seul nombre de jours depuis le 1970-01-01 (`DateField` des sites allemands,
+   *  arbeitnehmerrechner.de, schuldnerrechner.de). */
+  dateExemple?: { joursAvant: number; partie: 'a' | 'm' | 'j' | 'aaaammjj' | 'jours' };
   /** 2026-11-27 (défauts 19, 27, 47) — séparateur de milliers ; par défaut absent pour une année (entier 1900-2100 sans
    *  unité, `groupeDe`), présent sinon. */
-  groupe?: boolean }
+  groupe?: boolean;
+  /** 2026-11-27 (eigenanteilrechner.de) — garde le champ en liste même à 5 options au plus : choix de nombres (années,
+   *  nombre d'enfants, d'yeux), où des boutons n'apportent rien. */
+  liste?: boolean }
 /** 2026-11-27 — ligne « Étape suivante » sous le résultat : ce que le lecteur fait maintenant, lien facultatif. */
 export interface Ensuite { texte: string; lien?: [string, string] }
 export interface MiniOut { head: [string, string]; rows: Array<[string, string]>; note?: string;
@@ -65,4 +70,8 @@ export interface MiniSpec {
   /** 2026-11-27 (testeurs du 26/11 : « rien ne dit quoi faire ensuite ») — étape suivante sous le résultat. Obligatoire
    *  en pratique (tests/trame-2026-11-27.test.ts) : sinon `sansEnsuite` dit pourquoi il n'y en a pas. */
   ensuite?: Ensuite; sansEnsuite?: string;
+  /** 2026-11-27 (gruendungsrechner.de) — l'étape suivante suit la réponse : une réponse qui change appelle `out.ensuite`
+   *  propre à cette issue. Quand la même étape vaut vraiment pour toutes les réponses, dire pourquoi ici (le test
+   *  tests/trame-2026-11-27.test.ts le demande). */
+  memeEnsuite?: string;
 }

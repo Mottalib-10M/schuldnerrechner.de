@@ -5,9 +5,8 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wie viel Verzugszinsen darf man verlangen?', 'How much late-payment interest can be charged?'),
   cta: T(l, 'Inkassokosten prüfen', 'Check collection fees'),
   exemple: T(l, `Beispiel: Jana, ${euros(EX.forderung, 'de')} im Verzug seit 15. April 2025, bezahlt am 26. November 2026`, `Example: Jana, ${euros(EX.forderung, 'en')} overdue since 15 April 2025, paid on 26 November 2026`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
-    { id: 'betrag', label: T(l, 'Offener Betrag (ohne Kosten und Zinsen)', 'Amount owed (without fees and interest)'), def: EX.forderung, unit: '€', max: 100000000, decimals: 2 },
+    { id: 'betrag', remember: 'sr-forderung', label: T(l, 'Offener Betrag (ohne Kosten und Zinsen)', 'Amount owed (without fees and interest)'), def: EX.forderung, unit: '€', max: 100000000, decimals: 2 },
     { id: 'von', label: T(l, 'Im Verzug seit', 'In default since'), def: J(EX.faellig) + P.verzug.zahlungsfrist_tage + 1, date: true, help: T(l, 'Spätestens 30 Tage nach Fälligkeit und Rechnung, wenn die Rechnung darauf hinweist; sonst ab der ersten Mahnung.', 'At the latest 30 days after the due date and invoice, if the invoice says so; otherwise from the first reminder.') },
     { id: 'bis', label: T(l, 'Bezahlt am (oder heute)', 'Paid on (or today)'), def: J(EX.mahnbescheid_zugestellt), date: true },
     { id: 'verbraucher', label: T(l, 'Sie sind Verbraucher (nicht Unternehmen)', 'You are a consumer (not a business)'), def: 1, options: jaNein(l) },

@@ -6,7 +6,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Ist die Rechnung verjährt?', 'Is the bill time-barred?'),
   cta: T(l, 'Inkassokosten prüfen', 'Check collection fees'),
   exemple: T(l, 'Beispiel: Jana, Handyrechnung fällig am 15. März 2025, nichts bezahlt, kein Mahnbescheid', 'Example: Jana, phone bill due on 15 March 2025, nothing paid, no payment order'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'faellig', label: T(l, 'Rechnung fällig seit', 'Bill due since'), def: J(EX.faellig), date: true },
     { id: 'anerk', label: T(l, 'Später Teilzahlung, Ratenbitte oder schriftliche Anerkennung', 'Later part payment, request for instalments or written acknowledgement'), def: 0, options: jaNein(l) },

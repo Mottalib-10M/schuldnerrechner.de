@@ -5,7 +5,6 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Wann wird Ihr Eintrag gelöscht?', 'When is your entry deleted?'),
   cta: T(l, 'Und die Schufa?', 'And Schufa?'),
   exemple: T(l, 'Beispiel: Jana, Eintragungsanordnung vom 10. April 2027', 'Example: Jana, entry order of 10 April 2027'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'anordnung', label: T(l, 'Datum der Eintragungsanordnung', 'Date of the entry order'), def: J(EX.sv_anordnung), date: true, help: T(l, 'Steht auf dem Schreiben des Gerichtsvollziehers, nicht das Datum der Eintragung.', 'On the bailiff’s letter, not the date of entry.') },
     { id: 'bezahlt', label: T(l, 'Schuld vollständig bezahlt', 'Debt paid in full'), def: 0, options: jaNein(l) },

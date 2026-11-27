@@ -86,7 +86,7 @@ export function Head({ label, value, sub, rappel, verdict = false, reponse }: { 
   const masque = verdict && enExemple;
   if (reponse && !masque) return (
     <>
-      <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 hyphens-auto [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
+      <p data-reponse className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(reponse, 'text-4xl')}`}>{reponse}</p>
       <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(label, lang)} <span className="tabular-nums font-semibold text-navy-900">{value}</span></p>
       {sub && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>
@@ -97,7 +97,7 @@ export function Head({ label, value, sub, rappel, verdict = false, reponse }: { 
       <p className="text-sm font-medium text-navy-700">{label}</p>
       {masque
         ? <p data-verdict-attente className="mt-1 text-lg font-semibold text-navy-900">{libellesTrame(lang).verdictAttente}</p>
-        : <p className={`tabular-nums mt-1 font-bold text-navy-900 hyphens-auto [overflow-wrap:break-word] ${phrase ? `${tailleTitre(value, 'text-2xl')} leading-snug` : tailleTitre(value, 'text-4xl')}`}>{value}</p>}
+        : <p className={`tabular-nums mt-1 font-bold text-navy-900 [overflow-wrap:break-word] ${phrase ? `${tailleTitre(value, 'text-2xl')} leading-snug` : tailleTitre(value, 'text-4xl')}`}>{value}</p>}
       {sub && !masque && <p className="mt-1 text-sm text-navy-700">{sub}</p>}
     </>
   );

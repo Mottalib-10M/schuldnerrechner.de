@@ -5,12 +5,11 @@ import type { MiniSpec } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Welcher Brief liegt vor Ihnen?', 'Which letter have you received?'),
   cta: T(l, 'Zum passenden Rechner', 'Go to the right calculator'),
-  exemple: T(l, 'Beispiel: Jana, Mahnbescheid zugestellt am 26. November 2026 in Hamburg', 'Example: Jana, payment order served on 26 November 2026 in Hamburg'),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
+  exemple: T(l, 'Beispiel: Jana, Mahnbescheid gestern zugestellt, in Hamburg', 'Example: Jana, payment order served yesterday, in Hamburg'),
   inputs: [
     { id: 'brief', label: T(l, 'Der letzte Brief', 'The latest letter'), def: 2, options: [
       { value: '0', label: T(l, 'Mahnung', 'Reminder') }, { value: '1', label: T(l, 'Inkasso', 'Collector') }, { value: '2', label: T(l, 'Mahnbescheid', 'Payment order') }, { value: '3', label: T(l, 'Vollstreckungsbescheid', 'Enforcement order') }, { value: '4', label: T(l, 'Gerichtsvollzieher', 'Bailiff') } ] },
-    { id: 'zugestellt', label: T(l, 'Zugestellt am (Datum auf dem gelben Umschlag)', 'Served on (date on the yellow envelope)'), def: J(EX.mahnbescheid_zugestellt), date: true, showIf: (v) => v.brief === 2 || v.brief === 3 },
+    { id: 'zugestellt', remember: 'sr-mb-zugestellt', label: T(l, 'Zugestellt am (Datum auf dem gelben Umschlag)', 'Served on (date on the yellow envelope)'), def: J(EX.mahnbescheid_zugestellt), date: true, dateExemple: { joursAvant: 1, partie: 'jours' }, showIf: (v) => v.brief === 2 || v.brief === 3 },
     { ...landFeld(l), showIf: (v) => v.brief === 2 || v.brief === 3 },
   ],
   run: (v) => {
@@ -19,6 +18,7 @@ export default (l: L): MiniSpec => ({
       const f = (b === 2 ? widerspruchsfrist : einspruchsfrist)(D(v.zugestellt), landDe(v.land));
       const tage = Math.round((Date.parse(f.ende) - Date.parse(D(v.zugestellt))) / 86_400_000);
       return {
+        verdict: true, // Jana's Frist nicht in groß, solange nichts eingegeben ist (Testeur 3, Tour 02).
         head: [b === 2 ? T(l, 'Widerspruch bis einschließlich', 'Object by (inclusive)') : T(l, 'Einspruch bis einschließlich', 'Appeal by (inclusive)'), datum(f.ende, l, true)],
         rows: [[T(l, 'Tage ab Zustellung', 'Days from service'), String(tage)], [T(l, 'Danach', 'After that'), b === 2 ? T(l, 'Vollstreckungsbescheid möglich', 'Enforcement order possible') : T(l, 'Pfändung ohne weiteres Urteil', 'Seizure with no further judgment')]],
         alert: f.verschoben ? T(l, `Fristende fiel auf ${datum(f.roh, l, true)} und verschiebt sich auf den nächsten Werktag.${f.grund === 'feiertag' ? ' Schicken Sie ihn so ab, dass er schon vor diesem Tag beim Gericht ist: Dann spielt es keine Rolle, ob der Feiertag am Gerichtsort gilt.' : ''}`, `The deadline fell on ${datum(f.roh, l, true)} and moves to the next working day.${f.grund === 'feiertag' ? ' Send it so that it reaches the court before that day: then it does not matter whether the holiday applies where the court sits.' : ''}`) : undefined,

@@ -5,12 +5,11 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Was bleibt Ihnen in der Privatinsolvenz?', 'What do you keep in personal insolvency?'),
   cta: T(l, 'Was kostet das Verfahren?', 'What does the procedure cost?'),
   exemple: T(l, `Beispiel: Jana, ${euros(EX.netto, 'de')} netto, ein Kind, ${euros(EX.gesamtschulden, 'de')} Schulden bei ${EX.glaeubiger} Gläubigern`, `Example: Jana, ${euros(EX.netto, 'en')} net, one child, ${euros(EX.gesamtschulden, 'en')} owed to ${EX.glaeubiger} creditors`),
-  sansEnsuite: 'étape suivante propre à chaque réponse (MiniOut.ensuite, dans run)',
   inputs: [
     { id: 'netto', label: T(l, 'Nettoeinkommen im Monat', 'Net income per month'), def: EX.netto, unit: '€', max: 100000, remember: 'sr-netto', help: T(l, 'Wie auf der Lohnabrechnung ausgezahlt, ohne Kindergeld.', 'As paid out on your payslip, without child benefit.') },
-    { id: 'unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
-    { id: 'schulden', label: T(l, 'Schulden insgesamt', 'Total debts'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
-    { id: 'glaeubiger', label: T(l, 'Zahl der Gläubiger', 'Number of creditors'), def: EX.glaeubiger, max: 500, avance: true },
+    { id: 'unterhalt', remember: 'sr-unterhalt', label: T(l, 'Personen, denen Sie Unterhalt zahlen', 'People you support'), def: EX.unterhalt, options: ['0', '1', '2', '3', '4', '5'].map((x) => ({ value: x, label: x === '5' ? '5+' : x })) },
+    { id: 'schulden', remember: 'sr-schulden', label: T(l, 'Schulden insgesamt', 'Total debts'), def: EX.gesamtschulden, unit: '€', max: 100000000 },
+    { id: 'glaeubiger', remember: 'sr-glaeubiger', label: T(l, 'Zahl der Gläubiger', 'Number of creditors'), def: EX.glaeubiger, max: 500, avance: true },
   ],
   run: (v) => {
     const z = insolvenzZahlung(v.netto, v.unterhalt, v.glaeubiger, v.schulden);
@@ -19,7 +18,8 @@ export default (l: L): MiniSpec => ({
       rows: [
         [T(l, 'Geht monatlich an den Treuhänder', 'Paid monthly to the trustee'), euros(z.monat, l)],
         [T(l, `In ${z.monate} Monaten zusammen`, `Over ${z.monate} months`), euros(z.masse, l)],
-        [T(l, 'Davon Verfahrenskosten', 'Of which procedure costs'), euros(Math.min(z.kosten, z.masse), l)],
+        // Nichts pfändbar: keine Zeile « davon 0 € », der Hinweis zur Stundung sagt es.
+        ...(z.masse > 0 ? [[T(l, 'Davon Verfahrenskosten', 'Of which procedure costs'), euros(Math.min(z.kosten, z.masse), l)] as [string, string]] : []),
         [T(l, 'Bei den Gläubigern kommt an', 'Reaches the creditors'), `${euros(z.anGlaeubiger, l)} (${pct(z.quote, l, 1)})`],
         [T(l, 'Frei von den restlichen Schulden', 'Free of the remaining debts'), T(l, `nach ${P.insolvenz.abtretung_jahre} Jahren ab Eröffnung des Verfahrens`, `${P.insolvenz.abtretung_jahre} years after proceedings open`)],
       ],

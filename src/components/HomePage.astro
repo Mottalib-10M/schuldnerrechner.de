@@ -6,9 +6,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
-import Exemple from './Exemple.astro';
-import { separerExemple, titreExemple } from '../lib/guide-types';
-import { getSpec } from '../lib/mini-specs';
+import { resumeAvecExemple } from '../lib/guide-types';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
 import { navCategories } from '../i18n/nav';
@@ -21,7 +19,7 @@ const { lang } = Astro.props;
 const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
-const { resume, exemple } = separerExemple(x.resume(H));
+const resume = resumeAvecExemple(x.resume(H), 'stand', lang);
 const body = x.body(H);
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') })); // FAQ rendue en texte brut
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
@@ -36,7 +34,6 @@ const cats = navCategories(lang);
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{(typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '')}</p>
   </header>
   <div id="rechner" data-outil class="scroll-mt-24"><MiniSim client:load kind="stand" lang={lang} idPrefix="stand" /></div>
-  {exemple && <Exemple lang={lang} titre={titreExemple(getSpec('stand', lang).exemple)} kind="stand"><p>{exemple}</p></Exemple>}
   </div>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-8" />
   <p class="mt-3 text-sm text-navy-700">{de ? 'Herausgegeben von' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig: keine Kanzlei, kein Inkasso, keine Provision.' : ', independent: no law firm, no debt collector, no commission.'} · <a href={route('method', lang)} class="underline">{de ? 'Methode und Quellen' : 'Method and sources'}</a></p>
