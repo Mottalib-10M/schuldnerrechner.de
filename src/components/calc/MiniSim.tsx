@@ -146,12 +146,6 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} />}
             {out.note && !masque && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
-            {ensuite && !masque && (
-              <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
-                <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
-                {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}
-              </p>
-            )}
             {out.details && (
               <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
                 <summary className={REPLI}>{lib.details}<Chevron /></summary>
@@ -169,6 +163,14 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           </>)}
         </div>
       </div>
+      {/* Étape suivante sous les deux colonnes, sur toute la largeur : dans la colonne du résultat, ce long texte laissait un
+          grand vide à côté, sous le formulaire court (check-rendu 6 ter, 2026-11-29). */}
+      {ensuite && !masque && !attente && out && (
+        <p data-ensuite aria-live="polite" className="mt-4 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
+          <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
+          {ensuite.lien && <> <a href={ensuite.lien[1]} className={bouton}>{ensuite.lien[0]}</a></>}
+        </p>
+      )}
       {lien && <a data-lien-reponse={out?.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );

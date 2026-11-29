@@ -135,3 +135,9 @@ main td[data-long] { text-align: left; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Pas de grand vide sous le formulaire (MASTERFACTORY §17.2) : dans le mini-simulateur, le formulaire court suit le
+   résultat plus long en restant collé ; seulement sur un écran assez haut pour le montrer en entier. */
+@media (min-width: 640px) and (min-height: 640px) {
+  .rechner-mini > .grid > form { position: sticky; top: 5.5rem; align-self: start; }
+}
